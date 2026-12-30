@@ -6,7 +6,7 @@ description: "Configure the Mobilecli engine: the mobilecli server address, the 
 
 The Mobilecli engine is set up in `wdio.conf.ts` with the `automationProtocol` option, the connection options of WebdriverIO for the mobilecli server, and capabilities with the `mobilecli:` prefix. This page lists every option. For a first run, start with the [quick start](./mobilecli.md#quick-start).
 
-The engine needs mobilecli, which you install yourself, and a running mobilecli server. The [mobilecli service](https://webdriver.io/docs/mobilecli-service) starts that server for every test run, or you start it yourself, see [Server address](#server-address). The examples on this page use the service.
+The engine needs mobilecli, which you install yourself, and a running mobilecli server. The [mobilecli service](https://webdriver.io/docs/wdio-mobilecli-service) starts that server for every test run, or you start it yourself, see [Server address](#server-address). The examples on this page use the service.
 
 ```ts title="wdio.conf.ts"
 import path from 'node:path'
@@ -66,7 +66,7 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-The options of the service, such as the port, the log file and whether it starts emulators, are on the [mobilecli service](https://webdriver.io/docs/mobilecli-service) page.
+The options of the service, such as the port, the log file and whether it starts emulators, are on the [mobilecli service](https://webdriver.io/docs/wdio-mobilecli-service) page.
 
 ### Without the service
 

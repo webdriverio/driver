@@ -55,7 +55,7 @@ Use [Appium](https://webdriver.io/docs/appium) when you need a device cloud, XPa
 
 Mobilecli is a separate tool with its own license ([FSL-1.1-ALv2](https://github.com/mobile-next/mobilecli/blob/main/LICENSE)). WebdriverIO does not depend on it: you install it in your project with the packages below. For Android you need the Android SDK with `adb`, for iOS simulators Xcode on macOS.
 
-The [mobilecli service](https://webdriver.io/docs/mobilecli-service) starts the mobilecli server for each test run, starts your emulator or simulator when it is not running, and installs the mobilecli agent on iOS devices. A real iOS device needs a provisioning profile for that agent, see [`provisioningProfile`](https://webdriver.io/docs/mobilecli-service#provisioningprofile).
+The [mobilecli service](https://webdriver.io/docs/wdio-mobilecli-service) starts the mobilecli server for each test run, starts your emulator or simulator when it is not running, and installs the mobilecli agent on iOS devices. A real iOS device needs a provisioning profile for that agent, see [`provisioningProfile`](https://webdriver.io/docs/wdio-mobilecli-service#provisioningprofile).
 
 ### Install
 
@@ -108,7 +108,7 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-The service starts the emulator if it is not running, and shuts it down after the run. The session installs the app, starts it and waits until it is in the foreground. All capabilities and settings are on the [Configuration](./configuration.md) page, the options of the service on the [mobilecli service](https://webdriver.io/docs/mobilecli-service) page.
+The service starts the emulator if it is not running, and shuts it down after the run. The session installs the app, starts it and waits until it is in the foreground. All capabilities and settings are on the [Configuration](./configuration.md) page, the options of the service on the [mobilecli service](https://webdriver.io/docs/wdio-mobilecli-service) page.
 
 ### Write a test
 
@@ -176,7 +176,7 @@ The Appium config needs `appium`, `@wdio/appium-service` and the UiAutomator2 dr
 ## Troubleshooting
 
 - `Could not reach the mobilecli server at http://localhost:12000/rpc.`: the server is not running, or runs somewhere else. Add `services: ['mobilecli']` to your config, or start the server yourself with `mobilecli server start` and check `hostname` and `port` in your config. If mobilecli is not installed, the message says how to install it.
-- `The mobilecli service found 1 capability for mobilecli, but "automationProtocol" is not "@wdio/mobilecli-driver".`: add `automationProtocol: '@wdio/mobilecli-driver'` to your config. See [automationProtocol](https://webdriver.io/docs/mobilecli-service#automationprotocol).
+- `The mobilecli service found 1 capability for mobilecli, but "automationProtocol" is not "@wdio/mobilecli-driver".`: add `automationProtocol: '@wdio/mobilecli-driver'` to your config. See [automationProtocol](https://webdriver.io/docs/wdio-mobilecli-service#automationprotocol).
 - `multiple devices found` with `In WebdriverIO, set the capability "mobilecli:udid" to one of them.`: more than one device is online. Add `'mobilecli:udid'` with an id from `mobilecli devices --include-offline`.
 - `The capability "platformName" is "iOS", but the device emulator-5554 is an Android device.`: the device that mobilecli picked is of the other platform. Set `'mobilecli:udid'` to a device of the platform you want.
 - `The selector "//android.widget.Button" uses the strategy "xpath", which @wdio/mobilecli-driver does not support.`: use an accessibility id (`~`), an id (`id=`) or a class name (`android.widget.Button`, `android.webkit.WebView`). See [Selectors](./writing-tests.md#selectors).

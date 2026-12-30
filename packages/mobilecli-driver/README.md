@@ -15,7 +15,7 @@ For the full guide, see [webdriver.io/docs/mobile-testing/mobilecli](https://web
 npm install --save-dev @wdio/mobilecli-driver @wdio/mobilecli-service mobilecli
 ```
 
-Mobilecli is a separate tool with its own license ([FSL-1.1-ALv2](https://github.com/mobile-next/mobilecli/blob/main/LICENSE)). This package does not install it or depend on it. The [mobilecli service](https://webdriver.io/docs/mobilecli-service) starts its server for every test run, and starts your emulator or simulator when it is not running.
+Mobilecli is a separate tool with its own license ([FSL-1.1-ALv2](https://github.com/mobile-next/mobilecli/blob/main/LICENSE)). This package does not install it or depend on it. The [mobilecli service](https://webdriver.io/docs/wdio-mobilecli-service) starts its server for every test run, and starts your emulator or simulator when it is not running.
 
 ## Configure
 
@@ -85,7 +85,7 @@ Some of what the engine does needs a change in mobilecli that is not merged yet.
 
 - [Quick start](https://webdriver.io/docs/mobile-testing/mobilecli#quick-start)
 - [Configuration](https://webdriver.io/docs/mobile-testing/mobilecli/configuration): the server, capabilities, apps and settings
-- [Mobilecli service](https://webdriver.io/docs/mobilecli-service): starts the mobilecli server for a test run
+- [Mobilecli service](https://webdriver.io/docs/wdio-mobilecli-service): starts the mobilecli server for a test run
 - [Writing tests](https://webdriver.io/docs/mobile-testing/mobilecli/writing-tests): selectors, taps, gestures, typing, keys, the keyboard and reading elements
 - [Waiting and timeouts](https://webdriver.io/docs/mobile-testing/mobilecli/waiting)
 - [Supported commands](https://webdriver.io/docs/mobile-testing/mobilecli/commands)
