@@ -97,6 +97,8 @@ beforeEach(() => {
     vi.mocked(startServer).mockResolvedValue(server as never)
     vi.mocked(prepareDevices).mockResolvedValue(undefined)
     vi.mocked(canAsk).mockReturnValue(false)
+    vi.mocked(stopDaemon).mockResolvedValue(true)
+    vi.mocked(runMobilecliSync).mockReturnValue(true)
 })
 
 afterEach(() => {
@@ -387,6 +389,16 @@ describe('onComplete', () => {
         expect(removeDaemonHome).not.toHaveBeenCalled()
     })
 
+    it('keeps the folder of a daemon that did not stop, as it holds its socket', async () => {
+        vi.mocked(stopDaemon).mockResolvedValueOnce(false)
+        const launcher = await prepare({}, [{ platformName: 'iOS' }])
+        await launcher.onComplete()
+
+        expect(copyDaemonLog).toHaveBeenCalled()
+        expect(removeDaemonHome).not.toHaveBeenCalled()
+        expect(log.warn).toHaveBeenCalledWith(`The folder of the mobilecli daemon is kept, as the daemon may still run: ${HOME}`)
+    })
+
     it('writes no daemon log without logPath and outputDir', async () => {
         const launcher = await prepare({}, [{ platformName: 'iOS' }], config({ outputDir: undefined }))
         await launcher.onComplete()
@@ -407,6 +419,15 @@ describe('a shared daemon (isolateDaemon: false)', () => {
         await launcher.onComplete()
         expect(stopDaemon).toHaveBeenCalledWith(binary, process.env)
         expect(removeDaemonHome).not.toHaveBeenCalled()
+    })
+
+    it('leaves the daemon running when it can not tell whether one ran before the run', async () => {
+        vi.mocked(isDaemonRunning).mockResolvedValue(undefined)
+        const launcher = await prepare({ isolateDaemon: false }, [{ platformName: 'iOS' }])
+
+        await launcher.onComplete()
+        expect(stopDaemon).not.toHaveBeenCalled()
+        expect(log.warn).toHaveBeenCalledWith('Could not tell whether a mobilecli daemon already runs, so the daemon is left running when the run ends')
     })
 
     it('leaves a daemon running that was there before the run', async () => {
@@ -434,5 +455,16 @@ describe('a run that is stopped (Ctrl+C)', () => {
         expect(runMobilecliSync).toHaveBeenNthCalledWith(1, binary, ['device', 'shutdown', '--device', 'Pixel_8_API_35'], env, 180_000)
         expect(runMobilecliSync).toHaveBeenNthCalledWith(2, binary, ['daemon', 'stop'], env, 15_000)
         expect(removeDaemonHomeSync).toHaveBeenCalledWith(HOME)
+    })
+
+    it('keeps the folder of a daemon that did not stop', async () => {
+        await prepare({}, [{ platformName: 'iOS' }])
+        vi.mocked(runMobilecliSync).mockReturnValue(false)
+
+        const handler = process.listeners('exit').at(-1) as () => void
+        handler()
+
+        expect(runMobilecliSync).toHaveBeenCalledWith(binary, ['daemon', 'stop'], expect.anything(), 15_000)
+        expect(removeDaemonHomeSync).not.toHaveBeenCalled()
     })
 })

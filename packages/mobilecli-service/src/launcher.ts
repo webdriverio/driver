@@ -160,15 +160,18 @@ export default class MobilecliLauncher implements Services.ServiceInstance {
             const rpc = this._rpc
             await stopServer(this._server, () => rpc ? rpc.call('server.shutdown', {}, STOP_TIMEOUT) : Promise.resolve())
         }
-        if (this._binary && this._stopDaemonAtEnd) {
-            await stopDaemon(this._binary, this._env)
-        }
+        const isDaemonStopped = !this._binary || !this._stopDaemonAtEnd || await stopDaemon(this._binary, this._env)
         if (this._home) {
             const daemonLog = this._getLogFile(this._config, DAEMON_LOG_FILENAME)
             if (daemonLog) {
                 await copyDaemonLog(this._home, daemonLog)
             }
-            await removeDaemonHome(this._home)
+            // a daemon that still runs needs its socket in the folder
+            if (isDaemonStopped) {
+                await removeDaemonHome(this._home)
+            } else {
+                log.warn(`The folder of the mobilecli daemon is kept, as the daemon may still run: ${this._home}`)
+            }
         }
         if (this._exitHandler) {
             process.off('exit', this._exitHandler)
@@ -243,9 +246,12 @@ export default class MobilecliLauncher implements Services.ServiceInstance {
         }
 
         this._env = process.env
-        this._stopDaemonAtEnd = !await isDaemonRunning(this._binary!, this._env)
-        if (!this._stopDaemonAtEnd) {
+        const isRunning = await isDaemonRunning(this._binary!, this._env)
+        this._stopDaemonAtEnd = isRunning === false
+        if (isRunning) {
             log.info('A mobilecli daemon already runs, it is left running when the run ends')
+        } else if (isRunning === undefined) {
+            log.warn('Could not tell whether a mobilecli daemon already runs, so the daemon is left running when the run ends')
         }
     }
 
@@ -273,10 +279,9 @@ export default class MobilecliLauncher implements Services.ServiceInstance {
                 runMobilecliSync(binary, ['device', 'shutdown', '--device', id], this._env, BOOT_TIMEOUT)
             }
         }
-        if (this._stopDaemonAtEnd) {
-            runMobilecliSync(binary, ['daemon', 'stop'], this._env, STOP_TIMEOUT)
-        }
-        if (this._home) {
+        const isDaemonStopped = !this._stopDaemonAtEnd || runMobilecliSync(binary, ['daemon', 'stop'], this._env, STOP_TIMEOUT)
+        // a daemon that still runs needs its socket in the folder
+        if (this._home && isDaemonStopped) {
             removeDaemonHomeSync(this._home)
         }
     }

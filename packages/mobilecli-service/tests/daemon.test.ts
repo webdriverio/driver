@@ -74,23 +74,26 @@ describe('isDaemonRunning', () => {
         expect(await isDaemonRunning(binary, env)).toBe(false)
     })
 
-    it('takes a failing status as not running', async () => {
+    it('does not know it when the status fails or says nothing', async () => {
         vi.mocked(runMobilecli).mockRejectedValueOnce(new Error('timeout'))
-        expect(await isDaemonRunning(binary, env)).toBe(false)
+        expect(await isDaemonRunning(binary, env)).toBe(undefined)
+
+        vi.mocked(runMobilecli).mockResolvedValueOnce({ code: 1, stdout: '', stderr: 'boom' })
+        expect(await isDaemonRunning(binary, env)).toBe(undefined)
     })
 })
 
 describe('stopDaemon', () => {
-    it('runs "daemon stop" and does not throw if it fails', async () => {
+    it('runs "daemon stop", says whether it stopped, and does not throw if it fails', async () => {
         vi.mocked(runMobilecli).mockResolvedValueOnce({ code: 0, stdout: '{"status":"ok"}', stderr: '' })
-        await stopDaemon(binary, env)
+        expect(await stopDaemon(binary, env)).toBe(true)
         expect(runMobilecli).toHaveBeenCalledWith(binary, ['daemon', 'stop'], env, 15_000)
 
         vi.mocked(runMobilecli).mockResolvedValueOnce({ code: 1, stdout: '', stderr: 'boom' })
-        await expect(stopDaemon(binary, env)).resolves.toBeUndefined()
+        await expect(stopDaemon(binary, env)).resolves.toBe(false)
 
         vi.mocked(runMobilecli).mockRejectedValueOnce(new Error('timeout'))
-        await expect(stopDaemon(binary, env)).resolves.toBeUndefined()
+        await expect(stopDaemon(binary, env)).resolves.toBe(false)
     })
 })
 

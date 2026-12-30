@@ -71,6 +71,25 @@ describe('prepareDevices', () => {
         expect(runMobilecli).not.toHaveBeenCalled()
     })
 
+    it('takes the first device of firstMatch that mobilecli knows, as the driver does', async () => {
+        const rpc = createRpc([EMULATOR, { ...SIMULATOR, state: 'online' }])
+        const booted: string[] = []
+        const candidates = [{ 'mobilecli:udid': 'not-there' }, { 'mobilecli:udid': EMULATOR.id }, { 'mobilecli:udid': SIMULATOR.id }]
+
+        await prepareDevices(rpc, [{ ...target(candidates[0]), candidates }], options(), booted)
+
+        expect(booted).toEqual([EMULATOR.id])
+        expect(rpc.call).not.toHaveBeenCalledWith('device.resolve', expect.anything(), expect.anything())
+    })
+
+    it('names the first device of firstMatch if mobilecli knows none of them', async () => {
+        const rpc = createRpc([EMULATOR])
+        const candidates = [{ 'mobilecli:udid': 'not-there' }, { 'mobilecli:udid': 'nor-this' }]
+
+        await expect(prepareDevices(rpc, [{ ...target(candidates[0]), candidates }], options()))
+            .rejects.toThrow('mobilecli does not know the device "not-there" of "mobilecli:udid"')
+    })
+
     it('leaves a running device alone', async () => {
         const rpc = createRpc([{ ...EMULATOR, state: 'online' }])
         const booted: string[] = []

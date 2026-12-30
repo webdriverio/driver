@@ -28,6 +28,19 @@ describe('listSessions', () => {
         expect(session.options).toBe(alwaysMatch)
     })
 
+    it('reads firstMatch on top of alwaysMatch, and keeps alwaysMatch for the connection options', () => {
+        const alwaysMatch = { platformName: 'Android' }
+        const firstMatch = [{ 'mobilecli:udid': 'emulator-5554' }, { 'mobilecli:udid': 'emulator-5556' }]
+        const [session] = listSessions([{ alwaysMatch, firstMatch }] as unknown as Capabilities.TestrunnerCapabilities)
+
+        expect(session.candidates).toEqual([
+            { platformName: 'Android', 'mobilecli:udid': 'emulator-5554' },
+            { platformName: 'Android', 'mobilecli:udid': 'emulator-5556' }
+        ])
+        expect(session.capabilities).toBe(session.candidates![0])
+        expect(session.options).toBe(alwaysMatch)
+    })
+
     it('lists the instances of a multi-remote session with their own protocol', () => {
         const caps = {
             phone: { automationProtocol: '@wdio/mobilecli-driver', capabilities: { platformName: 'Android' } },

@@ -52,32 +52,37 @@ export async function createDaemonHome (platform = process.platform as string) {
 /**
  * Whether a daemon runs in the folder of `env`. A daemon that the service
  * did not start is left running when the run ends.
+ * @return `undefined` if mobilecli does not say: then it is not known
+ *         whose daemon it is
  */
-export async function isDaemonRunning (binary: MobilecliBinary, env: NodeJS.ProcessEnv) {
+export async function isDaemonRunning (binary: MobilecliBinary, env: NodeJS.ProcessEnv): Promise<boolean | undefined> {
     try {
         const { stdout } = await runMobilecli(binary, ['daemon', 'status'], env, STOP_TIMEOUT)
-        return (parseEnvelope(stdout) as { running?: boolean } | undefined)?.running === true
+        const running = (parseEnvelope(stdout) as { running?: unknown } | undefined)?.running
+        return typeof running === 'boolean' ? running : undefined
     } catch (err) {
         log.debug(`Could not read the status of the mobilecli daemon: ${(err as Error).message}`)
-        return false
+        return undefined
     }
 }
 
 /**
  * Stop the daemon of mobilecli. It keeps the devices, the iOS tunnels and
  * the agents, and runs on after the server stops.
+ * @return whether it stopped
  */
 export async function stopDaemon (binary: MobilecliBinary, env: NodeJS.ProcessEnv) {
     try {
         const { code, stdout, stderr } = await runMobilecli(binary, ['daemon', 'stop'], env, STOP_TIMEOUT)
         if (code === 0) {
             log.info('The mobilecli daemon stopped')
-            return
+            return true
         }
         log.warn(`Could not stop the mobilecli daemon (exit code ${code}): ${(stderr || stdout).trim()}`)
     } catch (err) {
         log.warn(`Could not stop the mobilecli daemon: ${(err as Error).message}`)
     }
+    return false
 }
 
 /**

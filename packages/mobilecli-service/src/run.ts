@@ -47,10 +47,11 @@ export function spawnMobilecli (binary: MobilecliBinary, args: string[], env: No
 /**
  * Run a command of mobilecli in the `exit` event of the process, where only
  * synchronous work runs: the run was stopped (Ctrl+C) before `onComplete`.
+ * @return whether the command ended with exit code 0
  */
 export function runMobilecliSync (binary: MobilecliBinary, args: string[], env: NodeJS.ProcessEnv, timeout: number) {
     const [command, commandArgs, options] = getSpawnArgs(binary, args, env)
-    spawnSync(command, commandArgs, { ...options, timeout, stdio: 'ignore' })
+    return spawnSync(command, commandArgs, { ...options, timeout, stdio: 'ignore' }).status === 0
 }
 
 /**

@@ -13,6 +13,13 @@ export interface Target {
      */
     capabilities: WebdriverIO.Capabilities
     /**
+     * With `firstMatch`: `alwaysMatch` with each of its entries, in their
+     * order. The driver takes the first whose device mobilecli knows, and
+     * so does the service, see `prepareDevices`. `capabilities` is the
+     * first of them.
+     */
+    candidates?: WebdriverIO.Capabilities[]
+    /**
      * Where the connection options of the session go: the capabilities of a
      * single session (the testrunner reads `hostname` and `port` from them),
      * or the options of a multi-remote instance.
@@ -32,11 +39,23 @@ export interface Target {
 
 type MultiRemoteInstance = { capabilities: Capabilities.RequestedStandaloneCapabilities } & Record<string, unknown>
 
+type Session = WebdriverIO.Capabilities & Record<string, unknown>
+
 /**
- * the capabilities of a session, without the W3C `alwaysMatch` wrapper
+ * The capabilities of a session without the W3C wrapper: `options` is
+ * `alwaysMatch`, where the testrunner reads the connection options, and
+ * with `firstMatch` there is a candidate for each of its entries.
  */
-function unwrap (capabilities: Capabilities.RequestedStandaloneCapabilities) {
-    return ('alwaysMatch' in capabilities ? capabilities.alwaysMatch : capabilities) as WebdriverIO.Capabilities & Record<string, unknown>
+function unwrap (capabilities: Capabilities.RequestedStandaloneCapabilities): Pick<Target, 'capabilities' | 'candidates' | 'options'> {
+    if (!('alwaysMatch' in capabilities) && !('firstMatch' in capabilities)) {
+        return { capabilities: capabilities as Session, options: capabilities as Session }
+    }
+    const { alwaysMatch = {}, firstMatch = [] } = capabilities as Capabilities.W3CCapabilities
+    if (firstMatch.length === 0) {
+        return { capabilities: alwaysMatch as Session, options: alwaysMatch as Session }
+    }
+    const candidates = firstMatch.map((entry) => ({ ...alwaysMatch, ...entry }) as Session)
+    return { capabilities: candidates[0], candidates, options: alwaysMatch as Session }
 }
 
 function isMultiRemoteObject (value: unknown): value is Record<string, MultiRemoteInstance> {
@@ -51,7 +70,7 @@ function isMultiRemoteObject (value: unknown): value is Record<string, MultiRemo
  */
 export function listSessions (capabilities: Capabilities.TestrunnerCapabilities, configProtocol?: string): Target[] {
     const fromInstances = (instances: Record<string, MultiRemoteInstance>): Target[] => Object.values(instances).map((instance) => ({
-        capabilities: unwrap(instance.capabilities),
+        ...unwrap(instance.capabilities),
         options: instance,
         automationProtocol: (instance.automationProtocol as string | undefined) ?? configProtocol,
         isMultiRemoteInstance: true
@@ -65,11 +84,8 @@ export function listSessions (capabilities: Capabilities.TestrunnerCapabilities,
         if (isMultiRemoteObject(entry)) {
             return fromInstances(entry)
         }
-        const session = unwrap(entry as Capabilities.RequestedStandaloneCapabilities)
         return [{
-            capabilities: session,
-            // the testrunner reads the connection options from `alwaysMatch`
-            options: session,
+            ...unwrap(entry as Capabilities.RequestedStandaloneCapabilities),
             automationProtocol: configProtocol,
             isMultiRemoteInstance: false
         }]

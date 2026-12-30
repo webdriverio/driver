@@ -53,26 +53,32 @@ export interface PrepareOptions {
  */
 export async function prepareDevices (rpc: Rpc, targets: Target[], options: PrepareOptions, booted: string[] = []) {
     const ready = new Map<string, ResolvedDevice>()
-    const udids = [...new Set(targets.map((target) => target.capabilities['mobilecli:udid']).filter((udid): udid is string => Boolean(udid)))]
+    const candidates = targets.map((target) => target.candidates ?? [target.capabilities])
+    const devices = candidates.flat().some((candidate) => candidate['mobilecli:udid']) ? await listDevices(rpc) : []
+    /**
+     * as the driver: the first candidate of `firstMatch` whose device
+     * mobilecli knows, and the first one if it knows none, for the error
+     */
+    const requested = candidates.map((list) => list.find((candidate) => (
+        !candidate['mobilecli:udid'] || devices.some((device) => device.id === candidate['mobilecli:udid'])
+    )) ?? list[0])
+    const udids = [...new Set(requested.map((capabilities) => capabilities['mobilecli:udid']).filter((udid): udid is string => Boolean(udid)))]
 
-    if (udids.length > 0) {
-        const devices = await listDevices(rpc)
-        for (const udid of udids) {
-            const device = devices.find((candidate) => candidate.id === udid)
-            if (!device) {
-                throw new SevereServiceError(
-                    `mobilecli does not know the device "${udid}" of "mobilecli:udid". ` +
-                    `The devices it knows: ${describeDevices(devices)}.`
-                )
-            }
-            if (device.state !== 'online') {
-                await bootDevice(rpc, device, options, booted)
-            }
-            ready.set(device.id, device)
+    for (const udid of udids) {
+        const device = devices.find((candidate) => candidate.id === udid)
+        if (!device) {
+            throw new SevereServiceError(
+                `mobilecli does not know the device "${udid}" of "mobilecli:udid". ` +
+                `The devices it knows: ${describeDevices(devices)}.`
+            )
         }
+        if (device.state !== 'online') {
+            await bootDevice(rpc, device, options, booted)
+        }
+        ready.set(device.id, device)
     }
 
-    if (targets.some((target) => !target.capabilities['mobilecli:udid'])) {
+    if (requested.some((capabilities) => !capabilities['mobilecli:udid'])) {
         const device = await rpc.call<ResolvedDevice>('device.resolve', {}, REQUEST_TIMEOUT).catch((err: Error) => {
             throw new SevereServiceError(
                 `mobilecli could not pick a device for the capabilities without "mobilecli:udid": ${err.message}. ` +
