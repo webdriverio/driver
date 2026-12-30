@@ -21,14 +21,14 @@ export const config: WebdriverIO.Config = {
 | `click()`, `tap()`, `setValue()`, `addValue()`, `clearValue()` | is on the screen, is visible, is enabled, and does not move: it is at the same place in two reads of the screen. On iOS the UI tree also has the elements that are scrolled away: the engine first swipes such an element onto the screen, as XCTest does with Appium. |
 | `doubleClick()`, `pinch()`, `zoom()`, and the tap, touch, pinch and drag scripts of Appium with an `elementId` | is visible, is enabled, does not move, and at least a part of it is on the screen. On iOS the engine first swipes an element that is scrolled away onto the screen, as XCTest does with Appium. The fingers go to the part that is on the screen. `mobile: dragFromToWithVelocity` fails when the swipe to its second element takes the first off the screen. |
 | A finger that moves to an element in `browser.action('pointer')`, and so in `dragAndDrop()`, `longPress()` and `click()` with options, which WebdriverIO sends as pointer actions, and the element of a swipe or scroll script | is visible, is enabled, does not move, and at least a part of it is on the screen. On iOS the engine waits until an element that is scrolled away is scrolled onto the screen, so that every finger touches the screen: it does not swipe, as WebDriver does not scroll for pointer actions, and a swipe or scroll script swipes in its element, not to it. The fingers go to the part that is on the screen. |
-| `getText()`, `getValue()` | is on the screen and is visible. |
+| `getText()`, `getValue()` | is visible. On iOS the UI tree also has the elements that are scrolled away, and they are visible: the engine reads such an element without a wait for it to be on the screen. |
 | `getLocation()`, `getSize()` | is visible, and at least a part of it is on the screen. On iOS the UI tree also has the elements that are scrolled away: the engine waits until such an element is scrolled onto the screen, the same as `isDisplayed()` says. |
 
 On Android the UI tree only has the elements that are on the screen, so WebdriverIO does not find an element that is scrolled away, as with Appium: scroll to it first with [`scrollIntoView()`](./writing-tests.md#swipe-and-scroll), or use `tap()`, which scrolls to an element that WebdriverIO did not find. The engine does not swipe for it on its own, because it can not tell an element below the screen from one that is not there yet.
 
 An element is visible if mobilecli says so, or else if it has a size. An element that keeps moving is used where it is when the time is up.
 
-The engine never reads the text, place or size of an element that can not be seen. This differs from Appium and the WebDriver protocol: there `getLocation()` and `getSize()` return at once, also for a hidden element, and a finger moves to an element without waiting for it.
+The engine never reads the text of an element that is not visible, or the place or size of an element that is not on the screen. This differs from Appium and the WebDriver protocol: there `getLocation()` and `getSize()` return at once, also for a hidden element, and a finger moves to an element without waiting for it.
 
 If the time is up, the command fails with the reason:
 
@@ -36,7 +36,7 @@ If the time is up, the command fails with the reason:
 Element with the selector "login" (accessibility id): element found but not enabled after 5000ms
 ```
 
-`isDisplayed()` and `isEnabled()` do not wait: they return how the element is now, and `false` for an element that is not on the screen. `getAttribute()` does not wait until the element is visible or enabled either: it returns the attribute as it is now.
+`isDisplayed()` and `isEnabled()` do not wait: they return how the element is now. `isDisplayed()` returns `false` for an element that is not on the screen. `isEnabled()` returns `false` for an element that is not in the UI tree. On iOS an element that is scrolled away is in the tree, so `isEnabled()` says whether that element is enabled. `getAttribute()` does not wait until the element is visible or enabled either: it returns the attribute as it is now.
 
 ## Timeouts
 
