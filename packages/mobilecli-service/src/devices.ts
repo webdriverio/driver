@@ -56,7 +56,8 @@ export async function prepareDevices (rpc: Rpc, targets: Target[], options: Prep
     const candidates = targets.map((target) => target.candidates ?? [target.capabilities])
     const devices = candidates.flat().some((candidate) => candidate['mobilecli:udid']) ? await listDevices(rpc) : []
     /**
-     * the device of capabilities without `mobilecli:udid`, asked once
+     * the device of capabilities without `mobilecli:udid`, asked once for
+     * the candidates
      */
     let anyDevice: Promise<ResolvedDevice> | undefined
     const resolveAny = () => (anyDevice ??= rpc.call<ResolvedDevice>('device.resolve', {}, REQUEST_TIMEOUT))
@@ -99,7 +100,8 @@ export async function prepareDevices (rpc: Rpc, targets: Target[], options: Prep
     }
 
     if (requested.some((capabilities) => !capabilities['mobilecli:udid'])) {
-        const device = await resolveAny().catch((err: Error) => {
+        // asked again: a device that the service started is online now
+        const device = await rpc.call<ResolvedDevice>('device.resolve', {}, REQUEST_TIMEOUT).catch((err: Error) => {
             throw new SevereServiceError(
                 `mobilecli could not pick a device for the capabilities without "mobilecli:udid": ${err.message}. ` +
                 'Set "mobilecli:udid" to the id of a device, see "mobilecli devices".'

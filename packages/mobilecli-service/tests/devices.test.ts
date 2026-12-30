@@ -104,6 +104,23 @@ describe('prepareDevices', () => {
         expect(vi.mocked(runMobilecli).mock.calls[0][1]).toEqual(['agent', 'install', '--device', SIMULATOR.id])
     })
 
+    it('asks again for a device without an id after it started one', async () => {
+        // no device is online until the emulator of the first session runs
+        const rpc = createRpc([EMULATOR], async () => {
+            const { devices } = await rpc.call('devices.list') as { devices: ListedDevice[] }
+            const online = devices.filter((device) => device.state === 'online')
+            if (online.length !== 1) {
+                throw new Error('no device found')
+            }
+            return online[0]
+        })
+        const candidates = [{}, { 'mobilecli:udid': 'not-there' }]
+
+        await prepareDevices(rpc, [target({ 'mobilecli:udid': EMULATOR.id }), { ...target(candidates[0]), candidates }], options())
+
+        expect(rpc.call).toHaveBeenCalledWith('device.boot', { deviceId: EMULATOR.id, headed: false }, 180_000)
+    })
+
     it('names the first device of firstMatch if mobilecli knows none of them', async () => {
         const rpc = createRpc([EMULATOR])
         const candidates = [{ 'mobilecli:udid': 'not-there' }, { 'mobilecli:udid': 'nor-this' }]
