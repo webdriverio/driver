@@ -284,6 +284,15 @@ const TEXT_PARAMETERS: Record<string, number> = {
 }
 
 /**
+ * By name as well: a project can have a second copy of `webdriver`, whose
+ * options are not an instance of the class that the driver imports.
+ */
+function isRuntimeOptions (value: unknown): value is CommandRuntimeOptions {
+    return value instanceof CommandRuntimeOptions ||
+        (typeof value === 'object' && value !== null && value.constructor.name === CommandRuntimeOptions.name)
+}
+
+/**
  * The parameters of a command as the log and the events show them. With
  * `{ mask: true }` (the `CommandRuntimeOptions` that WebdriverIO passes as
  * the last parameter) the text is replaced, the same as the `webdriver`
@@ -291,7 +300,7 @@ const TEXT_PARAMETERS: Record<string, number> = {
  */
 export function getShownArgs (name: string, args: unknown[]) {
     const options = args.at(-1)
-    if (!(options instanceof CommandRuntimeOptions)) {
+    if (!isRuntimeOptions(options)) {
         return args
     }
 

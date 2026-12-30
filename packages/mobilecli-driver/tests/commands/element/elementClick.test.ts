@@ -166,6 +166,22 @@ describe('elementClick of an element that is scrolled away on iOS', () => {
         expect(scrollUntil).not.toHaveBeenCalled()
     })
 
+    it('taps the middle of the part on the screen of an element that is partly on the screen, without a swipe', async () => {
+        const { fetchMock, scrollUntil, session } = setUp(774)
+        const logo = await findElementId(session, 'accessibility id', 'logo')
+        fetchMock.mockClear()
+
+        await elementClick(session, logo)
+
+        /**
+         * the logo from y 774 to 1024, on the screen up to 874: the middle
+         * of the whole logo, y 899, is outside the screen
+         */
+        expect(getTaps(fetchMock)).toEqual([{ deviceId: IOS_DEVICE.id, x: 201, y: 824 }])
+        expect(getMethods(fetchMock)).toEqual(['dump.ui', 'dump.ui', 'io.tap'])
+        expect(scrollUntil).not.toHaveBeenCalled()
+    })
+
     it('swipes the element onto the screen first, in its nearest parent that scrolls, as XCTest does, and taps it there', async () => {
         const { fetchMock, scrollUntil, session } = setUp(1374)
         const logo = await findElementId(session, 'accessibility id', 'logo')

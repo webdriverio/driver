@@ -1,5 +1,5 @@
 import { MAX_SCROLLS_TO_ELEMENT, scrollToVisible } from '../mobile/scrollScripts.js'
-import { isScrolledAway, waitForActionable, waitForInView } from '../../screen.js'
+import { getCenter, getInViewRect, isScrolledAway, waitForActionable, waitForInView } from '../../screen.js'
 import type { TreeNode } from '../../tree.js'
 import type { Session } from '../../types.js'
 
@@ -32,12 +32,18 @@ async function swipeOntoScreen (session: Session, elementId: string) {
  * - The swipes can stop when only a part of the element is on the screen,
  *   so after them the element has that part as its `rect`, and a tap in
  *   its middle hits it.
+ * - An element that is partly on the screen without swipes has that part
+ *   as its `rect` too, but only when the middle of the whole element is
+ *   outside the screen. Else nothing changes for it.
  * - An element on the screen costs no extra call, see `isScrolledAway`.
  */
 export async function waitForReachable (session: Session, elementId: string): Promise<TreeNode> {
     const node = await waitForActionable(session, elementId)
     if (!await isScrolledAway(session, node)) {
-        return node
+        const inView = await getInViewRect(session, node.rect)
+        const { x, y } = getCenter(node.rect)
+        const isCenterInView = !inView || (x >= inView.x && x < inView.x + inView.width && y >= inView.y && y < inView.y + inView.height)
+        return isCenterInView ? node : { ...node, rect: inView }
     }
     await swipeOntoScreen(session, elementId)
     const { node: scrolled, inView } = await waitForInView(session, elementId)

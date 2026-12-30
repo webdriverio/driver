@@ -132,6 +132,11 @@ describe('getShownArgs', () => {
         expect(getShownArgs('setElementValue', ['element-1', 'secret', new CommandRuntimeOptions({ mask: true })])).toEqual(['element-1', '**MASKED**'])
     })
 
+    it('hides the text with the options of another copy of the webdriver package', () => {
+        const OtherCopy = { CommandRuntimeOptions: class { mask = true } }.CommandRuntimeOptions
+        expect(getShownArgs('elementSendKeys', ['element-1', 'secret', new OtherCopy()])).toEqual(['element-1', '**MASKED**'])
+    })
+
     it('shows the text without { mask: true }, and not the options', () => {
         expect(getShownArgs('elementSendKeys', ['element-1', 'Hello', new CommandRuntimeOptions({ mask: false })])).toEqual(['element-1', 'Hello'])
         expect(getShownArgs('elementSendKeys', ['element-1', 'Hello'])).toEqual(['element-1', 'Hello'])

@@ -41,7 +41,9 @@ export class RpcError extends Error {
  */
 export function getServerUrl (options: Pick<Options, 'protocol' | 'hostname' | 'port' | 'path'> = {}) {
     const protocol = options.protocol || DEFAULT_PROTOCOL
-    const hostname = options.hostname || DEFAULT_HOSTNAME
+    const host = options.hostname || DEFAULT_HOSTNAME
+    // a bare IPv6 address needs brackets in a URL
+    const hostname = host.includes(':') && !host.startsWith('[') ? `[${host}]` : host
     const port = options.port || DEFAULT_PORT
     const path = `/${options.path || ''}/`.replace(/\/+/g, '/')
     return `${protocol}://${hostname}:${port}${path}${RPC_ENDPOINT}`

@@ -27,6 +27,11 @@ describe('getServerUrl', () => {
         expect(getServerUrl({ path: '/mobilecli' })).toBe('http://localhost:12000/mobilecli/rpc')
         expect(getServerUrl({ path: 'mobilecli/' })).toBe('http://localhost:12000/mobilecli/rpc')
     })
+
+    it('puts an IPv6 address in brackets', () => {
+        expect(getServerUrl({ hostname: '::1' })).toBe('http://[::1]:12000/rpc')
+        expect(getServerUrl({ hostname: '[::1]' })).toBe('http://[::1]:12000/rpc')
+    })
 })
 
 describe('RpcClient', () => {
