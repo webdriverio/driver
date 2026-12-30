@@ -1,4 +1,5 @@
 import fsp from 'node:fs/promises'
+import type { WriteStream } from 'node:fs'
 import path from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 
@@ -72,8 +73,14 @@ export function getServerArgs (address: string, port: number, args: MobilecliSer
 export async function startServer (options: StartServerOptions): Promise<MobilecliProcess> {
     const args = getServerArgs(options.address, options.port, options.args)
     const url = `http://${getClientHostname(options.address)}:${options.port}/`
+    /**
+     * The log file is open before the server starts, so its first lines are
+     * in it, and a file that can not be opened fails the start.
+     */
+    const logStream = options.logFile ? await openLog(options.logFile) : undefined
     log.info(`Starting the mobilecli server: ${options.binary.path} ${args.join(' ')}`)
     const child = spawnMobilecli(options.binary, args, options.env)
+    writeOutput(child, logStream)
 
     let output = ''
     const keepOutput = (data: Buffer) => {
@@ -94,7 +101,6 @@ export async function startServer (options: StartServerOptions): Promise<Mobilec
     })
 
     try {
-        await writeOutput(child, options.logFile)
         await waitUntilReady(url, options.timeout, stopped, () => output)
     } catch (err) {
         // the launcher only gets the server when it is ready, so it would not stop it
@@ -125,8 +131,8 @@ function getExitMessage (code: number | null, signal: NodeJS.Signals | null, out
  * WebdriverIO. mobilecli writes everything to stderr, its errors too, so the
  * output is logged as debug.
  */
-async function writeOutput (child: MobilecliProcess, logFile?: string) {
-    if (!logFile) {
+function writeOutput (child: MobilecliProcess, stream?: WriteStream) {
+    if (!stream) {
         const logLines = (data: Buffer) => {
             for (const line of data.toString().split(/\r?\n/).filter(Boolean)) {
                 log.debug(line)
@@ -137,19 +143,25 @@ async function writeOutput (child: MobilecliProcess, logFile?: string) {
         return
     }
 
-    /**
-     * Open the file before the stream: a file that can not be opened then
-     * fails the start, instead of an `error` event without a listener that
-     * would end the launcher.
-     */
-    await fsp.mkdir(path.dirname(logFile), { recursive: true })
-    const stream = (await fsp.open(logFile, 'w')).createWriteStream()
-    stream.on('error', (err) => log.warn(`Could not write the log of the mobilecli server to ${logFile}: ${err.message}`))
     // two sources write to the file, so neither may close it
     child.stdout.pipe(stream, { end: false })
     child.stderr.pipe(stream, { end: false })
     child.once('close', () => stream.end())
+    // a binary that can not be started has no `close`
+    child.once('error', () => stream.end())
+}
+
+/**
+ * Open the file before the stream: a file that can not be opened then fails
+ * the start, instead of an `error` event without a listener that would end
+ * the launcher.
+ */
+async function openLog (logFile: string) {
+    await fsp.mkdir(path.dirname(logFile), { recursive: true })
+    const stream = (await fsp.open(logFile, 'w')).createWriteStream()
+    stream.on('error', (err) => log.warn(`Could not write the log of the mobilecli server to ${logFile}: ${err.message}`))
     log.info(`The log of the mobilecli server is written to ${logFile}`)
+    return stream
 }
 
 async function waitUntilReady (url: string, timeout: number, stopped: Promise<string>, getOutput: () => string) {
@@ -159,6 +171,15 @@ async function waitUntilReady (url: string, timeout: number, stopped: Promise<st
     const deadline = Date.now() + timeout
     while (!failure && Date.now() < deadline) {
         if (await isReady(url)) {
+            /**
+             * The server of another run can answer on the port while this
+             * one failed to listen on it. Its exit can come after the
+             * answer, so give it a moment.
+             */
+            await Promise.race([sleep(READY_INTERVAL), stopped])
+            if (failure) {
+                break
+            }
             return
         }
         await Promise.race([sleep(READY_INTERVAL), stopped])

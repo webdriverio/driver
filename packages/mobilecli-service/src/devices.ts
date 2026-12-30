@@ -56,12 +56,32 @@ export async function prepareDevices (rpc: Rpc, targets: Target[], options: Prep
     const candidates = targets.map((target) => target.candidates ?? [target.capabilities])
     const devices = candidates.flat().some((candidate) => candidate['mobilecli:udid']) ? await listDevices(rpc) : []
     /**
-     * as the driver: the first candidate of `firstMatch` whose device
-     * mobilecli knows, and the first one if it knows none, for the error
+     * the device of capabilities without `mobilecli:udid`, asked once
      */
-    const requested = candidates.map((list) => list.find((candidate) => (
-        !candidate['mobilecli:udid'] || devices.some((device) => device.id === candidate['mobilecli:udid'])
-    )) ?? list[0])
+    let anyDevice: Promise<ResolvedDevice> | undefined
+    const resolveAny = () => (anyDevice ??= rpc.call<ResolvedDevice>('device.resolve', {}, REQUEST_TIMEOUT))
+
+    /**
+     * As the driver: the first candidate of `firstMatch` that fits a device.
+     * It fits if mobilecli knows its `mobilecli:udid`, or finds a device
+     * without one, and the device is of its `platformName`. The first
+     * candidate if none fits, for the error.
+     */
+    const requested: WebdriverIO.Capabilities[] = []
+    for (const list of candidates) {
+        let picked: WebdriverIO.Capabilities | undefined
+        for (const candidate of list.length > 1 ? list : []) {
+            const udid = candidate['mobilecli:udid']
+            const device = udid
+                ? devices.find((listed) => listed.id === udid)
+                : await resolveAny().catch(() => undefined)
+            if (device && isOfPlatform(device, candidate.platformName)) {
+                picked = candidate
+                break
+            }
+        }
+        requested.push(picked ?? list[0])
+    }
     const udids = [...new Set(requested.map((capabilities) => capabilities['mobilecli:udid']).filter((udid): udid is string => Boolean(udid)))]
 
     for (const udid of udids) {
@@ -79,7 +99,7 @@ export async function prepareDevices (rpc: Rpc, targets: Target[], options: Prep
     }
 
     if (requested.some((capabilities) => !capabilities['mobilecli:udid'])) {
-        const device = await rpc.call<ResolvedDevice>('device.resolve', {}, REQUEST_TIMEOUT).catch((err: Error) => {
+        const device = await resolveAny().catch((err: Error) => {
             throw new SevereServiceError(
                 `mobilecli could not pick a device for the capabilities without "mobilecli:udid": ${err.message}. ` +
                 'Set "mobilecli:udid" to the id of a device, see "mobilecli devices".'
@@ -95,6 +115,10 @@ export async function prepareDevices (rpc: Rpc, targets: Target[], options: Prep
             }
         }
     }
+}
+
+function isOfPlatform (device: { platform: string }, platformName?: string) {
+    return !platformName || platformName.toLowerCase() === device.platform.toLowerCase()
 }
 
 async function listDevices (rpc: Rpc) {

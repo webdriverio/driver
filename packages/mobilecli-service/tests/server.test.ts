@@ -92,6 +92,17 @@ describe('startServer', () => {
         expect(fetch).toHaveBeenCalledTimes(2)
     })
 
+    it('does not take the server of another run for its own if its own could not listen', async () => {
+        // the other server answers, and this one stops right after
+        vi.stubGlobal('fetch', vi.fn(async () => {
+            server.stderr.write('bind: address already in use\n')
+            setTimeout(() => server.exit(1), 10)
+            return { ok: true, json: async () => ({ status: 'ok' }) }
+        }))
+
+        await expect(startServer(options())).rejects.toThrow('The mobilecli server stopped before it was ready (exit code 1). Port 12000 is in use')
+    })
+
     it('fails with the output of the server if it stops before it is ready', async () => {
         vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('fetch failed')))
 
@@ -127,13 +138,13 @@ describe('startServer', () => {
         expect(killProcess).toHaveBeenCalledWith(server, 15_000)
     })
 
-    it('fails and stops the server if the log file can not be written', async () => {
+    it('fails before it starts the server if the log file can not be written', async () => {
         vi.stubGlobal('fetch', ready())
         const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wdio-mobilecli-server-'))
 
         // a folder where the log file should be: opening it fails
         await expect(startServer(options({ logFile: dir }))).rejects.toThrow(/EISDIR/)
-        expect(killProcess).toHaveBeenCalledWith(server, 15_000)
+        expect(spawnMobilecli).not.toHaveBeenCalled()
 
         // a file where the folder of the log file should be
         const file = path.join(dir, 'file')
@@ -147,6 +158,11 @@ describe('startServer', () => {
         const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wdio-mobilecli-server-'))
         const logFile = path.join(dir, 'logs', 'wdio-mobilecli.log')
 
+        // the first line comes right at the start, before the server answers
+        vi.mocked(spawnMobilecli).mockImplementationOnce(() => {
+            server.stderr.write('[INFO] first line\n')
+            return server as unknown as MobilecliProcess
+        })
         await startServer(options({ logFile }))
         server.stderr.write('[INFO] Starting server\n')
         server.stdout.write('{"status":"ok"}\n')
@@ -154,6 +170,7 @@ describe('startServer', () => {
         await new Promise((resolve) => setTimeout(resolve, 50))
 
         const content = fs.readFileSync(logFile, 'utf-8')
+        expect(content).toContain('[INFO] first line')
         expect(content).toContain('[INFO] Starting server')
         expect(content).toContain('{"status":"ok"}')
         fs.rmSync(dir, { recursive: true, force: true })

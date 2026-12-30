@@ -82,6 +82,28 @@ describe('prepareDevices', () => {
         expect(rpc.call).not.toHaveBeenCalledWith('device.resolve', expect.anything(), expect.anything())
     })
 
+    it('skips a candidate of firstMatch without an id if mobilecli can not pick a device, as the driver does', async () => {
+        const online = { ...EMULATOR, state: 'online' }
+        const rpc = createRpc([online, SIMULATOR], () => Promise.reject(new Error('multiple devices found')))
+        const candidates = [{}, { 'mobilecli:udid': SIMULATOR.id }]
+
+        await prepareDevices(rpc, [{ ...target(candidates[0]), candidates }], options())
+
+        // the agent of the device of the second candidate
+        expect(vi.mocked(runMobilecli).mock.calls[0][1]).toEqual(['agent', 'install', '--device', SIMULATOR.id])
+    })
+
+    it('skips a candidate of firstMatch whose device is of another platform, as the driver does', async () => {
+        const rpc = createRpc([EMULATOR, SIMULATOR])
+        const booted: string[] = []
+        const candidates = [{ platformName: 'iOS', 'mobilecli:udid': EMULATOR.id }, { platformName: 'iOS', 'mobilecli:udid': SIMULATOR.id }]
+
+        await prepareDevices(rpc, [{ ...target(candidates[0]), candidates }], options(), booted)
+
+        expect(booted).toEqual([])
+        expect(vi.mocked(runMobilecli).mock.calls[0][1]).toEqual(['agent', 'install', '--device', SIMULATOR.id])
+    })
+
     it('names the first device of firstMatch if mobilecli knows none of them', async () => {
         const rpc = createRpc([EMULATOR])
         const candidates = [{ 'mobilecli:udid': 'not-there' }, { 'mobilecli:udid': 'nor-this' }]

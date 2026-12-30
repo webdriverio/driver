@@ -41,6 +41,15 @@ describe('listSessions', () => {
         expect(session.options).toBe(alwaysMatch)
     })
 
+    it('gives capabilities with only firstMatch an alwaysMatch, so the connection options reach the workers', () => {
+        const caps = [{ firstMatch: [{ 'mobilecli:udid': 'emulator-5554' }] }] as unknown as Capabilities.TestrunnerCapabilities
+        const [session] = listSessions(caps)
+
+        setConnection(session, '127.0.0.1', 13000)
+
+        expect((caps as unknown as { alwaysMatch: unknown }[])[0].alwaysMatch).toEqual({ protocol: 'http', hostname: '127.0.0.1', port: 13000, path: '/' })
+    })
+
     it('lists the instances of a multi-remote session with their own protocol', () => {
         const caps = {
             phone: { automationProtocol: '@wdio/mobilecli-driver', capabilities: { platformName: 'Android' } },

@@ -50,7 +50,14 @@ function unwrap (capabilities: Capabilities.RequestedStandaloneCapabilities): Pi
     if (!('alwaysMatch' in capabilities) && !('firstMatch' in capabilities)) {
         return { capabilities: capabilities as Session, options: capabilities as Session }
     }
-    const { alwaysMatch = {}, firstMatch = [] } = capabilities as Capabilities.W3CCapabilities
+    const w3c = capabilities as Capabilities.W3CCapabilities
+    /**
+     * the connection options go in `alwaysMatch`, so capabilities with only
+     * `firstMatch` get one: an object that is not theirs would not reach
+     * the workers
+     */
+    w3c.alwaysMatch ??= {}
+    const { alwaysMatch, firstMatch = [] } = w3c
     if (firstMatch.length === 0) {
         return { capabilities: alwaysMatch as Session, options: alwaysMatch as Session }
     }
