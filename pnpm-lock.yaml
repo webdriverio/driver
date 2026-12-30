@@ -248,6 +248,24 @@ importers:
         specifier: ^1.1.0
         version: 1.1.0(supports-color@7.2.0)
 
+  packages/mobilecli-driver:
+    dependencies:
+      '@wdio/logger':
+        specifier: ^10.2.0
+        version: 10.2.0
+      '@wdio/protocols':
+        specifier: ^10.2.0
+        version: 10.2.0
+      '@wdio/types':
+        specifier: ^10.2.0
+        version: 10.2.0
+      '@wdio/utils':
+        specifier: ^10.2.0
+        version: 10.2.0(proxy-agent@8.0.3(supports-color@7.2.0))(supports-color@7.2.0)
+      webdriver:
+        specifier: ^10.2.0
+        version: 10.2.0(proxy-agent@8.0.3(supports-color@7.2.0))(supports-color@7.2.0)
+
   packages/node-edgedriver:
     dependencies:
       '@zip.js/zip.js':
