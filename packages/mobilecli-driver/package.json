@@ -38,8 +38,10 @@
     "test:lint": "oxlint .",
     "test:typecheck": "tsc -p tsconfig.test.json",
     "test:unit": "vitest run --coverage",
+    "test:docs": "node scripts/generate-docs.mjs --check",
     "check:pack": "node ../../scripts/check-pack.mjs && publint && attw --pack . --profile esm-only",
-    "watch": "pnpm run build -- --watch"
+    "watch": "pnpm run build -- --watch",
+    "docs:generate": "pnpm run build && node scripts/generate-docs.mjs"
   },
   "dependencies": {
     "@wdio/logger": "^10.2.0",

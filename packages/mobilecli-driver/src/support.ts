@@ -1,12 +1,12 @@
 /**
- * What the driver supports, for the docs. The docs generator in
- * `infra/docs` reads this file to add the line "Mobilecli engine (beta):
- * supported" or "not supported yet" to the API pages, and to build the
- * table of supported commands on webdriver.io. Change it together with the
- * commands of the driver.
+ * What the driver supports, for the docs. `pnpm run docs:generate` writes
+ * it to `docs/support.json` and to the table of supported commands in
+ * `docs/commands.md`, and `pnpm test` fails when they are out of date.
+ * webdriver.io reads `docs/support.json` to add the line "Mobilecli engine
+ * (beta): supported" or "not supported yet" to its API pages. Change this
+ * file together with the commands of the driver.
  *
- * This file has no imports, so the docs generator can read it without
- * loading the driver.
+ * The links in the notes are links on webdriver.io.
  */
 
 /**
