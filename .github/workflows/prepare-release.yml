@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       driver:
-        description: 'Which driver to release ("all" only selects packages changed since their last tag; picking one forces its release)'
+        description: 'Which package to release ("all" only selects packages changed since their last tag; picking one forces its release)'
         required: true
         type: choice
         default: 'all'
@@ -13,6 +13,8 @@ on:
           - edgedriver
           - geckodriver
           - safaridriver
+          - mobilecli-driver
+          - mobilecli-service
       releaseType:
         description: "Release type - major, minor or patch"
         required: true
@@ -35,8 +37,10 @@ defaults:
     shell: bash
 
 env:
-  # npm name; the directory is packages/node-<name> and the tag <name>@<version>.
-  PACKAGES: edgedriver geckodriver safaridriver
+  # A browser driver: the npm name, in packages/node-<name>, with the tag <name>@<version>.
+  # A mobilecli package: npm name @wdio/<name>, in packages/<name>, with the tag @wdio/<name>@<version>
+  # (dir_of and npm_of in the steps). The driver comes before the service, which has it as a peer dependency.
+  PACKAGES: edgedriver geckodriver safaridriver mobilecli-driver mobilecli-service
   # the husky hooks lint and run every test on commit and push
   HUSKY: 0
 
@@ -80,13 +84,16 @@ jobs:
         # NPM Publish may still wait for approval, or its approval was rejected: bumping again would skip that version.
         # A package with no tag at all was never released, so its first release can be prepared.
         run: |
+          dir_of() { case "$1" in mobilecli-*) echo "packages/$1" ;; *) echo "packages/node-$1" ;; esac; }
+          npm_of() { case "$1" in mobilecli-*) echo "@wdio/$1" ;; *) echo "$1" ;; esac; }
           for name in $PACKAGES; do
-            version=$(node -p "require('./packages/node-$name/package.json').version")
-            if [ -z "$(git tag -l "$name@*")" ]; then
+            npm=$(npm_of "$name")
+            version=$(node -p "require('./$(dir_of "$name")/package.json').version")
+            if [ -z "$(git tag -l "$npm@*")" ]; then
               continue
             fi
-            if ! git rev-parse -q --verify "refs/tags/$name@$version" >/dev/null; then
-              echo "::error::$name $version is on main but has no $name@$version tag. Approve or re-run its NPM Publish run first."
+            if ! git rev-parse -q --verify "refs/tags/$npm@$version" >/dev/null; then
+              echo "::error::$npm $version is on main but has no $npm@$version tag. Approve or re-run its NPM Publish run first."
               exit 1
             fi
           done
@@ -96,14 +103,19 @@ jobs:
           DRIVER: ${{ inputs.driver }}
         # The same scope as the release notes: gitRawCommitsOpts.path is the package directory (.release-it.json).
         run: |
+          dir_of() { case "$1" in mobilecli-*) echo "packages/$1" ;; *) echo "packages/node-$1" ;; esac; }
+          npm_of() { case "$1" in mobilecli-*) echo "@wdio/$1" ;; *) echo "$1" ;; esac; }
           if [ "$DRIVER" = "all" ]; then
             selected=()
             for name in $PACKAGES; do
-              last_tag=$(git tag -l "${name}@*" --sort=-v:refname | head -n1)
-              if [ -z "$last_tag" ]; then
+              last_tag=$(git tag -l "$(npm_of "$name")@*" --sort=-v:refname | head -n1)
+              if [ -z "$last_tag" ] && [ "$name" != "${name#mobilecli-}" ]; then
+                # else a release of a browser driver would also publish these for the first time
+                echo "$name: not released yet, skipping: pick it by name for its first release"
+              elif [ -z "$last_tag" ]; then
                 echo "$name: no previous release tag, including"
                 selected+=("$name")
-              elif ! git diff --quiet "$last_tag"..HEAD -- "packages/node-$name"; then
+              elif ! git diff --quiet "$last_tag"..HEAD -- "$(dir_of "$name")"; then
                 echo "$name: changes since $last_tag, including"
                 selected+=("$name")
               else
@@ -124,10 +136,13 @@ jobs:
           SELECTED: ${{ steps.select.outputs.packages }}
           RELEASE_TYPE: ${{ inputs.releaseType }}
         run: |
+          dir_of() { case "$1" in mobilecli-*) echo "packages/$1" ;; *) echo "packages/node-$1" ;; esac; }
+          npm_of() { case "$1" in mobilecli-*) echo "@wdio/$1" ;; *) echo "$1" ;; esac; }
           rows="" tags="" summary=""
           : > "$RUNNER_TEMP/notes.md"
           for name in $SELECTED; do
-            dir="packages/node-$name"
+            dir=$(dir_of "$name")
+            npm=$(npm_of "$name")
             old=$(node -p "require('./$dir/package.json').version")
             new=$(cd "$dir" && npm version "$RELEASE_TYPE" --no-git-tag-version --ignore-scripts)
             new=${new#v}
@@ -135,12 +150,12 @@ jobs:
             # --no-npm: release-it otherwise stops on "Not authenticated with npm"; the bump made the tree dirty.
             notes=$(cd "$dir" && pnpm exec release-it "$new" --changelog --ci --no-npm --no-git.requireCleanWorkingDir | sed -n '/^## /,$p')
             if [ -z "$notes" ]; then
-              echo "::error::release-it made no release notes for $name $new."
+              echo "::error::release-it made no release notes for $npm $new."
               exit 1
             fi
-            printf '<details><summary>%s %s</summary>\n\n%s\n\n</details>\n\n' "$name" "$new" "$notes" >> "$RUNNER_TEMP/notes.md"
-            rows+="| $name | $old | $new |"$'\n'
-            tags+="${tags:+, }\`$name@$new\`"
+            printf '<details><summary>%s %s</summary>\n\n%s\n\n</details>\n\n' "$npm" "$new" "$notes" >> "$RUNNER_TEMP/notes.md"
+            rows+="| $npm | $old | $new |"$'\n'
+            tags+="${tags:+, }\`$npm@$new\`"
             summary+="${summary:+, }$name v$new"
           done
           set -- $SELECTED
@@ -172,7 +187,7 @@ jobs:
           git config user.name "$ACTOR"
           git config user.email "${ACTOR_ID}+${ACTOR}@users.noreply.github.com"
           git switch -c "$BRANCH"
-          git add packages/node-*/package.json
+          git add packages/*/package.json
           git commit -m "$TITLE"
           git push origin "$BRANCH"
           node -e '

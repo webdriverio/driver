@@ -17,8 +17,10 @@ defaults:
     shell: bash
 
 env:
-  # npm name; the directory is packages/node-<name> and the tag <name>@<version>.
-  PACKAGES: edgedriver geckodriver safaridriver
+  # A browser driver: the npm name, in packages/node-<name>, with the tag <name>@<version>.
+  # A mobilecli package: npm name @wdio/<name>, in packages/<name>, with the tag @wdio/<name>@<version>
+  # (dir_of and npm_of in the steps). The driver comes before the service, which has it as a peer dependency.
+  PACKAGES: edgedriver geckodriver safaridriver mobilecli-driver mobilecli-service
   # the husky pre-push hook runs every test on the tag push
   HUSKY: 0
 
@@ -38,25 +40,32 @@ jobs:
       - id: set
         # Only the commit that changed the version releases it: a later push that touches package.json
         # (a Dependabot merge) must not start a second run that publishes and tags a different commit.
+        # A package that this commit adds is not released either: its first release is a version PR too.
         run: |
+          dir_of() { case "$1" in mobilecli-*) echo "packages/$1" ;; *) echo "packages/node-$1" ;; esac; }
+          npm_of() { case "$1" in mobilecli-*) echo "@wdio/$1" ;; *) echo "$1" ;; esac; }
           selected=()
           for name in $PACKAGES; do
-            file="packages/node-$name/package.json"
+            dir=$(dir_of "$name")
+            npm=$(npm_of "$name")
+            file="$dir/package.json"
             version=$(node -p "require('./$file').version")
             before=$(git show "HEAD^:$file" 2>/dev/null | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version" 2>/dev/null || true)
-            if [ "$version" = "$before" ]; then
-              echo "$name $version: version not changed by this commit, skipping"
-            elif git rev-parse -q --verify "refs/tags/$name@$version" >/dev/null; then
-              echo "$name $version: already tagged, skipping"
+            if [ -z "$before" ]; then
+              echo "$npm $version: added by this commit, skipping"
+            elif [ "$version" = "$before" ]; then
+              echo "$npm $version: version not changed by this commit, skipping"
+            elif git rev-parse -q --verify "refs/tags/$npm@$version" >/dev/null; then
+              echo "$npm $version: already tagged, skipping"
             else
-              echo "$name $version: no tag, releasing"
-              selected+=("$name")
+              echo "$npm $version: no tag, releasing"
+              selected+=("$(jq -nc --arg name "$name" --arg npm "$npm" --arg dir "$dir" '{name: $name, npm: $npm, dir: $dir}')")
             fi
           done
           if [ ${#selected[@]} -eq 0 ]; then
             packages_json="[]"
           else
-            packages_json=$(printf '%s\n' "${selected[@]}" | jq -R . | jq -sc .)
+            packages_json=$(printf '%s\n' "${selected[@]}" | jq -sc .)
           fi
           echo "packages=$packages_json" >> "$GITHUB_OUTPUT"
 
@@ -86,15 +95,15 @@ jobs:
     # Per job, not per workflow: every Dependabot merge also starts this workflow, and a workflow-level
     # group keeps only one pending run, so a later run could cancel a release that waits in the queue.
     concurrency:
-      group: publish-${{ matrix.package }}
+      group: publish-${{ matrix.package.name }}
       cancel-in-progress: false
     permissions:
       contents: write # push the tag, create the GitHub release
       actions: read # read who approved the release environment
       id-token: write # npm trusted publishing and provenance
     env:
-      PKG: ${{ matrix.package }}
-      DIR: packages/node-${{ matrix.package }}
+      PKG: ${{ matrix.package.npm }}
+      DIR: ${{ matrix.package.dir }}
     steps:
       - name: Clone Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -130,7 +139,8 @@ jobs:
           fi
           cat "$RUNNER_TEMP/notes.md"
       - name: Build Package
-        run: pnpm --filter "./$DIR" run build
+        # with its workspace dependencies: the mobilecli service is built against the types of the driver
+        run: pnpm --filter "./$DIR..." run build
       - name: Publish to npm
         env:
           VERSION: ${{ steps.notes.outputs.version }}

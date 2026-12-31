@@ -1,10 +1,11 @@
 ---
 name: driver-release
 description: >-
-  Release edgedriver, geckodriver or safaridriver to npm with "Prepare
-  Release", the version PR and "NPM Publish", and follow up in webdriverio.
-  Use when picking a release type, preparing, approving or checking a release,
-  or when a fix must reach WebdriverIO 9.
+  Release edgedriver, geckodriver, safaridriver, @wdio/mobilecli-driver or
+  @wdio/mobilecli-service to npm with "Prepare Release", the version PR and
+  "NPM Publish", and follow up in webdriverio. Use when picking a release
+  type, preparing, approving or checking a release, or when a fix must reach
+  WebdriverIO 9.
 metadata:
   internal: true
 ---
@@ -16,7 +17,9 @@ metadata:
 `package.json` and opens a version PR. Its merge starts "NPM Publish"
 ([release.yml](../../../.github/workflows/release.yml)), which waits for a
 `release` approval, then publishes with npm trusted publishing (OIDC), tags
-`<driver>@<version>` on the merge commit, and creates the GitHub release.
+`<driver>@<version>` on the merge commit (`@wdio/mobilecli-driver@<version>`
+and `@wdio/mobilecli-service@<version>` for the mobilecli packages), and
+creates the GitHub release.
 Publishing from a laptop with `npm publish` bypasses provenance; release
 through the workflows only.
 
@@ -72,6 +75,34 @@ After the publish, open a webdriverio PR that moves the ranges in
 `packages/wdio-utils/package.json` (all three drivers) and
 `packages/wdio-browser-runner/package.json` (`geckodriver`) to the new major.
 Before that PR, its CI cannot install a version that is not on npm.
+
+## The mobilecli packages
+
+`@wdio/mobilecli-driver` and `@wdio/mobilecli-service` are released with the
+same workflows. What differs from the browser drivers:
+
+- **First release:** `driver: all` skips a mobilecli package that has no tag
+  yet, so that a release of a browser driver does not publish it. Run "Prepare
+  Release" once per package, by name, the driver first. The merge of the pull
+  request that adds a package does not publish it. Before the first release,
+  npm needs a trusted publisher for the package (this repo, `release.yml`,
+  environment `npm`): without one the publish step fails.
+- **Order:** the driver first, then the service. `driver: all` keeps that
+  order. The service has the driver as an optional peer dependency: when a
+  driver release leaves the range of `peerDependencies` in
+  `packages/mobilecli-service/package.json`, widen it in the same pull request
+  as the change that needs it.
+- **Release type:** both are in beta on `0.x`. A change that breaks a test or
+  a config is a `minor`, anything else a `patch`. `@wdio/*`, `webdriver` and
+  `webdriverio` follow the WebdriverIO major: a new one is a breaking change.
+- **Check:** `npm view @wdio/mobilecli-driver@<version> version engines dependencies`,
+  and for the service also `peerDependencies`: no range may say `workspace:`.
+- **Docs on webdriver.io:** after a driver release, open a webdriverio PR that
+  sets `docsSha` in `infra/docs/src/mobilecliDocs.ts` to the release commit.
+  webdriver.io shows the pages of `packages/mobilecli-driver/docs` and the
+  support list `docs/support.json` of that commit, so a docs change is not
+  live before this. The page of the service is its README on `main`.
+- WebdriverIO does not depend on these packages, so step 5 does not apply.
 
 ## WebdriverIO 9 fixes
 
