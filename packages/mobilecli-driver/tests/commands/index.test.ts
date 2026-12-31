@@ -508,6 +508,21 @@ describe('addApiCommands', () => {
         expect(getMethods(fetchMock)).toContain('io.swipe')
     })
 
+    it('does not look for the scrollableElement of a swipe() with from and to, which does not need it', async () => {
+        const session = createSession(ANDROID_DEVICE)
+        const fetchMock = mockServer({ 'device.io.swipe': () => ({ status: 'ok' }), 'device.dump.ui': () => ({ elements: ANDROID_TREE }) })
+        const waitForExist = vi.fn().mockRejectedValue(new Error('element wasn\'t found'))
+        const then = vi.fn()
+
+        await getBrowserCommands(session).swipe.call({ emit: vi.fn() }, vi.fn(), { scrollableElement: { waitForExist }, from: { x: 10, y: 20 }, to: { x: 30, y: 40 } })
+        // oxlint-disable-next-line unicorn/no-thenable -- an element of `$(selector)` is one
+        await getBrowserCommands(session).swipe.call({ emit: vi.fn() }, vi.fn(), { scrollableElement: { then }, from: { x: 10, y: 20 }, to: { x: 30, y: 40 } })
+
+        expect(getMethods(fetchMock).filter((method) => method === 'io.swipe')).toHaveLength(2)
+        expect(waitForExist).not.toHaveBeenCalled()
+        expect(then).not.toHaveBeenCalled()
+    })
+
     it('finds an element without an id before its pinch(), zoom() or doubleClick() has its turn', async () => {
         const session = createSession(ANDROID_DEVICE)
         mockServer({ 'device.io.gesture': () => ({ status: 'ok' }), 'device.io.doubletap': () => ({ status: 'ok' }), 'device.dump.ui': () => ({ elements: ANDROID_TREE }) })

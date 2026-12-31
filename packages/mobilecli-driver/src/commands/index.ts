@@ -209,8 +209,13 @@ export function getBrowserApiCommands (session: Session): Record<string, Browser
 
     return {
         async swipe (_original, options?: SwipeOptions) {
-            // found before the swipe has its turn, see `findFirst`
-            const scrollableElement = await options?.scrollableElement
+            /**
+             * found before the swipe has its turn, see `findFirst`. Not
+             * with `from` and `to`, which win over the element: such a
+             * swipe does not need it, so it does not wait for it either
+             */
+            const needsElement = !(options?.from && options?.to)
+            const scrollableElement = needsElement ? await options?.scrollableElement : undefined
             if (scrollableElement) {
                 await findFirst(scrollableElement)
                 return swipeCommand.call(this, { ...options, scrollableElement })
