@@ -1,6 +1,7 @@
 import logger from '@wdio/logger'
 import { ELEMENT_KEY } from 'webdriver'
 
+import { getScreenshotOptions } from './commands/saveScreenshot.js'
 import { PACKAGE_NAME, SUPPORTED_STRATEGIES } from './constants.js'
 import { ElementError, type Observation } from './elements.js'
 import { findNodes, isNodeEnabled, isNodeOnScreen, isNodeVisible, toTreeSelector, type DumpResult, type TreeNode } from './tree.js'
@@ -289,7 +290,7 @@ export async function waitForStillScreen (session: Session) {
  * `stillScreenshots` of the command that runs now, else the setting
  */
 export function isStillScreenshot (session: Session) {
-    return session.screenshotOptions?.stillScreenshots ?? session.settings.stillScreenshots
+    return getScreenshotOptions(session)?.stillScreenshots ?? session.settings.stillScreenshots
 }
 
 /**
@@ -298,7 +299,7 @@ export function isStillScreenshot (session: Session) {
  * the setting
  */
 export function isScrollIntoViewScreenshot (session: Session) {
-    return session.screenshotOptions?.scrollIntoViewScreenshots ?? session.settings.scrollIntoViewScreenshots
+    return getScreenshotOptions(session)?.scrollIntoViewScreenshots ?? session.settings.scrollIntoViewScreenshots
 }
 
 /**
@@ -330,7 +331,7 @@ export async function waitForStillScreenIfNeeded (session: Session) {
  * Mobilewright: `screen.screenshot()`, and `locator.screenshot()` with a `clip`
  */
 export async function captureScreen (session: Session, clip?: TreeNode['rect']) {
-    const { clip: givenClip, ...image } = session.screenshotOptions?.image ?? { format: 'png' }
+    const { clip: givenClip, ...image } = getScreenshotOptions(session)?.image ?? { format: 'png' }
     const params: Record<string, unknown> = { deviceId: session.device.id, ...image }
     clip ??= givenClip
     if (clip) {

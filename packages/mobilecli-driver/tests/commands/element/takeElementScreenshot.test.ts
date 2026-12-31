@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
+import { withScreenshotOptions } from '../../../src/commands/saveScreenshot.js'
 import { takeElementScreenshot } from '../../../src/commands/element/takeElementScreenshot.js'
 import { STILL_SCREEN_WINDOW } from '../../../src/screen.js'
 import type { TreeNode } from '../../../src/tree.js'
@@ -98,9 +99,8 @@ describe('takeElementScreenshot', () => {
         const { session, fetchMock } = setUp({ x: 76, y: 300, width: 250, height: 250 }, { device: ANDROID_DEVICE })
         const card = await findElementId(session, 'accessibility id', 'logo', { justNow: true })
         fetchMock.mockClear()
-        session.screenshotOptions = { stillScreenshots: true }
 
-        await takeElementScreenshot(session, card)
+        await withScreenshotOptions(session, { stillScreenshots: true }, () => takeElementScreenshot(session, card))
 
         expect(getMethods(fetchMock)).toEqual(['dump.ui', 'screenshot'])
     })
@@ -218,15 +218,15 @@ describe('takeElementScreenshot', () => {
 
         it('takes scrollIntoViewScreenshots of saveScreenshot() over the setting', async () => {
             const notScrolling = setUpCarousel({ x: 342, y: 367, width: 342, height: 306 })
-            notScrolling.session.screenshotOptions = { scrollIntoViewScreenshots: false }
-            await takeElementScreenshot(notScrolling.session, await findElementId(notScrolling.session, 'accessibility id', 'card'))
+            const hidden = await findElementId(notScrolling.session, 'accessibility id', 'card')
+            await withScreenshotOptions(notScrolling.session, { scrollIntoViewScreenshots: false }, () => takeElementScreenshot(notScrolling.session, hidden))
             expect(scrollUntilParams(notScrolling.fetchMock)).toEqual([])
 
             const scrolling = setUpCarousel({ x: 342, y: 367, width: 342, height: 306 }, {
                 after: { x: 8, y: 367, width: 342, height: 306 }, scrollIntoViewScreenshots: false
             })
-            scrolling.session.screenshotOptions = { scrollIntoViewScreenshots: true }
-            await screenshotOnIOS(scrolling.session, await findElementId(scrolling.session, 'accessibility id', 'card'))
+            const card = await findElementId(scrolling.session, 'accessibility id', 'card')
+            await withScreenshotOptions(scrolling.session, { scrollIntoViewScreenshots: true }, () => screenshotOnIOS(scrolling.session, card))
             expect(scrollUntilParams(scrolling.fetchMock)).toEqual([expect.objectContaining({ fullyVisible: true })])
         })
 

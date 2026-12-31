@@ -6,6 +6,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import logger from '@wdio/logger'
 import { CommandRuntimeOptions } from 'webdriver'
 
+import { getScreenshotOptions } from '../../src/commands/saveScreenshot.js'
 import { addApiCommands, getLoggedResult, getProtocolCommands, getShownArgs } from '../../src/commands/index.js'
 import type { Session } from '../../src/types.js'
 import { ANDROID_DEVICE, IOS_DEVICE, getRequests, mockServer } from '../__fixtures__/server.js'
@@ -186,7 +187,7 @@ describe('addApiCommands', () => {
         const session = createSession()
         const seen: unknown[] = []
         const original = vi.fn(async (..._args: unknown[]) => {
-            seen.push(session.screenshotOptions)
+            seen.push(getScreenshotOptions(session))
             return 'buffer'
         })
         const saveScreenshot = getBrowserCommands(session).saveScreenshot
@@ -197,7 +198,7 @@ describe('addApiCommands', () => {
 
         expect(seen).toEqual([{ stillScreenshots: true }, { stillScreenshots: false }, {}])
         expect(original.mock.calls).toEqual([['./screen.png'], ['./screen.png'], ['./screen.png']])
-        expect(session.screenshotOptions).toBeUndefined()
+        expect(getScreenshotOptions(session)).toBeUndefined()
     })
 
     describe('an image that is not a plain PNG', () => {
@@ -211,7 +212,7 @@ describe('addApiCommands', () => {
             const session = createSession()
             const seen: unknown[] = []
             const browser = { emit: vi.fn(), takeScreenshot: vi.fn(async () => {
-                seen.push(session.screenshotOptions)
+                seen.push(getScreenshotOptions(session))
                 return Buffer.from('jpeg').toString('base64')
             }) }
             const original = vi.fn()
@@ -231,16 +232,16 @@ describe('addApiCommands', () => {
             expect(result).toEqual(Buffer.from('jpeg'))
             expect(await fs.readFile(file, 'utf8')).toBe('jpeg')
             expect(original).not.toHaveBeenCalled()
-            expect(session.screenshotOptions).toBeUndefined()
+            expect(getScreenshotOptions(session)).toBeUndefined()
         })
 
-        it('runs two saveScreenshot() at the same time one after the other, each with its own options, also after one that failed', async () => {
+        it('gives two saveScreenshot() at the same time each its own options, also next to one that failed', async () => {
             const session = createSession()
-            const seen: unknown[] = []
+            const changed: boolean[] = []
             const browser = { emit: vi.fn(), takeScreenshot: vi.fn(async () => {
-                const options = session.screenshotOptions
+                const options = getScreenshotOptions(session)
                 await new Promise((resolve) => setTimeout(resolve, 5))
-                seen.push(options, session.screenshotOptions)
+                changed.push(getScreenshotOptions(session) !== options)
                 return Buffer.from(JSON.stringify(options)).toString('base64')
             }) }
             const saveScreenshot = getBrowserCommands(session).saveScreenshot
@@ -253,22 +254,62 @@ describe('addApiCommands', () => {
                 saveScreenshot.call(browser, vi.fn(), path.join(folder, 'part.png'), { clip })
             ])
 
-            const jpegOptions = { image: { format: 'jpeg', quality: 50 } }
-            const partOptions = { image: { format: 'png', clip } }
             expect(failed.status).toBe('rejected')
-            expect(seen).toEqual([jpegOptions, jpegOptions, partOptions, partOptions])
-            expect(JSON.parse(await fs.readFile(path.join(folder, 'screen.jpg'), 'utf8'))).toEqual(jpegOptions)
-            expect(JSON.parse(await fs.readFile(path.join(folder, 'part.png'), 'utf8'))).toEqual(partOptions)
+            expect(changed).toEqual([false, false])
+            expect(JSON.parse(await fs.readFile(path.join(folder, 'screen.jpg'), 'utf8'))).toEqual({ image: { format: 'jpeg', quality: 50 } })
+            expect(JSON.parse(await fs.readFile(path.join(folder, 'part.png'), 'utf8'))).toEqual({ image: { format: 'png', clip } })
             expect(jpeg.status).toBe('fulfilled')
             expect(part.status).toBe('fulfilled')
-            expect(session.screenshotOptions).toBeUndefined()
+            expect(getScreenshotOptions(session)).toBeUndefined()
+        })
+
+        it('runs a saveScreenshot() of a command hook while another takes its screenshot, each with its own options', async () => {
+            const session = createSession()
+            const saveScreenshot = getBrowserCommands(session).saveScreenshot
+            let inHook = false
+            const browser = { emit: vi.fn(), takeScreenshot: vi.fn(async (): Promise<string> => {
+                // as `beforeCommand` of WebdriverIO, which runs for takeScreenshot() and not for a command of the hook
+                if (!inHook) {
+                    inHook = true
+                    await saveScreenshot.call(browser, vi.fn(), path.join(folder, 'hook.jpg'), { quality: 10 })
+                    inHook = false
+                }
+                return Buffer.from(JSON.stringify(getScreenshotOptions(session))).toString('base64')
+            }) }
+
+            await saveScreenshot.call(browser, vi.fn(), path.join(folder, 'test.png'), { scale: 0.5 })
+            await saveScreenshot.call(browser, vi.fn(), path.join(folder, 'next.jpg'))
+
+            expect(JSON.parse(await fs.readFile(path.join(folder, 'hook.jpg'), 'utf8'))).toEqual({ image: { format: 'jpeg', quality: 10 } })
+            expect(JSON.parse(await fs.readFile(path.join(folder, 'test.png'), 'utf8'))).toEqual({ image: { format: 'png', scale: 0.5 } })
+            expect(JSON.parse(await fs.readFile(path.join(folder, 'next.jpg'), 'utf8'))).toEqual({ image: { format: 'jpeg' } })
+        })
+
+        it('keeps the options from a takeScreenshot() that is not a part of the saveScreenshot(), and from another session', async () => {
+            const session = createSession()
+            const other = createSession()
+            const seen: unknown[] = []
+            let release = () => {}
+            const browser = { emit: vi.fn(), takeScreenshot: vi.fn(async () => {
+                seen.push(getScreenshotOptions(other))
+                await new Promise<void>((resolve) => { release = resolve })
+                return ''
+            }) }
+
+            const saving = getBrowserCommands(session).saveScreenshot.call(browser, vi.fn(), path.join(folder, 'screen.jpg'))
+            await vi.waitFor(() => expect(browser.takeScreenshot).toHaveBeenCalled())
+            seen.push(getScreenshotOptions(session))
+            release()
+            await saving
+
+            expect(seen).toEqual([undefined, undefined])
         })
 
         it('saves a JPEG of an element itself', async () => {
             const session = createSession()
             const seen: unknown[] = []
             const element = Object.assign(createElement('element-1'), { takeElementScreenshot: vi.fn(async (_id: string) => {
-                seen.push(session.screenshotOptions)
+                seen.push(getScreenshotOptions(session))
                 return Buffer.from('card').toString('base64')
             }) })
             const file = path.join(folder, 'card.jpg')
@@ -336,7 +377,7 @@ describe('addApiCommands', () => {
             .rejects.toThrow('The option "stillScreenshots" of saveScreenshot() has to be true or false, got: "yes"')
         await expect(saveScreenshot.call({ emit: vi.fn() }, vi.fn().mockRejectedValue(new Error('no folder')), './x/screen.png', { stillScreenshots: true }))
             .rejects.toThrow('no folder')
-        expect(session.screenshotOptions).toBeUndefined()
+        expect(getScreenshotOptions(session)).toBeUndefined()
     })
 
     it('makes keys() of the browser device.io.text and device.io.keys, and not the key actions of WebdriverIO', async () => {
@@ -416,7 +457,7 @@ describe('addApiCommands', () => {
         const session = createSession()
         const seen: unknown[] = []
         const original = vi.fn(async (..._args: unknown[]) => {
-            seen.push(session.screenshotOptions)
+            seen.push(getScreenshotOptions(session))
         })
         const element = createElement('element-1')
 
@@ -426,7 +467,7 @@ describe('addApiCommands', () => {
 
         expect(seen).toEqual([{ stillScreenshots: true }, { scrollIntoViewScreenshots: false }, {}])
         expect(original.mock.calls).toEqual([['./logo.png'], ['./logo.png'], ['./logo.png']])
-        expect(session.screenshotOptions).toBeUndefined()
+        expect(getScreenshotOptions(session)).toBeUndefined()
         expect(original.mock.contexts[0]).toBe(element)
         expect(element.waitForExist).not.toHaveBeenCalled()
     })

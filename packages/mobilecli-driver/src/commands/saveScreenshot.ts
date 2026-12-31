@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
@@ -111,26 +112,31 @@ export function parseScreenshotOptions (filepath: unknown, options: unknown, for
 }
 
 /**
- * Run a screenshot command with the options of `saveScreenshot()`, which
- * win over the settings while it runs, see `isStillScreenshot`,
- * `isScrollIntoViewScreenshot` and `captureScreen`. The commands
- * `takeScreenshot` and `takeElementScreenshot` take no options, so the
- * options are on the session while the command runs. Two `saveScreenshot()`
- * at the same time (`Promise.all`) run one after the other, so that the
- * second does not change the options of the first.
+ * The options of the `saveScreenshot()` that the code that runs now is a
+ * part of. In the async context and not on the session, so that every call
+ * has its own: two at the same time (`Promise.all`), and one in a command
+ * hook of WebdriverIO that runs while another takes its screenshot.
+ */
+const running = new AsyncLocalStorage<{ session: Session, run: ScreenshotRun }>()
+
+/**
+ * The options of the `saveScreenshot()` of this session that runs now, which
+ * win over the settings, see `isStillScreenshot`,
+ * `isScrollIntoViewScreenshot` and `captureScreen`
+ */
+export function getScreenshotOptions (session: Session): ScreenshotRun | undefined {
+    const store = running.getStore()
+    return store?.session === session ? store.run : undefined
+}
+
+/**
+ * Run a screenshot command with the options of `saveScreenshot()`. The
+ * commands `takeScreenshot` and `takeElementScreenshot` take no options, so
+ * they read them with `getScreenshotOptions`. A `takeScreenshot()` that is
+ * not a part of this call does not get them.
  */
 export function withScreenshotOptions<T> (session: Session, run: ScreenshotRun, command: () => Promise<T>): Promise<T> {
-    const result = (session.screenshotQueue ?? Promise.resolve()).then(async () => {
-        session.screenshotOptions = run
-        try {
-            return await command()
-        } finally {
-            session.screenshotOptions = undefined
-        }
-    })
-    // the next one also runs after one that failed
-    session.screenshotQueue = result.then(() => {}, () => {})
-    return result
+    return running.run({ session, run }, command)
 }
 
 /**

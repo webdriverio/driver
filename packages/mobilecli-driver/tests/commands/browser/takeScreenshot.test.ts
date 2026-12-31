@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
+import { withScreenshotOptions } from '../../../src/commands/saveScreenshot.js'
 import { takeScreenshot } from '../../../src/commands/browser/takeScreenshot.js'
 import { swipe } from '../../../src/commands/mobile/swipe.js'
 import { STILL_SCREEN_TIMEOUT, STILL_SCREEN_WINDOW } from '../../../src/screen.js'
@@ -163,9 +164,9 @@ describe('takeScreenshot', () => {
     it('asks mobilecli for the image of the options of saveScreenshot(): a JPEG, smaller, a part of the screen', async () => {
         const fetchMock = mockScreenshots()
         const session = createSession()
-        session.screenshotOptions = { image: { format: 'jpeg', quality: 50, scale: 0.5, maxSize: 800, clip: { x: 0.5, y: 100, width: 200, height: 300 } } }
+        const image = { format: 'jpeg' as const, quality: 50, scale: 0.5, maxSize: 800, clip: { x: 0.5, y: 100, width: 200, height: 300 } }
 
-        await takeScreenshot(session)
+        await withScreenshotOptions(session, { image }, () => takeScreenshot(session))
 
         expect(getRequests(fetchMock).filter(({ method }) => method === 'device.screenshot').map(({ params }) => params)).toEqual([{
             deviceId: session.device.id, format: 'jpeg', quality: 50, scale: 0.5, maxSize: 800, clip: { x: 0, y: 100, width: 201, height: 300 }
@@ -175,12 +176,10 @@ describe('takeScreenshot', () => {
     it('takes stillScreenshots of saveScreenshot() over the setting', async () => {
         const fetchMock = mockScreenshots()
         const waiting = createSession(ANDROID_DEVICE)
-        waiting.screenshotOptions = { stillScreenshots: true }
         const notWaiting = stillSession(ANDROID_DEVICE)
-        notWaiting.screenshotOptions = { stillScreenshots: false }
 
-        await takeScreenshot(waiting)
-        await takeScreenshot(notWaiting)
+        await withScreenshotOptions(waiting, { stillScreenshots: true }, () => takeScreenshot(waiting))
+        await withScreenshotOptions(notWaiting, { stillScreenshots: false }, () => takeScreenshot(notWaiting))
 
         expect(getMethods(fetchMock)).toEqual(['dump.ui', 'screenshot', 'screenshot'])
     })

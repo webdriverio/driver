@@ -156,17 +156,6 @@ export interface Session {
      */
     lastDump?: ScreenDump
     /**
-     * the options of the driver of the screenshot command that runs now,
-     * which win over the settings, see `isStillScreenshot` and
-     * `isScrollIntoViewScreenshot`
-     */
-    screenshotOptions?: ScreenshotRun
-    /**
-     * the `saveScreenshot()` that runs now and those before it, see
-     * `withScreenshotOptions`
-     */
-    screenshotQueue?: Promise<void>
-    /**
      * the version of the mobilecli server, once a command asked for it, see
      * `checkAttributeSupport`
      */
