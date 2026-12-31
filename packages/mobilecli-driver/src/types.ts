@@ -162,6 +162,11 @@ export interface Session {
      */
     screenshotOptions?: ScreenshotRun
     /**
+     * the `saveScreenshot()` that runs now and those before it, see
+     * `withScreenshotOptions`
+     */
+    screenshotQueue?: Promise<void>
+    /**
      * the version of the mobilecli server, once a command asked for it, see
      * `checkAttributeSupport`
      */

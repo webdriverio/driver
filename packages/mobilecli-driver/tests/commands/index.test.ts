@@ -234,6 +234,36 @@ describe('addApiCommands', () => {
             expect(session.screenshotOptions).toBeUndefined()
         })
 
+        it('runs two saveScreenshot() at the same time one after the other, each with its own options, also after one that failed', async () => {
+            const session = createSession()
+            const seen: unknown[] = []
+            const browser = { emit: vi.fn(), takeScreenshot: vi.fn(async () => {
+                const options = session.screenshotOptions
+                await new Promise((resolve) => setTimeout(resolve, 5))
+                seen.push(options, session.screenshotOptions)
+                return Buffer.from(JSON.stringify(options)).toString('base64')
+            }) }
+            const saveScreenshot = getBrowserCommands(session).saveScreenshot
+            const clip = { x: 0, y: 0, width: 10, height: 10 }
+            const failing = vi.fn().mockRejectedValue(new Error('no screenshot'))
+
+            const [failed, jpeg, part] = await Promise.allSettled([
+                saveScreenshot.call(browser, failing, path.join(folder, 'plain.png')),
+                saveScreenshot.call(browser, vi.fn(), path.join(folder, 'screen.jpg'), { quality: 50 }),
+                saveScreenshot.call(browser, vi.fn(), path.join(folder, 'part.png'), { clip })
+            ])
+
+            const jpegOptions = { image: { format: 'jpeg', quality: 50 } }
+            const partOptions = { image: { format: 'png', clip } }
+            expect(failed.status).toBe('rejected')
+            expect(seen).toEqual([jpegOptions, jpegOptions, partOptions, partOptions])
+            expect(JSON.parse(await fs.readFile(path.join(folder, 'screen.jpg'), 'utf8'))).toEqual(jpegOptions)
+            expect(JSON.parse(await fs.readFile(path.join(folder, 'part.png'), 'utf8'))).toEqual(partOptions)
+            expect(jpeg.status).toBe('fulfilled')
+            expect(part.status).toBe('fulfilled')
+            expect(session.screenshotOptions).toBeUndefined()
+        })
+
         it('saves a JPEG of an element itself', async () => {
             const session = createSession()
             const seen: unknown[] = []

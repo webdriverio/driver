@@ -114,15 +114,23 @@ export function parseScreenshotOptions (filepath: unknown, options: unknown, for
  * Run a screenshot command with the options of `saveScreenshot()`, which
  * win over the settings while it runs, see `isStillScreenshot`,
  * `isScrollIntoViewScreenshot` and `captureScreen`. The commands
- * `takeScreenshot` and `takeElementScreenshot` take no options.
+ * `takeScreenshot` and `takeElementScreenshot` take no options, so the
+ * options are on the session while the command runs. Two `saveScreenshot()`
+ * at the same time (`Promise.all`) run one after the other, so that the
+ * second does not change the options of the first.
  */
-export async function withScreenshotOptions<T> (session: Session, run: ScreenshotRun, command: () => Promise<T>): Promise<T> {
-    session.screenshotOptions = run
-    try {
-        return await command()
-    } finally {
-        session.screenshotOptions = undefined
-    }
+export function withScreenshotOptions<T> (session: Session, run: ScreenshotRun, command: () => Promise<T>): Promise<T> {
+    const result = (session.screenshotQueue ?? Promise.resolve()).then(async () => {
+        session.screenshotOptions = run
+        try {
+            return await command()
+        } finally {
+            session.screenshotOptions = undefined
+        }
+    })
+    // the next one also runs after one that failed
+    session.screenshotQueue = result.then(() => {}, () => {})
+    return result
 }
 
 /**
