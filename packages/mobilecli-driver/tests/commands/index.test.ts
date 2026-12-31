@@ -1,16 +1,18 @@
+import { AsyncLocalStorage } from 'node:async_hooks'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
 import logger from '@wdio/logger'
-import { CommandRuntimeOptions } from 'webdriver'
+import { CommandRuntimeOptions, ELEMENT_KEY } from 'webdriver'
 
 import { getScreenshotOptions } from '../../src/commands/saveScreenshot.js'
 import { addApiCommands, getLoggedResult, getProtocolCommands, getShownArgs } from '../../src/commands/index.js'
 import type { Session } from '../../src/types.js'
 import { ANDROID_DEVICE, IOS_DEVICE, getRequests, mockServer } from '../__fixtures__/server.js'
 import { createSession, findElementId, getMethods, mockInput } from '../__fixtures__/session.js'
+import { ANDROID_TREE } from '../__fixtures__/trees.js'
 
 vi.mock('@wdio/logger', () => import(path.join(process.cwd(), 'tests', '__mocks__', '@wdio/logger')))
 
@@ -117,6 +119,81 @@ describe('getProtocolCommands', () => {
         expect(logged).not.toContain('secret')
         expect(logged).toContain('**MASKED**')
         expect(getRequests(fetchMock).at(-1)).toEqual({ method: 'device.io.text', params: { deviceId: IOS_DEVICE.id, text: 'secret' } })
+    })
+
+    describe('one command of a session at a time', () => {
+        const wait = () => new Promise((resolve) => setTimeout(resolve, 5))
+        const data = `data:image/png;base64,${Buffer.from('png').toString('base64')}`
+
+        it('runs commands that start at the same time one after the other, also after one that failed, as an Appium server does', async () => {
+            const steps: string[] = []
+            mockServer({
+                'device.screenshot': async () => {
+                    steps.push('start')
+                    await wait()
+                    steps.push('end')
+                    return { format: 'png', data }
+                }
+            })
+
+            const results = await Promise.allSettled([client.takeScreenshot(), client.navigateTo('https://webdriver.io'), client.takeScreenshot()])
+
+            expect(steps).toEqual(['start', 'end', 'start', 'end'])
+            expect(results.map(({ status }) => status)).toEqual(['fulfilled', 'rejected', 'fulfilled'])
+            expect(client.emit.mock.calls.map(([name, event]) => `${name} ${event.command}`)).toEqual([
+                'command takeScreenshot', 'result takeScreenshot', 'command navigateTo', 'result navigateTo', 'command takeScreenshot', 'result takeScreenshot'
+            ])
+        })
+
+        it('does not let a command wait for a command of another session', async () => {
+            const other = Object.create({}, { ...getProtocolCommands(createSession(ANDROID_DEVICE)), emit: { value: vi.fn() } })
+            const steps: string[] = []
+            mockServer({
+                'device.screenshot': async ({ deviceId }) => {
+                    steps.push(`start ${deviceId}`)
+                    await wait()
+                    return { format: 'png', data }
+                }
+            })
+
+            await Promise.all([client.takeScreenshot(), other.takeScreenshot()])
+
+            expect(steps).toEqual([`start ${IOS_DEVICE.id}`, `start ${ANDROID_DEVICE.id}`])
+        })
+
+        it('runs a command that is a part of the command that runs right away, as one of a command hook of WebdriverIO, so the session does not hang', async () => {
+            const steps: string[] = []
+            let inside = false
+            mockServer({
+                'device.screenshot': async () => {
+                    if (!inside) {
+                        inside = true
+                        steps.push('outer start')
+                        await client.setTimeouts(1000)
+                        await client.takeScreenshot()
+                        steps.push('outer end')
+                    } else {
+                        steps.push('inner')
+                    }
+                    return { format: 'png', data }
+                }
+            })
+
+            await client.takeScreenshot()
+            await client.takeScreenshot()
+
+            expect(steps).toEqual(['outer start', 'inner', 'outer end', 'inner'])
+            expect(session.timeouts).toEqual({ implicit: 1000 })
+        })
+
+        it('fails a command that waited for deleteSession()', async () => {
+            mockServer({})
+
+            const [ended, late] = await Promise.allSettled([client.deleteSession(), client.getPageSource()])
+
+            expect(ended.status).toBe('fulfilled')
+            expect((late as PromiseRejectedResult).reason.message).toBe('Can not run "getPageSource": the session session-1 has ended')
+        })
     })
 
     it('emits the error of a command', async () => {
@@ -409,6 +486,46 @@ describe('addApiCommands', () => {
 
         expect(getRequests(fetchMock)[0]).toEqual({ method: 'device.io.swipe', params: { deviceId: ANDROID_DEVICE.id, x1: 10, y1: 20, x2: 30, y2: 40 } })
         expect(original).not.toHaveBeenCalled()
+    })
+
+    it('finds a scrollableElement of swipe() that WebdriverIO did not look for yet before the swipe has its turn, so the session does not hang', async () => {
+        const session = createSession(ANDROID_DEVICE)
+        const fetchMock = mockServer({ 'device.io.swipe': () => ({ status: 'ok' }), 'device.dump.ui': () => ({ elements: ANDROID_TREE }) })
+        const client = Object.create({}, { ...getProtocolCommands(session), emit: { value: vi.fn() } })
+        /**
+         * as `$(selector)` of WebdriverIO: looked for when it is first
+         * awaited, in the async context of the test that made it
+         */
+        const inTest = AsyncLocalStorage.snapshot()
+        const scrollableElement = {
+            // oxlint-disable-next-line unicorn/no-thenable -- an element of `$(selector)` is one
+            then: (resolve: (element: object) => void, reject: (error: unknown) => void) => inTest(() => client.findElement('id', 'android:id/content'))
+                .then((reference: Record<string, string>) => resolve({ elementId: reference[ELEMENT_KEY], waitForExist: vi.fn() }), reject)
+        }
+
+        await getBrowserCommands(session).swipe.call({ emit: vi.fn() }, vi.fn(), { scrollableElement, direction: 'up' })
+
+        expect(getMethods(fetchMock)).toContain('io.swipe')
+    })
+
+    it('finds an element without an id before its pinch(), zoom() or doubleClick() has its turn', async () => {
+        const session = createSession(ANDROID_DEVICE)
+        mockServer({ 'device.io.gesture': () => ({ status: 'ok' }), 'device.io.doubletap': () => ({ status: 'ok' }), 'device.dump.ui': () => ({ elements: ANDROID_TREE }) })
+        const client = Object.create({}, { ...getProtocolCommands(session), emit: { value: vi.fn() } })
+        const inTest = AsyncLocalStorage.snapshot()
+        const commands = getCommands(session)
+
+        for (const name of ['pinch', 'zoom', 'doubleClick']) {
+            const element: Record<string, unknown> = { emit: vi.fn(), options: {} }
+            // as waitForExist() of an element of `$(selector)`, which looks in the async context of the test
+            element.waitForExist = vi.fn(async () => {
+                element.elementId = (await inTest(() => client.findElement('id', 'android:id/content')))[ELEMENT_KEY]
+            })
+
+            await commands[name].call(element, vi.fn())
+
+            expect(element.waitForExist).toHaveBeenCalledTimes(1)
+        }
     })
 
     it('runs swipe() and keys() of the browser as a command of the session: logged, with the timeout of now', async () => {

@@ -1,3 +1,5 @@
+import { AsyncLocalStorage } from 'node:async_hooks'
+
 import logger, { SENSITIVE_DATA_REPLACER } from '@wdio/logger'
 import { commandCallStructure } from '@wdio/utils'
 import { CommandRuntimeOptions } from 'webdriver'
@@ -155,13 +157,16 @@ export function getApiCommands (session: Session): Record<string, ApiCommand> {
         scrollIntoView (_original, options?: ScrollIntoViewOptions | boolean) {
             return scrollIntoView(session, this, options)
         },
-        pinch (_original, options?: PinchAndZoomOptions) {
+        async pinch (_original, options?: PinchAndZoomOptions) {
+            await findFirst(this)
             return pinchCommand.call(this, options)
         },
-        zoom (_original, options?: PinchAndZoomOptions) {
+        async zoom (_original, options?: PinchAndZoomOptions) {
+            await findFirst(this)
             return zoomCommand.call(this, options)
         },
-        doubleClick () {
+        async doubleClick () {
+            await findFirst(this)
             return doubleClickCommand.call(this)
         },
         async saveScreenshot (original, filepath, options) {
@@ -203,7 +208,13 @@ export function getBrowserApiCommands (session: Session): Record<string, Browser
     })
 
     return {
-        swipe (_original, options?: SwipeOptions) {
+        async swipe (_original, options?: SwipeOptions) {
+            // found before the swipe has its turn, see `findFirst`
+            const scrollableElement = await options?.scrollableElement
+            if (scrollableElement) {
+                await findFirst(scrollableElement)
+                return swipeCommand.call(this, { ...options, scrollableElement })
+            }
             return swipeCommand.call(this, options)
         },
         keys (_original, value?: unknown) {
@@ -365,29 +376,71 @@ export function getLoggedResult (name: string, value: unknown) {
 }
 
 /**
- * Log a command and tell the listeners of the client about it, the way the
- * `webdriver` package does. Reporters and services listen to these events.
+ * Find an element that WebdriverIO did not look for yet, before the command
+ * of the driver that needs it has its turn, see `runAlone`. An element of
+ * `$(selector)` is looked for when it is first awaited, in the async context
+ * of the test that made it: inside the command that runs, that look would
+ * wait for its turn behind that command, and the session would hang.
+ */
+async function findFirst (element: { elementId?: string, waitForExist: () => Promise<unknown> }) {
+    if (!element.elementId) {
+        await element.waitForExist()
+    }
+}
+
+/**
+ * the sessions that the code that runs now has a command of, see `runAlone`
+ */
+const running = new AsyncLocalStorage<Set<Session>>()
+
+/**
+ * Run a command of a session when the ones before it are done, as an Appium
+ * server does it. A command looks at the screen, moves it and looks again,
+ * so two at the same time (`Promise.all`) would cross: the screenshot of an
+ * element would be cut out at the place from before the swipe of the other.
+ * A command that is a part of the one that runs (a command of the client in
+ * a replaced command, or in a command hook of WebdriverIO that runs for
+ * it) does not wait for it, as that would hang the session.
+ */
+function runAlone<T> (session: Session, command: () => Promise<T>): Promise<T> {
+    const held = running.getStore()
+    if (held?.has(session)) {
+        return command()
+    }
+    const result = (session.commandQueue ?? Promise.resolve())
+        .then(() => running.run(new Set(held).add(session), command))
+    // the next one also runs after one that failed
+    session.commandQueue = result.then(() => {}, () => {})
+    return result
+}
+
+/**
+ * Run a command alone, see `runAlone`, log it and tell the listeners of the
+ * client about it, the way the `webdriver` package does. Reporters and
+ * services listen to these events.
  */
 function wrapCommand (session: Session, name: string, command: Command) {
-    return async function (this: Client, ...args: unknown[]) {
-        const shownArgs = getShownArgs(name, args)
-        const event = { command: name, method: 'POST', endpoint: session.rpc.url, body: { args: shownArgs } }
+    return function (this: Client, ...args: unknown[]) {
+        return runAlone(session, async () => {
+            const shownArgs = getShownArgs(name, args)
+            const event = { command: name, method: 'POST', endpoint: session.rpc.url, body: { args: shownArgs } }
 
-        try {
-            if (session.ended) {
-                throw new Error(`Can not run "${name}": the session ${session.id} has ended`)
+            try {
+                if (session.ended) {
+                    throw new Error(`Can not run "${name}": the session ${session.id} has ended`)
+                }
+
+                session.wait = getWaitOptions(session, this.options)
+                log.info('COMMAND', commandCallStructure(name, shownArgs))
+                this.emit('command', event)
+                const value = await command.call(this, session, ...args as never[])
+                log.info('RESULT', getLoggedResult(name, value))
+                this.emit('result', { ...event, result: { value } })
+                return value
+            } catch (error) {
+                this.emit('result', { ...event, result: { error } })
+                throw error
             }
-
-            session.wait = getWaitOptions(session, this.options)
-            log.info('COMMAND', commandCallStructure(name, shownArgs))
-            this.emit('command', event)
-            const value = await command.call(this, session, ...args as never[])
-            log.info('RESULT', getLoggedResult(name, value))
-            this.emit('result', { ...event, result: { value } })
-            return value
-        } catch (error) {
-            this.emit('result', { ...event, result: { error } })
-            throw error
-        }
+        })
     }
 }

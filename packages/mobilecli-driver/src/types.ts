@@ -156,6 +156,10 @@ export interface Session {
      */
     lastDump?: ScreenDump
     /**
+     * the command that runs now and those before it, see `runAlone`
+     */
+    commandQueue?: Promise<void>
+    /**
      * the version of the mobilecli server, once a command asked for it, see
      * `checkAttributeSupport`
      */
