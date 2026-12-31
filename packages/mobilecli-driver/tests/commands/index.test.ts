@@ -1,10 +1,12 @@
+import fs from 'node:fs/promises'
+import os from 'node:os'
 import path from 'node:path'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
 import logger from '@wdio/logger'
 import { CommandRuntimeOptions } from 'webdriver'
 
-import { addApiCommands, getProtocolCommands, getShownArgs } from '../../src/commands/index.js'
+import { addApiCommands, getLoggedResult, getProtocolCommands, getShownArgs } from '../../src/commands/index.js'
 import type { Session } from '../../src/types.js'
 import { ANDROID_DEVICE, IOS_DEVICE, getRequests, mockServer } from '../__fixtures__/server.js'
 import { createSession, findElementId, getMethods, mockInput } from '../__fixtures__/session.js'
@@ -148,12 +150,26 @@ describe('getShownArgs', () => {
     })
 })
 
+describe('getLoggedResult', () => {
+    it('cuts a screenshot in the log, as the webdriver package does', () => {
+        const png = 'iVBORw0KGgo'.repeat(10)
+        expect(getLoggedResult('takeScreenshot', png)).toBe(`${png.slice(0, 61)}...`)
+        expect(getLoggedResult('takeElementScreenshot', png)).toBe(`${png.slice(0, 61)}...`)
+    })
+
+    it('logs other results as they are', () => {
+        const text = 'a'.repeat(100)
+        expect(getLoggedResult('getElementText', text)).toBe(text)
+        expect(getLoggedResult('takeScreenshot', 'short')).toBe('short')
+    })
+})
+
 describe('addApiCommands', () => {
     /**
      * the commands that the driver replaces, of an element or of the browser
      */
     const getReplaced = (session: Session, attachToElement: boolean) => {
-        const client = { overwriteCommand: vi.fn(), swipe: vi.fn(), keys: vi.fn() }
+        const client = { overwriteCommand: vi.fn(), swipe: vi.fn(), keys: vi.fn(), saveScreenshot: vi.fn() }
         expect(addApiCommands(client, session)).toBe(client)
         return Object.fromEntries(client.overwriteCommand.mock.calls
             .filter(([, , options]) => options.attachToElement === attachToElement)
@@ -162,8 +178,135 @@ describe('addApiCommands', () => {
     const getCommands = (session = createSession()) => getReplaced(session, true)
     const getBrowserCommands = (session = createSession()) => getReplaced(session, false)
 
-    it('changes swipe() and keys() of the browser and no other command of the browser', () => {
-        expect(Object.keys(getBrowserCommands())).toEqual(['swipe', 'keys'])
+    it('changes swipe(), keys() and saveScreenshot() of the browser and no other command of the browser', () => {
+        expect(Object.keys(getBrowserCommands())).toEqual(['swipe', 'keys', 'saveScreenshot'])
+    })
+
+    it('runs saveScreenshot() of WebdriverIO with stillScreenshots of its options over the setting while it runs', async () => {
+        const session = createSession()
+        const seen: unknown[] = []
+        const original = vi.fn(async (..._args: unknown[]) => {
+            seen.push(session.screenshotOptions)
+            return 'buffer'
+        })
+        const saveScreenshot = getBrowserCommands(session).saveScreenshot
+
+        expect(await saveScreenshot.call({ emit: vi.fn() }, original, './screen.png', { stillScreenshots: true })).toBe('buffer')
+        await saveScreenshot.call({ emit: vi.fn() }, original, './screen.png', { stillScreenshots: false })
+        await saveScreenshot.call({ emit: vi.fn() }, original, './screen.png')
+
+        expect(seen).toEqual([{ stillScreenshots: true }, { stillScreenshots: false }, {}])
+        expect(original.mock.calls).toEqual([['./screen.png'], ['./screen.png'], ['./screen.png']])
+        expect(session.screenshotOptions).toBeUndefined()
+    })
+
+    describe('an image that is not a plain PNG', () => {
+        let folder: string
+        beforeEach(async () => {
+            folder = await fs.mkdtemp(path.join(os.tmpdir(), 'mobilecli-driver-'))
+        })
+        afterEach(() => fs.rm(folder, { recursive: true }))
+
+        it('saves a JPEG itself, with the options of device.screenshot for the image while it runs, as WebdriverIO only saves a .png without BiDi', async () => {
+            const session = createSession()
+            const seen: unknown[] = []
+            const browser = { emit: vi.fn(), takeScreenshot: vi.fn(async () => {
+                seen.push(session.screenshotOptions)
+                return Buffer.from('jpeg').toString('base64')
+            }) }
+            const original = vi.fn()
+            const saveScreenshot = getBrowserCommands(session).saveScreenshot
+            const clip = { x: 0, y: 100, width: 200, height: 300 }
+
+            const file = path.join(folder, 'screen.jpg')
+            const result = await saveScreenshot.call(browser, original, file, { format: 'jpeg', quality: 50, scale: 0.5, maxSize: 800, clip, stillScreenshots: true })
+            await saveScreenshot.call(browser, original, path.join(folder, 'screen.jpeg'))
+            await saveScreenshot.call(browser, original, path.join(folder, 'small.png'), { scale: 0.5 })
+
+            expect(seen).toEqual([
+                { stillScreenshots: true, image: { format: 'jpeg', quality: 50, scale: 0.5, maxSize: 800, clip } },
+                { image: { format: 'jpeg' } },
+                { image: { format: 'png', scale: 0.5 } }
+            ])
+            expect(result).toEqual(Buffer.from('jpeg'))
+            expect(await fs.readFile(file, 'utf8')).toBe('jpeg')
+            expect(original).not.toHaveBeenCalled()
+            expect(session.screenshotOptions).toBeUndefined()
+        })
+
+        it('saves a JPEG of an element itself', async () => {
+            const session = createSession()
+            const seen: unknown[] = []
+            const element = Object.assign(createElement('element-1'), { takeElementScreenshot: vi.fn(async (_id: string) => {
+                seen.push(session.screenshotOptions)
+                return Buffer.from('card').toString('base64')
+            }) })
+            const file = path.join(folder, 'card.jpg')
+
+            await getCommands(session).saveScreenshot.call(element, vi.fn(), file, { quality: 80, scrollIntoViewScreenshots: false })
+
+            expect(element.takeElementScreenshot).toHaveBeenCalledWith('element-1')
+            expect(seen).toEqual([{ scrollIntoViewScreenshots: false, image: { format: 'jpeg', quality: 80 } }])
+            expect(await fs.readFile(file, 'utf8')).toBe('card')
+        })
+
+        it('fails for a folder that is not there, as WebdriverIO', async () => {
+            const browser = { emit: vi.fn(), takeScreenshot: vi.fn() }
+            await expect(getBrowserCommands().saveScreenshot.call(browser, vi.fn(), path.join(folder, 'none', 'screen.jpg')))
+                .rejects.toThrow(`directory (${path.join(folder, 'none')}) doesn't exist`)
+            expect(browser.takeScreenshot).not.toHaveBeenCalled()
+        })
+    })
+
+    it('fails on an option of saveScreenshot() that mobilecli does not take, before a screenshot', async () => {
+        const original = vi.fn()
+        const save = (file: string, options: object) => getBrowserCommands().saveScreenshot.call({ emit: vi.fn() }, original, file, options)
+
+        await expect(save('./screen.png', { fullPage: true })).rejects.toThrow('The option "fullPage" of saveScreenshot() is for a browser')
+        await expect(save('./screen.png', { qualty: 5 })).rejects.toThrow(
+            'browser.saveScreenshot() has the unknown option "qualty". It knows: stillScreenshots, format, quality, scale, maxSize, clip.'
+        )
+        await expect(save('./screen.gif', { format: 'gif' })).rejects.toThrow('The option "format" of saveScreenshot() has to be "png", "jpeg" or "jpg", got: "gif"')
+        await expect(save('./screen.gif', { scale: 0.5 })).rejects.toThrow('Invalid file extension, use ".png" for PNG format or ".jpg" or ".jpeg" for JPEG format')
+        await expect(save('./screen.png', { format: 'jpeg' })).rejects.toThrow('Invalid file extension, use ".jpeg" or ".jpg" for JPEG format')
+        await expect(save('./screen.jpg', { format: 'png' })).rejects.toThrow('Invalid file extension, use ".png" for PNG format')
+        await expect(save('./screen.png', { quality: 50 })).rejects.toThrow('Invalid option "quality" for PNG format')
+        for (const quality of [0, 101, 50.5, '50']) {
+            await expect(save('./screen.jpg', { quality })).rejects.toThrow('The option "quality" of saveScreenshot() has to be a whole number from 1 to 100')
+        }
+        for (const scale of [0, 1.5, -1, '0.5']) {
+            await expect(save('./screen.png', { scale })).rejects.toThrow('The option "scale" of saveScreenshot() has to be a number above 0 up to 1')
+        }
+        for (const maxSize of [-1, 100.5, '800']) {
+            await expect(save('./screen.png', { maxSize })).rejects.toThrow('The option "maxSize" of saveScreenshot() has to be a whole number of 0 or more')
+        }
+        for (const clip of [null, { x: 0, y: 0, width: 100 }, { x: '0', y: 0, width: 100, height: 100 }]) {
+            await expect(save('./screen.png', { clip })).rejects.toThrow('Invalid clip, use an object with x, y, width and height properties')
+        }
+        expect(original).not.toHaveBeenCalled()
+    })
+
+    it('fails on clip of saveScreenshot() of an element, which is the element', async () => {
+        await expect(getCommands().saveScreenshot.call(createElement('element-1'), vi.fn(), './logo.png', { clip: { x: 0, y: 0, width: 1, height: 1 } }))
+            .rejects.toThrow('The option "clip" is only for browser.saveScreenshot(): the screenshot of an element is the element')
+    })
+
+    it('fails on scrollIntoViewScreenshots of browser.saveScreenshot(), as a screenshot of the screen does not scroll', async () => {
+        const original = vi.fn()
+        await expect(getBrowserCommands().saveScreenshot.call({ emit: vi.fn() }, original, './screen.png', { scrollIntoViewScreenshots: false }))
+            .rejects.toThrow('The option "scrollIntoViewScreenshots" is only for the screenshot of an element, $(selector).saveScreenshot()')
+        expect(original).not.toHaveBeenCalled()
+    })
+
+    it('fails on a stillScreenshots of saveScreenshot() that is not true or false, and forgets the option after a failure', async () => {
+        const session = createSession()
+        const saveScreenshot = getBrowserCommands(session).saveScreenshot
+
+        await expect(saveScreenshot.call({ emit: vi.fn() }, vi.fn(), './screen.png', { stillScreenshots: 'yes' }))
+            .rejects.toThrow('The option "stillScreenshots" of saveScreenshot() has to be true or false, got: "yes"')
+        await expect(saveScreenshot.call({ emit: vi.fn() }, vi.fn().mockRejectedValue(new Error('no folder')), './x/screen.png', { stillScreenshots: true }))
+            .rejects.toThrow('no folder')
+        expect(session.screenshotOptions).toBeUndefined()
     })
 
     it('makes keys() of the browser device.io.text and device.io.keys, and not the key actions of WebdriverIO', async () => {
@@ -183,7 +326,7 @@ describe('addApiCommands', () => {
     it('does not change swipe() of a client that does not have it, as one of the webdriver package', () => {
         const client = { overwriteCommand: vi.fn() }
         addApiCommands(client, createSession())
-        expect(client.overwriteCommand.mock.calls.map(([name]) => name)).toEqual(['tap', 'setValue', 'scrollIntoView', 'pinch', 'zoom', 'doubleClick'])
+        expect(client.overwriteCommand.mock.calls.map(([name]) => name)).toEqual(['tap', 'setValue', 'scrollIntoView', 'pinch', 'zoom', 'doubleClick', 'saveScreenshot'])
     })
 
     it('makes swipe() of the browser one device.io.swipe and not the actions of WebdriverIO', async () => {
@@ -235,8 +378,38 @@ describe('addApiCommands', () => {
         waitForExist: vi.fn()
     })
 
-    it('changes tap(), setValue(), scrollIntoView(), pinch(), zoom() and doubleClick() of an element and no other command', () => {
-        expect(Object.keys(getCommands())).toEqual(['tap', 'setValue', 'scrollIntoView', 'pinch', 'zoom', 'doubleClick'])
+    it('changes tap(), setValue(), scrollIntoView(), pinch(), zoom(), doubleClick() and saveScreenshot() of an element and no other command', () => {
+        expect(Object.keys(getCommands())).toEqual(['tap', 'setValue', 'scrollIntoView', 'pinch', 'zoom', 'doubleClick', 'saveScreenshot'])
+    })
+
+    it('runs saveScreenshot() of an element of WebdriverIO with stillScreenshots and scrollIntoViewScreenshots of its options over the settings while it runs', async () => {
+        const session = createSession()
+        const seen: unknown[] = []
+        const original = vi.fn(async (..._args: unknown[]) => {
+            seen.push(session.screenshotOptions)
+        })
+        const element = createElement('element-1')
+
+        await getCommands(session).saveScreenshot.call(element, original, './logo.png', { stillScreenshots: true })
+        await getCommands(session).saveScreenshot.call(element, original, './logo.png', { scrollIntoViewScreenshots: false })
+        await getCommands(session).saveScreenshot.call(element, original, './logo.png')
+
+        expect(seen).toEqual([{ stillScreenshots: true }, { scrollIntoViewScreenshots: false }, {}])
+        expect(original.mock.calls).toEqual([['./logo.png'], ['./logo.png'], ['./logo.png']])
+        expect(session.screenshotOptions).toBeUndefined()
+        expect(original.mock.contexts[0]).toBe(element)
+        expect(element.waitForExist).not.toHaveBeenCalled()
+    })
+
+    it('fails on a scrollIntoViewScreenshots of saveScreenshot() of an element that is not true or false', async () => {
+        await expect(getCommands().saveScreenshot.call(createElement('element-1'), vi.fn(), './logo.png', { scrollIntoViewScreenshots: 'no' }))
+            .rejects.toThrow('The option "scrollIntoViewScreenshots" of saveScreenshot() has to be true or false, got: "no"')
+    })
+
+    it('waits for an element that WebdriverIO did not find yet before saveScreenshot()', async () => {
+        const element = createElement()
+        await getCommands().saveScreenshot.call(element, vi.fn(), './logo.png')
+        expect(element.waitForExist).toHaveBeenCalledOnce()
     })
 
     it('makes pinch() and zoom() of an element one device.io.gesture, run as a command of the session', async () => {
