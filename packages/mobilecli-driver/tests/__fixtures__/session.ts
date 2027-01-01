@@ -68,6 +68,16 @@ export async function findElementId (session: Session, using: string, value: str
 }
 
 /**
+ * Let time pass for the driver, without waiting: what it saw of the screen
+ * is then older than `screenFreshTime`, so the next command looks itself.
+ * For a screen that changes by itself. Restore with `vi.restoreAllMocks()`.
+ */
+export function passTime (ms = 1000) {
+    const now = Date.now
+    vi.spyOn(Date, 'now').mockImplementation(() => now() + ms)
+}
+
+/**
  * the methods that were sent to the server, without `device.`
  */
 export function getMethods (fetchMock: ReturnType<typeof mockServer>) {

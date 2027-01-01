@@ -43,6 +43,9 @@ const getLooks = (fetchMock: ReturnType<typeof mockServer>) => getRequests(fetch
 
 const idOf = (reference: unknown) => (reference as Reference)[ELEMENT_KEY]
 
+const countOthers = (nodes: TreeNode[]): number => nodes.reduce((count, node) => count + (node.type === 'XCUIElementTypeOther' || node.type === 'Other' ? 1 : 0) + countOthers(node.children ?? []), 0)
+const IOS_TREE_OTHERS = countOthers(IOS_TREE)
+
 describe('XPath', () => {
     describe('the full tree', () => {
         it('does not take the raw tree for a test without XPath', async () => {
@@ -55,15 +58,16 @@ describe('XPath', () => {
             expect(getLooks(fetchMock)).toEqual(['json', 'json'])
         })
 
-        it('takes the raw tree with the UI tree in the look of the first XPath, without a setting', async () => {
+        it('takes only the raw tree in a look for XPath, without a setting: it takes as long as a look for another selector', async () => {
             const session = createSession()
             const { fetchMock } = mockScreen(IOS_TREE, IOS_RAW)
 
             const element = await findElement(session, 'xpath', '//XCUIElementTypeCell/XCUIElementTypeButton')
 
             expect(Object.keys(element as Reference)).toEqual([ELEMENT_KEY])
-            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
-            expect(getRequests(fetchMock)[1].params).toEqual({ deviceId: IOS_DEVICE.id, format: 'raw' })
+            expect(getLooks(fetchMock)).toEqual(['raw'])
+            expect(getRequests(fetchMock)[0].params).toEqual({ deviceId: IOS_DEVICE.id, format: 'raw' })
+            expect(session.lastDump!.fullOnly).toBe(true)
         })
 
         it('does not take the raw tree in a look for another selector, also after XPath: that selector is not slower', async () => {
@@ -80,7 +84,7 @@ describe('XPath', () => {
             expect(getLooks(fetchMock)).toEqual(['json', 'json'])
         })
 
-        it('takes the raw tree in every look for an element of XPath', async () => {
+        it('takes only the raw tree in every look for an element of XPath', async () => {
             const session = createSession()
             const { fetchMock } = mockScreen(IOS_TREE, IOS_RAW)
             const button = await findElementId(session, 'xpath', '(//XCUIElementTypeButton)[1]')
@@ -89,10 +93,10 @@ describe('XPath', () => {
 
             await expect(getElementText(session, button)).resolves.toBe('General')
 
-            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
+            expect(getLooks(fetchMock)).toEqual(['raw'])
         })
 
-        it('takes the raw tree in a look for another selector in an element of XPath, and for XPath in an element of another selector', async () => {
+        it('takes only the raw tree for another selector in an element of XPath, and both trees for XPath in an element of another selector', async () => {
             const session = createSession()
             const { fetchMock } = mockScreen(IOS_TREE, IOS_RAW)
             const cell = await findElementId(session, 'xpath', '(//XCUIElementTypeCell)[1]')
@@ -100,14 +104,55 @@ describe('XPath', () => {
             session.lastDump = undefined
             fetchMock.mockClear()
 
+            // the element of XPath is found in the full tree, and the button in it
             const inXPath = idOf(await findElementFromElement(session, cell, 'class name', 'XCUIElementTypeButton'))
+            expect(getLooks(fetchMock)).toEqual(['raw'])
+
+            // the list is found in the UI tree, and XPath starts at it in the full tree
             session.lastDump = undefined
-            await findElementFromElement(session, list, 'xpath', './/XCUIElementTypeButton')
+            fetchMock.mockClear()
+            const inList = await findElementsFromElement(session, list, 'xpath', './/XCUIElementTypeButton') as Reference[]
+            expect(inList).toHaveLength(2)
+            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
+            expect(session.lastDump!.fullOnly).toBeUndefined()
+
             session.lastDump = undefined
             session.elements.forgetObservations()
-            await getElementText(session, inXPath)
+            fetchMock.mockClear()
+            await expect(getElementText(session, inXPath)).resolves.toBe('General')
+            expect(getLooks(fetchMock)).toEqual(['raw'])
 
-            expect(getLooks(fetchMock)).toEqual(['json', 'raw', 'json', 'raw', 'json', 'raw'])
+            session.elements.forgetObservations()
+            fetchMock.mockClear()
+            await expect(getElementText(session, idOf(inList[1]))).resolves.toBe('Accessibility')
+            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
+        })
+
+        it('does not use a look for XPath for another selector: it has no UI tree', async () => {
+            const session = createSession()
+            const { fetchMock } = mockScreen(IOS_TREE, IOS_RAW)
+            await findElementId(session, 'xpath', '//XCUIElementTypeCollectionView', { justNow: true })
+            const all = await findElements(session, 'class name', 'XCUIElementTypeOther') as Reference[]
+
+            // the full tree has one more XCUIElementTypeOther than the UI tree
+            expect(all).toHaveLength(IOS_TREE_OTHERS)
+            expect(getLooks(fetchMock)).toEqual(['raw', 'json'])
+        })
+
+        it('does not use a look for XPath for XPath in an element of another selector, and uses one with both trees for all', async () => {
+            const session = createSession()
+            const { fetchMock } = mockScreen(IOS_TREE, IOS_RAW)
+            const list = await findElementId(session, 'accessibility id', LIST)
+            await findElementId(session, 'xpath', '//XCUIElementTypeCollectionView', { justNow: true })
+            fetchMock.mockClear()
+
+            await expect(findElementsFromElement(session, list, 'xpath', './/XCUIElementTypeButton')).resolves.toHaveLength(2)
+            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
+
+            // the look with both trees serves every selector
+            await findElement(session, 'xpath', '//XCUIElementTypeCell')
+            await findElement(session, 'accessibility id', GENERAL)
+            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
         })
 
         it('looks again for an element of XPath when the last look was for another selector', async () => {
@@ -121,7 +166,7 @@ describe('XPath', () => {
 
             await expect(getElementText(session, button)).resolves.toBe('General')
 
-            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
+            expect(getLooks(fetchMock)).toEqual(['raw'])
         })
 
         it('reads the place of an element of XPath in a new look when the last look has no full tree', async () => {
@@ -139,7 +184,7 @@ describe('XPath', () => {
             fetchMock.mockClear()
 
             await expect(getInViewInLastLook(session, button)).resolves.toEqual({ x: 16, y: 293, width: 371, height: 53 })
-            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
+            expect(getLooks(fetchMock)).toEqual(['raw'])
         })
 
         it('does not use a look for another selector, which has no full tree', async () => {
@@ -149,18 +194,19 @@ describe('XPath', () => {
 
             await findElement(session, 'xpath', '//XCUIElementTypeButton')
 
-            expect(getLooks(fetchMock)).toEqual(['json', 'json', 'raw'])
+            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
         })
 
-        it('shares a look between XPath finds, and with other selectors', async () => {
+        it('shares a look between XPath finds', async () => {
             const session = createSession()
             const { fetchMock } = mockScreen(IOS_TREE, IOS_RAW)
 
             await findElement(session, 'xpath', '//XCUIElementTypeButton')
             await findElement(session, 'xpath', '//XCUIElementTypeCell')
-            await findElement(session, 'accessibility id', GENERAL)
+            const cell = await findElementId(session, 'xpath', '(//XCUIElementTypeCell)[2]', { justNow: true })
+            await findElementFromElement(session, cell, 'class name', 'XCUIElementTypeButton')
 
-            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
+            expect(getLooks(fetchMock)).toEqual(['raw'])
         })
 
         it('looks again for XPath that matches nothing in the last look', async () => {
@@ -171,30 +217,36 @@ describe('XPath', () => {
             const missing = await findElement(session, 'xpath', '//XCUIElementTypeSwitch')
 
             expect(missing).toMatchObject({ error: 'no such element' })
-            expect(getLooks(fetchMock)).toEqual(['json', 'raw', 'json', 'raw'])
+            expect(getLooks(fetchMock)).toEqual(['raw', 'raw'])
         })
 
-        it('knows from the selector whether a look needs the full tree', () => {
+        it('knows from the selector which trees a look needs', () => {
             const elements = new ElementRegistry()
             const byId = elements.register({ using: 'accessibility id', value: 'a', index: 0 })
             const byXPath = elements.register({ using: 'xpath', value: '//*', index: 0 })
             const inFull = elements.register({ using: 'class name', value: 'XCUIElementTypeCell', index: 0, full: true })
             const inXPath = elements.register({ using: 'accessibility id', value: 'b', index: 0, parent: byXPath })
-            const below = elements.register({ using: 'accessibility id', value: 'c', index: 0, parent: inXPath })
+            const xpathInId = elements.register({ using: 'xpath', value: './/*', index: 0, parent: byId })
 
-            expect(elements.needsFullTree(byId)).toBe(false)
-            expect(elements.needsFullTree(byXPath)).toBe(true)
-            expect(elements.needsFullTree(inFull)).toBe(true)
-            expect(elements.needsFullTree(inXPath)).toBe(true)
-            expect(elements.needsFullTree(below)).toBe(true)
+            expect(elements.getTreeNeed(byId)).toBe('ui')
+            expect(elements.getTreeNeed(elements.register({ using: 'accessibility id', value: 'c', index: 0, parent: byId }))).toBe('ui')
+            // found in the full tree from the top
+            expect(elements.getTreeNeed(byXPath)).toBe('full')
+            expect(elements.getTreeNeed(inFull)).toBe('full')
+            expect(elements.getTreeNeed(inXPath)).toBe('full')
+            expect(elements.getTreeNeed(elements.register({ using: 'xpath', value: './/*', index: 0, parent: inXPath }))).toBe('full')
+            // the element at the top is found in the UI tree
+            expect(elements.getTreeNeed(xpathInId)).toBe('both')
+            expect(elements.getTreeNeed(elements.register({ using: 'accessibility id', value: 'd', index: 0, parent: xpathInId }))).toBe('both')
             // the selector of a find
-            expect(elements.needsFullTree({ using: 'xpath' })).toBe(true)
-            expect(elements.needsFullTree({ using: 'accessibility id' })).toBe(false)
-            expect(elements.needsFullTree({ using: 'accessibility id', parent: byId })).toBe(false)
-            expect(elements.needsFullTree({ using: 'accessibility id', parent: inFull })).toBe(true)
-            expect(elements.needsFullTree({ using: 'xpath', parent: byId })).toBe(true)
+            expect(elements.getTreeNeed({ using: 'xpath' })).toBe('full')
+            expect(elements.getTreeNeed({ using: 'accessibility id' })).toBe('ui')
+            expect(elements.getTreeNeed({ using: 'accessibility id', parent: byId })).toBe('ui')
+            expect(elements.getTreeNeed({ using: 'accessibility id', parent: inFull })).toBe('full')
+            expect(elements.getTreeNeed({ using: 'xpath', parent: byId })).toBe('both')
+            expect(elements.getTreeNeed({ using: 'xpath', parent: byXPath })).toBe('full')
             // an id that is not of this session
-            expect(elements.needsFullTree('nope')).toBe(false)
+            expect(elements.getTreeNeed('nope')).toBe('ui')
         })
 
         it('gives an element of the full tree another id than the same selector in the UI tree', () => {
@@ -396,7 +448,7 @@ describe('XPath', () => {
 
             await findElementsFromElement(session, list, 'xpath', './/XCUIElementTypeButton')
 
-            expect(getLooks(fetchMock)).toEqual(['json', 'raw'])
+            expect(getLooks(fetchMock)).toEqual(['raw'])
         })
 
         it('says that the parent is stale when the full tree does not have it anymore', async () => {
@@ -454,6 +506,22 @@ describe('XPath', () => {
 
             expect(getRequests(fetchMock).filter(({ method }) => method === 'device.io.scrollUntil')).toEqual([])
             expect(browser.swipe).toHaveBeenCalledTimes(2)
+        })
+
+        it('stops at the end of the list for an element of XPath: the looks before two swipes are the same', async () => {
+            const session = createSession(ANDROID_DEVICE)
+            mockServer({
+                'device.dump.ui': ({ format }) => (format === 'raw' ? { rawData: rawRows(600) } : { elements: rows(600) })
+            })
+            const title = await findElementId(session, 'xpath', '//android.widget.TextView[@text="title"]')
+            // `swipe()` looks at the screen once it stands still, which is a look of the UI tree
+            const browser = { swipe: vi.fn(async () => { await dumpUI(session) }) }
+            // a look of the full tree
+            const element = { parent: browser, isDisplayed: vi.fn(async () => { session.elements.forgetObservations(); await getElementRect(session, title); return false }) }
+
+            await expect(scrollIntoView(session, { ...element, elementId: title }, { stopAtEnd: true, maxScrolls: 5 })).rejects.toThrow()
+
+            expect(browser.swipe).toHaveBeenCalledTimes(1)
         })
 
         it('swipes to an element of XPath without an id by its only find, one call at a time', async () => {

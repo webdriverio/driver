@@ -33,6 +33,11 @@ export interface ElementQuery {
 /**
  * a selector and where it is matched, without the place among its matches
  */
+/**
+ * the trees of a look at the screen, see `getTreeNeed` of the registry
+ */
+export type TreeNeed = 'ui' | 'full' | 'both'
+
 export type ElementSearch = Omit<ElementQuery, 'index'>
 
 /**
@@ -234,6 +239,30 @@ export class ElementRegistry {
     }
 
     /**
+     * Which trees a look at the screen for an element or a selector has to
+     * take. The selector says it:
+     * - `ui`: the UI tree of mobilecli, for every selector but XPath.
+     * - `full`: only the full tree, for XPath, for an element of the full
+     *   tree, and for what is searched in one of those. It takes as long
+     *   as the UI tree, so XPath is as fast as another selector.
+     * - `both`: for XPath in an element of another selector, which is
+     *   found in the UI tree first. Mobilecli does not run the two at the
+     *   same time, so such a look takes about twice as long.
+     * @param target  the id of an element, or the selector of a find
+     */
+    getTreeNeed (target: string | Pick<ElementSearch, 'using' | 'parent' | 'full'>): TreeNeed {
+        let query = typeof target === 'string' ? this.#queries.get(target) : target
+        let some = false
+        let top = false
+        while (query) {
+            top = query.using === 'xpath' || Boolean(query.full)
+            some ||= top
+            query = query.parent ? this.#queries.get(query.parent) : undefined
+        }
+        return !some ? 'ui' : top ? 'full' : 'both'
+    }
+
+    /**
      * The elements of a look at the screen that a selector matches, in the
      * order of the tree.
      * - XPath is matched in the full tree, from the parent of a chained
@@ -244,31 +273,18 @@ export class ElementRegistry {
      *   for a query with `full`.
      * @throws `no such element` and `stale element reference` for the
      *         parent, see `getSearchRoots`. Also `stale element reference`
-     *         if the look has no full tree and the selector needs it: it
-     *         was a look for another selector.
+     *         if the look does not have the tree that the selector needs,
+     *         see `getTreeNeed`: it was a look for another selector.
      *         `invalid selector` for XPath that can not be read.
      */
-    /**
-     * Whether a look at the screen for an element or a selector has to
-     * take the full tree too: for XPath, for an element of the full tree,
-     * and for what is searched in one of those. The selector says it, so
-     * a look for any other selector takes the UI tree only and is as fast
-     * as in a test without XPath.
-     * @param target  the id of an element, or the selector of a find
-     */
-    needsFullTree (target: string | Pick<ElementSearch, 'using' | 'parent' | 'full'>): boolean {
-        let query = typeof target === 'string' ? this.#queries.get(target) : target
-        while (query) {
-            if (query.using === 'xpath' || query.full) {
-                return true
-            }
-            query = query.parent ? this.#queries.get(query.parent) : undefined
-        }
-        return false
-    }
-
     find (search: ElementSearch, tree: TreeNode[], platform: string): TreeNode[] {
         if (search.using !== 'xpath') {
+            if (!search.parent && !search.full && getFullTree(tree)?.full === tree) {
+                throw new ElementError(
+                    'stale element reference',
+                    `The last look at the screen has no UI tree for the selector "${search.value}" (${search.using})`
+                )
+            }
             const roots = search.parent || !search.full
                 ? this.getSearchRoots(search.parent, tree, platform)
                 : this.#getFullTree(tree, search).full

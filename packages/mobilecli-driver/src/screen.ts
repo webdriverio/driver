@@ -3,10 +3,10 @@ import { ELEMENT_KEY } from 'webdriver'
 
 import { getScreenshotOptions } from './commands/saveScreenshot.js'
 import { PACKAGE_NAME, SUPPORTED_STRATEGIES } from './constants.js'
-import { ElementError, type ElementSearch, type Observation } from './elements.js'
+import { ElementError, type ElementSearch, type Observation, type TreeNeed } from './elements.js'
 import { setFullTree, toFullTree, getFullTree } from './fullTree.js'
 import { isNodeEnabled, isNodeOnScreen, isNodeVisible, toTreeSelector, type DumpResult, type TreeNode } from './tree.js'
-import type { DeviceInfo, DeviceInfoResult, Session, TextOptions } from './types.js'
+import type { DeviceInfo, DeviceInfoResult, ScreenDump, Session, TextOptions } from './types.js'
 
 const log = logger(PACKAGE_NAME)
 
@@ -32,29 +32,43 @@ export const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve
 
 /**
  * the UI tree of what is on the screen now
- * @param full  Also take the tree as the device gave it, see `fullTree.ts`:
- *              for a look for XPath or for an element of that tree, see
- *              `needsFullTree` of the element registry. Mobilecli does not
- *              run the two at the same time, so such a look takes about
- *              twice as long. A look for another selector does not take it.
+ * @param need  Which trees the look takes, see `getTreeNeed` of the element
+ *              registry. `ui`: the UI tree of mobilecli. `full`: only the
+ *              tree as the device gave it, see `fullTree.ts`, which is
+ *              then also the tree of the look. `both`: the UI tree with
+ *              the full tree next to it.
  */
-export async function dumpUI (session: Session, full = false) {
+export async function dumpUI (session: Session, need: TreeNeed = 'ui') {
     const params = { deviceId: session.device.id }
     const [result, raw] = await Promise.all([
-        session.rpc.call<DumpResult>('device.dump.ui', params),
-        full
-            ? session.rpc.call<{ rawData?: unknown }>('device.dump.ui', { ...params, format: 'raw' })
-            : undefined
+        need === 'full' ? undefined : session.rpc.call<DumpResult>('device.dump.ui', params),
+        need === 'ui' ? undefined : session.rpc.call<{ rawData?: unknown }>('device.dump.ui', { ...params, format: 'raw' })
     ])
-    const dump = { ...result, elements: result?.elements || [] }
-    if (raw) {
-        setFullTree(dump.elements, {
-            full: toFullTree(raw.rawData, session.device.platform),
-            screen: session.device.screenSize
-        })
+    const full = raw && toFullTree(raw.rawData, session.device.platform)
+    const dump = { ...result, elements: (need === 'full' ? full : result?.elements) || [] }
+    if (full) {
+        setFullTree(dump.elements, { full: need === 'full' ? dump.elements : full, screen: session.device.screenSize })
     }
-    session.lastDump = { tree: dump.elements, at: Date.now(), served: new Map() }
+    session.lastDump = { tree: dump.elements, at: Date.now(), served: new Map(), ...(need === 'full' ? { fullOnly: true } : {}) }
     return dump
+}
+
+/**
+ * whether a look at the screen has the trees that an element or a selector
+ * needs
+ */
+export function hasTrees (dump: ScreenDump, need: TreeNeed) {
+    return (need === 'ui' || getFullTree(dump.tree) !== undefined) && (need === 'full' || !dump.fullOnly)
+}
+
+/**
+ * The UI tree of the last look at the screen, `undefined` without a look
+ * or when it was a look for XPath only, which has no UI tree. To compare
+ * what is on the screen before and after a gesture: the look after it is
+ * one of the UI tree.
+ */
+export function getLastUITree (session: Session) {
+    return session.lastDump && !session.lastDump.fullOnly ? session.lastDump.tree : undefined
 }
 
 /**
@@ -133,13 +147,13 @@ export async function findElementReferences (session: Session, requestedUsing: s
     const { screenFreshTime, maxSearchesPerScreen, stabilityWindow } = session.settings
     let dump = session.lastDump
     const search: ElementSearch = { using, value, ...(parentId ? { parent: parentId } : {}) }
-    // a look for another selector has no full tree
-    const full = session.elements.needsFullTree(search)
+    // a look for another selector may not have the tree of this one
+    const need = session.elements.getTreeNeed(search)
     const usable = dump && Date.now() - dump.at < screenFreshTime && (dump.served.get(key) || 0) < maxSearchesPerScreen &&
-        (!full || getFullTree(dump.tree) !== undefined)
+        hasTrees(dump, need)
     let nodes = usable ? findNodesIn(session, dump!.tree, search, true) : []
     if (nodes.length === 0) {
-        await dumpUI(session, full)
+        await dumpUI(session, need)
         dump = session.lastDump!
         nodes = findNodesIn(session, dump.tree, search)
     }
@@ -177,7 +191,7 @@ function findNodesIn (session: Session, tree: TreeNode[], search: ElementSearch,
  * @throws `no such element` if the id is not of this session
  */
 async function look (session: Session, elementId: string): Promise<Observation | null> {
-    const { elements: tree } = await dumpUI(session, session.elements.needsFullTree(elementId))
+    const { elements: tree } = await dumpUI(session, session.elements.getTreeNeed(elementId))
     try {
         const node = session.elements.resolve(elementId, tree, session.device.platform)
         return session.elements.observe(elementId, node, session.settings.stabilityWindow, session.lastDump!.at)
@@ -197,6 +211,39 @@ async function look (session: Session, elementId: string): Promise<Observation |
  */
 export async function getNode (session: Session, elementId: string): Promise<TreeNode | null> {
     return (await look(session, elementId))?.node ?? null
+}
+
+/**
+ * An element as it is on the screen now, without waiting and without a
+ * look of its own where the driver just looked: what a find or a read saw
+ * of it at most `screenFreshTime` ago, else the element in the last look if
+ * that is as new and has the tree of the element, else a new look. So
+ * `waitForDisplayed()` of WebdriverIO, a find and `isDisplayed()` right
+ * after it, is one look, and so is `isDisplayed()` right after a swipe,
+ * which looked at its end. Every action forgets what the driver saw.
+ * @return `null` if the element is not on the screen
+ * @throws `no such element` if the id is not of this session
+ */
+export async function peekNode (session: Session, elementId: string): Promise<TreeNode | null> {
+    const { screenFreshTime, stabilityWindow } = session.settings
+    const seen = session.elements.getObservation(elementId, screenFreshTime)
+    if (seen) {
+        return seen.node
+    }
+    const dump = session.lastDump
+    if (!dump || Date.now() - dump.at >= screenFreshTime || !hasTrees(dump, session.elements.getTreeNeed(elementId))) {
+        return getNode(session, elementId)
+    }
+    try {
+        const node = session.elements.resolve(elementId, dump.tree, session.device.platform)
+        return session.elements.observe(elementId, node, stabilityWindow, dump.at).node
+    } catch (error) {
+        if (error instanceof ElementError && error.name === 'stale element reference') {
+            session.elements.forgetObservation(elementId)
+            return null
+        }
+        throw error
+    }
 }
 
 /**
@@ -220,12 +267,12 @@ export async function readNode (session: Session, elementId: string): Promise<Tr
  * a new one, `undefined` if no part of it is on the screen or the look
  * does not have it. Only right after a wait for an element, whose last
  * look showed a screen that holds still. Without a last look, a new one,
- * also when the last look has no full tree and the element is of that tree.
+ * also when the last look does not have the tree of the element.
  * @throws `no such element` if the id is not of this session
  */
 export async function getInViewInLastLook (session: Session, elementId: string): Promise<TreeNode['rect'] | undefined> {
     let node: TreeNode | null
-    if (session.lastDump && (getFullTree(session.lastDump.tree) || !session.elements.needsFullTree(elementId))) {
+    if (session.lastDump && hasTrees(session.lastDump, session.elements.getTreeNeed(elementId))) {
         try {
             node = session.elements.resolve(elementId, session.lastDump.tree, session.device.platform)
         } catch (error) {

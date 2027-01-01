@@ -2,7 +2,7 @@ import { PACKAGE_NAME } from '../../constants.js'
 import { ElementError } from '../../elements.js'
 import { getFullTree } from '../../fullTree.js'
 import type { GestureAction } from '../../gestures.js'
-import { act, dumpUI, getScreenSize, waitForStillScreen, waitForVisible } from '../../screen.js'
+import { act, dumpUI, getLastUITree, getScreenSize, waitForStillScreen, waitForVisible } from '../../screen.js'
 import { findNodes, toTreeSelector, type TreeNode } from '../../tree.js'
 import type { Session } from '../../types.js'
 import { isInFullTree } from '../../xpath.js'
@@ -161,7 +161,7 @@ function resolveInTree (session: Session, elementId: string, tree: TreeNode[]) {
  */
 async function findScrollParent (session: Session, elementId: string): Promise<string | undefined> {
     session.elements.getQuery(elementId)
-    const uiTree = (await dumpUI(session, session.elements.needsFullTree(elementId))).elements
+    const uiTree = (await dumpUI(session, session.elements.getTreeNeed(elementId))).elements
     const target = resolveInTree(session, elementId, uiTree)
     const { tree, full } = getTreeOf(uiTree, target)
     const parents = (target && findPath(tree, target))?.slice(0, -1) ?? []
@@ -467,10 +467,10 @@ function getContent (nodes: TreeNode[], { left, top, right, bottom }: GestureAre
 
 /**
  * what the driver last saw in an area, a new look if it saw nothing since
- * it did something on the screen
+ * it did something on the screen, or only the full tree for XPath
  */
 async function readContent (session: Session, area: GestureArea) {
-    return getContent(session.lastDump?.tree ?? (await dumpUI(session)).elements, area)
+    return getContent(getLastUITree(session) ?? (await dumpUI(session)).elements, area)
 }
 
 /**
