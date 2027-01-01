@@ -40,6 +40,33 @@ describe('mobilecli:autoFillPasswords', () => {
         expect(settingsRequests(fetchMock)[0].params).toEqual({ deviceId: IOS_DEVICE.id, passwordAutoFill: 'on' })
     })
 
+    it('waits for the setting before it installs and starts the app of mobilecli:app', async () => {
+        const appPath = '/apps/ios.simulator.wdio.native.app.zip'
+        const app = { packageName: 'org.reactjs.native.example.wdiodemoapp', version: '1.0.8' }
+        let requestsWhenApplied: string[] = []
+        const fetchMock = mockServer({
+            ...deviceHandlers(IOS_DEVICE),
+            'device.settings.apply': async () => {
+                await new Promise((resolve) => setTimeout(resolve, 20))
+                requestsWhenApplied = getRequests(fetchMock).map(({ method }) => method)
+                return { status: 'ok' }
+            },
+            'device.apps.install': () => ({ message: 'Installed', app }),
+            'device.apps.launch': () => undefined,
+            'device.apps.foreground': () => app
+        })
+
+        await MobilecliDriver.newSession({
+            capabilities: { 'mobilecli:autoFillPasswords': false, 'mobilecli:app': appPath }
+        })
+
+        const methods = getRequests(fetchMock).map(({ method }) => method)
+        expect(requestsWhenApplied.at(-1)).toBe('device.settings.apply')
+        expect(requestsWhenApplied).not.toContain('device.apps.install')
+        expect(methods.indexOf('device.apps.install')).toBe(methods.indexOf('device.settings.apply') + 1)
+        expect(methods).toContain('device.apps.launch')
+    })
+
     it('changes nothing without the capability', async () => {
         const fetchMock = mockSettings(IOS_DEVICE)
 
