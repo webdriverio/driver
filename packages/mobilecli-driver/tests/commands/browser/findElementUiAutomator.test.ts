@@ -379,6 +379,47 @@ describe('-android uiautomator', () => {
             expect(getGestures()).toEqual([])
         })
 
+        it('keeps an element what it was when the same string stands for another element later', async () => {
+            const session = android()
+            mockList()
+            const string = `${LIST}.setAsVerticalList().scrollIntoView(new UiSelector().text("five"))`
+            // the row is not on the screen: after the setter the string stands for the list
+            const list = idOf(await findElement(session, USING, string))
+            // now it is, and the same string stands for the row
+            const row = idOf(await findElement(session, USING, string))
+            const rows = await findElements(session, USING, string) as Reference[]
+            session.lastDump = undefined
+            session.elements.forgetObservations()
+
+            expect(await getElementAttribute(session, list, 'content-desc')).toBe('list')
+            expect(await getElementText(session, row)).toBe('five')
+            expect(await getElementText(session, idOf(rows[0]))).toBe('five')
+            expect(row).not.toBe(list)
+        })
+
+        it('swipes in the list after a turn of the device, with the new size of the screen', async () => {
+            const session = android()
+            const node = (type: string, [x, y, width, height]: number[], more: object = {}, children: object[] = []) => ({
+                class: type, package: 'com.example.app', visible: true, enabled: true, rect: { x, y, width, height }, ...more, children
+            })
+            const fetchMock = mockServer({
+                'device.dump.ui': () => ({
+                    rawData: JSON.stringify({
+                        hierarchy: [node('android.widget.FrameLayout', [0, 0, 2424, 1080], {}, [
+                            node('android.widget.ScrollView', [1500, 0, 900, 1000], { scrollable: true })
+                        ])]
+                    })
+                }),
+                'device.info': () => ({ device: { ...ANDROID_DEVICE, screenSize: { width: 2424, height: 1080, scale: 1 } } }),
+                'device.io.gesture': () => undefined
+            })
+
+            await findElement(session, USING, `${LIST}.scrollForward()`)
+
+            const [gesture] = getRequests(fetchMock).filter(({ method }) => method === 'device.io.gesture')
+            expect((gesture.params.actions as Record<string, unknown>[])[0]).toEqual({ type: 'pointerMove', x: 1950, y: 900, button: 0 })
+        })
+
         it('stops at the end of the list, also when something else on the screen changes', async () => {
             const session = android()
             const { getGestures } = mockList()

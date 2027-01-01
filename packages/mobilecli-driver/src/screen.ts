@@ -150,23 +150,23 @@ export async function findElementReferences (session: Session, requestedUsing: s
 
     const { using, value } = selector
     const first = using === '-android uiautomator' && !multiple
+    let selectors: UiSelector[] | undefined
     if (using === '-android uiautomator') {
         // a `UiScrollable` scrolls here, before the look that finds the element
-        const selectors = await resolveUiAutomator(session, value)
+        selectors = await resolveUiAutomator(session, value)
         if (!selectors) {
             return []
         }
-        session.elements.rememberUiSelectors(value, selectors)
     }
     if (parentId !== undefined) {
         // an id that is not of this session fails before the search is remembered
         session.elements.getQuery(parentId)
     }
     session.elements.rememberSearch(using, value, parentId)
-    const key = JSON.stringify([using, value, parentId ?? null, first])
+    const key = JSON.stringify([using, value, parentId ?? null, first, selectors ?? null])
     const { screenFreshTime, maxSearchesPerScreen, stabilityWindow } = session.settings
     let dump = session.lastDump
-    const search: ElementSearch = { using, value, ...(parentId ? { parent: parentId } : {}), ...(first ? { first } : {}) }
+    const search: ElementSearch = { using, value, ...(parentId ? { parent: parentId } : {}), ...(first ? { first } : {}), ...(selectors ? { selectors } : {}) }
     // a look for another selector may not have the tree of this one
     const need = session.elements.getTreeNeed(search)
     const usable = dump && Date.now() - dump.at < screenFreshTime && (dump.served.get(key) || 0) < maxSearchesPerScreen &&
@@ -225,9 +225,17 @@ export async function resolveUiAutomator (session: Session, value: string): Prom
         return statements.map(({ selector }) => selector)
     }
     let roots: TreeNode[] | undefined
+    let screen = session.device.screenSize ?? { width: Infinity, height: Infinity }
     let swipes = 0
     const deadline = getDeadline(session)
-    const look = async () => (roots ??= (await dumpUI(session, 'full')).elements)
+    const look = async () => {
+        if (!roots) {
+            roots = (await dumpUI(session, 'full')).elements
+            // after a turn of the device the size that the driver knows is the old one
+            screen = await getScreenSize(session)
+        }
+        return roots
+    }
     /**
      * the elements that are in an area, or partly, with their places and texts: what moves when
      * the list scrolls. Not the rest of the screen, where a clock or a
@@ -296,7 +304,9 @@ export async function resolveUiAutomator (session: Session, value: string): Prom
             }
             return scrolled
         },
-        screen: session.device.screenSize ?? { width: Infinity, height: Infinity },
+        get screen () {
+            return screen
+        },
         state: (session.uiAutomator ??= {})
     }
     const selectors: UiSelector[] = []

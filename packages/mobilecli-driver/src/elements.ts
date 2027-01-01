@@ -35,6 +35,15 @@ export interface ElementQuery {
      * element is one of `$$`, which has the elements of all statements.
      */
     first?: boolean
+    /**
+     * Only for `-android uiautomator`: the selectors that the string stood
+     * for when the element was found, see `resolveUiAutomator`: what is
+     * left of it after the scrolls of a `UiScrollable`. The element is
+     * found again with them, without a scroll. They are part of what the
+     * element is: the same string can stand for the list in one find and
+     * for a row in the next. Without them, the selector of each statement.
+     */
+    selectors?: UiSelector[]
 }
 
 /**
@@ -116,7 +125,6 @@ export class ElementRegistry {
     #ids = new Map<string, string>()
     #seen = new Map<string, Observation>()
     #lastSearch?: ElementSearch
-    #uiSelectors = new Map<string, UiSelector[]>()
     #searches = 0
 
     /**
@@ -124,7 +132,7 @@ export class ElementRegistry {
      * has one id in WebDriver no matter how often it is found.
      */
     register (query: ElementQuery): string {
-        const key = JSON.stringify([query.using, query.value, query.index, query.parent ?? null, query.full ?? false, query.first ?? false])
+        const key = JSON.stringify([query.using, query.value, query.index, query.parent ?? null, query.full ?? false, query.first ?? false, query.selectors ?? null])
         let id = this.#ids.get(key)
         if (!id) {
             id = randomUUID()
@@ -132,16 +140,6 @@ export class ElementRegistry {
             this.#queries.set(id, query)
         }
         return id
-    }
-
-    /**
-     * Keep the selectors that a `-android uiautomator` string stands for,
-     * see `resolveUiAutomator`: what is left of it after the scrolls of a
-     * `UiScrollable`. An element is found again with them, without a
-     * scroll. A later find of the same string replaces them.
-     */
-    rememberUiSelectors (value: string, selectors: UiSelector[]) {
-        this.#uiSelectors.set(value, selectors)
     }
 
     /**
@@ -298,7 +296,7 @@ export class ElementRegistry {
     find (search: ElementSearch, tree: TreeNode[], platform: string): TreeNode[] {
         if (search.using === '-android uiautomator') {
             // without a find before it, the string as it is: the selector of each statement
-            const selectors = this.#uiSelectors.get(search.value) ?? parseUiAutomator(search.value).map(({ selector }) => selector)
+            const selectors = search.selectors ?? parseUiAutomator(search.value).map(({ selector }) => selector)
             const multiple = !search.first
             const { full } = this.#getFullTree(tree, search)
             if (!search.parent) {
@@ -352,7 +350,6 @@ export class ElementRegistry {
 
     clear () {
         this.forgetSearch()
-        this.#uiSelectors.clear()
         this.#queries.clear()
         this.#ids.clear()
         this.#seen.clear()

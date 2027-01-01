@@ -5,6 +5,7 @@ import type { GestureAction } from '../../gestures.js'
 import { act, dumpUI, getLastUITree, getScreenSize, resolveUiAutomator, waitForStillScreen, waitForVisible } from '../../screen.js'
 import { findNodes, toTreeSelector, type TreeNode } from '../../tree.js'
 import type { Session } from '../../types.js'
+import type { UiSelector } from '../../uiautomator.js'
 import { isInFullTree } from '../../xpath.js'
 import { isElementDisplayed } from '../element/isElementDisplayed.js'
 import { getDeadline, isScrollLimitError, scrollIntoView, type ScrollElement, type ScrollIntoViewOptions, type ScrollProgress } from './scrollIntoView.js'
@@ -624,18 +625,18 @@ export async function mobileScrollToSelector (session: Session, params: ScriptPa
         throw new Error(`The 'fromStart' of "mobile: ${name}" is not supported by ${PACKAGE_NAME}`)
     }
     const isUiAutomator = query.using === '-android uiautomator'
+    let selectors: UiSelector[] | undefined
     if (isUiAutomator) {
         // read the string once, so that a string that can not be read fails here
-        const selectors = await resolveUiAutomator(session, query.value)
+        selectors = await resolveUiAutomator(session, query.value)
         if (!selectors) {
             // the list or the row of a `UiScrollable` is not there: a find has no element then
             throw new ElementError('no such element', `"mobile: ${name}" did not find the element with the selector "${selector}" (${strategy})`)
         }
-        session.elements.rememberUiSelectors(query.value, selectors)
     }
     const scrollable = await getScrollable(session, name, getElementId(name, params))
     const direction = params.direction === undefined ? scrollable.direction : getScriptDirection(`mobile: ${name}`, params.direction)
-    const targetId = session.elements.register({ ...query, index: 0, ...(isUiAutomator ? { first: true } : {}) })
+    const targetId = session.elements.register({ ...query, index: 0, ...(selectors ? { first: true, selectors } : {}) })
 
     const result = await scrollTo(session, targetId, maxSwipes as number, REVERSE[direction], scrollable.id)
     if (!result.found) {

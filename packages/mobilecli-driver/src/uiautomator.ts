@@ -805,7 +805,12 @@ const MAX_MATCHES = 2000
  * gives every match, as any other selector, so that is not done here.
  */
 function findAllOf (roots: TreeNode[], selector: UiSelector, context?: TreeNode): TreeNode[] {
-    if (selector.instance !== undefined) {
+    /**
+     * a row of a list (`getChildByText`, `getChildByInstance`) is one
+     * element too: its number is in the pattern, and an `instance` next to
+     * it changes nothing, so every round would find the same row
+     */
+    if (selector.instance !== undefined || selector.pattern?.instance !== undefined) {
         const found = findFirst(roots, selector, context)
         return found ? [found] : []
     }
