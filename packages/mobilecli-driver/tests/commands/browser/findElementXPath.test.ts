@@ -187,6 +187,31 @@ describe('XPath', () => {
             expect(getLooks(fetchMock)).toEqual(['raw'])
         })
 
+        it('takes the size of the screen after a turn of the device for visible on iOS, with one device.info', async () => {
+            const session = createSession()
+            session.device = { ...session.device, screenSize: { width: 402, height: 874, scale: 3 } }
+            const frame = (X: number, Y: number, Width: number, Height: number) => ({ X, Y, Width, Height })
+            // held in landscape: the button is right of the width of the screen in portrait
+            const rawData = { elementType: 0, frame: frame(0, 0, 0, 0), children: [
+                { elementType: 2, label: 'app', frame: frame(0, 0, 874, 402), children: [
+                    { elementType: 9, label: 'right', frame: frame(700, 100, 100, 44) },
+                    { elementType: 9, label: 'below', frame: frame(100, 500, 100, 44) }
+                ] }
+            ] }
+            const fetchMock = mockServer({
+                'device.dump.ui': () => ({ rawData }),
+                'device.info': () => ({ device: { ...IOS_DEVICE, screenSize: { width: 874, height: 402, scale: 3 } } })
+            })
+
+            const visible = await findElements(session, 'xpath', '//XCUIElementTypeButton[@visible="true"]') as Reference[]
+            session.lastDump = undefined
+            await findElements(session, 'xpath', '//XCUIElementTypeButton[@visible="true"]')
+
+            expect(visible).toHaveLength(1)
+            await expect(getElementAttribute(session, idOf(visible[0]), 'label')).resolves.toBe('right')
+            expect(getRequests(fetchMock).map(({ method }) => method)).toEqual(['device.dump.ui', 'device.info', 'device.dump.ui'])
+        })
+
         it('does not use a look for another selector, which has no full tree', async () => {
             const session = createSession()
             const { fetchMock } = mockScreen(IOS_TREE, IOS_RAW)

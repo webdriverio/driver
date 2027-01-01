@@ -46,10 +46,17 @@ export async function dumpUI (session: Session, need: TreeNeed = 'ui') {
     ])
     const full = raw && toFullTree(raw.rawData, session.device.platform)
     const dump = { ...result, elements: (need === 'full' ? full : result?.elements) || [] }
-    if (full) {
-        setFullTree(dump.elements, { full: need === 'full' ? dump.elements : full, screen: session.device.screenSize })
-    }
     session.lastDump = { tree: dump.elements, at: Date.now(), served: new Map(), ...(need === 'full' ? { fullOnly: true } : {}) }
+    if (full) {
+        /**
+         * The size of the screen says which elements XPath sees as
+         * `visible` on iOS. The one of this look: after a turn of the
+         * device, which the tree shows, `getScreenSize` asks for it again.
+         */
+        const known = session.device.screenSize
+        const screen = known && session.device.platform === 'ios' ? await getScreenSize(session) : known
+        setFullTree(dump.elements, { full: need === 'full' ? dump.elements : full, screen })
+    }
     return dump
 }
 
