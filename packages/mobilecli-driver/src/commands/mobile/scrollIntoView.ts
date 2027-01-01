@@ -416,7 +416,14 @@ function getQuery (session: Session, { elementId, index }: ScrollElement): Eleme
      * swipe loop scrolls to such an element, which finds it below its
      * parent in every look.
      */
-    return query?.parent ? undefined : query
+    if (query?.parent) {
+        return undefined
+    }
+    /**
+     * Neither does mobilecli know XPath, or the elements that only the
+     * full tree has: the swipe loop finds those in every look too.
+     */
+    return query?.using === 'xpath' || query?.full ? undefined : query
 }
 
 /**

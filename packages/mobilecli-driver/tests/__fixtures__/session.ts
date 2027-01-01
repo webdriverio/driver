@@ -33,12 +33,19 @@ export const NO_WAIT = { timeout: 0, interval: 1 }
 
 /**
  * A server with a screen that can change between two commands: set
- * `screen.tree`. Without a tree the screen is empty.
+ * `screen.tree`. Without a tree the screen is empty. `raw` is what the
+ * server answers for the raw tree, which a look takes too once a test used
+ * XPath.
  */
-export function mockScreen (tree?: TreeNode[]) {
-    const screen = { tree }
+export function mockScreen (tree?: TreeNode[], raw?: unknown) {
+    const screen = { tree, raw }
     const fetchMock = mockServer({
-        'device.dump.ui': () => (screen.tree ? { elements: screen.tree } : {}),
+        'device.dump.ui': ({ format }) => {
+            if (format === 'raw') {
+                return { rawData: screen.raw }
+            }
+            return screen.tree ? { elements: screen.tree } : {}
+        },
         'device.io.tap': () => undefined
     })
     return { screen, fetchMock }

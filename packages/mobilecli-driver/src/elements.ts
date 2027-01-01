@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto'
 
+import { getFullTree } from './fullTree.js'
 import { findNodes, type Strategy, type TreeNode } from './tree.js'
+import { findByXPath, isInFullTree } from './xpath.js'
 
 /**
  * How an element was found. mobilecli has no element ids, so the driver
@@ -20,6 +22,51 @@ export interface ElementQuery {
      * matches.
      */
     parent?: string
+    /**
+     * The selector is matched in the full tree (`fullTree.ts`), which has
+     * the elements that the UI tree leaves out. An XPath selector always
+     * is, also without this.
+     */
+    full?: boolean
+}
+
+/**
+ * a selector and where it is matched, without the place among its matches
+ */
+export type ElementSearch = Omit<ElementQuery, 'index'>
+
+/**
+ * The same place in the UI tree and in the full tree. On iOS the two do
+ * not round a frame in the same way: the full tree has the frame of whole
+ * points around it, as XCUITest, and the UI tree cuts the decimals off, so
+ * a side can be a point off and a size two.
+ */
+const sameRect = (a: TreeNode['rect'], b: TreeNode['rect']) => (
+    Math.abs(a.x - b.x) <= 1 && Math.abs(a.y - b.y) <= 1 && Math.abs(a.width - b.width) <= 2 && Math.abs(a.height - b.height) <= 2
+)
+
+/**
+ * The element of the full tree that an element of the UI tree is: the first
+ * one with the same type, place, label, identifier and text. Both trees are
+ * of the same look at the screen.
+ */
+function toFullNode (node: TreeNode, full: TreeNode[]): TreeNode | undefined {
+    if (isInFullTree(full, node)) {
+        return node
+    }
+    let found: TreeNode | undefined
+    const visit = (candidate: TreeNode): boolean => {
+        if (
+            candidate.type === node.type && sameRect(candidate.rect, node.rect) && candidate.label === node.label &&
+            candidate.identifier === node.identifier && (candidate.text ?? '') === (node.text ?? '')
+        ) {
+            found = candidate
+            return true
+        }
+        return Boolean(candidate.children?.some(visit))
+    }
+    full.some(visit)
+    return found
 }
 
 /**
@@ -56,7 +103,7 @@ export class ElementRegistry {
     #queries = new Map<string, ElementQuery>()
     #ids = new Map<string, string>()
     #seen = new Map<string, Observation>()
-    #lastSearch?: Omit<ElementQuery, 'index'>
+    #lastSearch?: ElementSearch
     #searches = 0
 
     /**
@@ -64,7 +111,7 @@ export class ElementRegistry {
      * has one id in WebDriver no matter how often it is found.
      */
     register (query: ElementQuery): string {
-        const key = JSON.stringify([query.using, query.value, query.index, query.parent ?? null])
+        const key = JSON.stringify([query.using, query.value, query.index, query.parent ?? null, query.full ?? false])
         let id = this.#ids.get(key)
         if (!id) {
             id = randomUUID()
@@ -161,7 +208,7 @@ export class ElementRegistry {
      */
     resolve (elementId: string, tree: TreeNode[], platform: string): TreeNode {
         const query = this.getQuery(elementId)
-        const node = findNodes(this.getSearchRoots(query.parent, tree, platform), platform, query.using, query.value)[query.index]
+        const node = this.find(query, tree, platform)[query.index]
         if (!node) {
             throw new ElementError(
                 'stale element reference',
@@ -184,6 +231,72 @@ export class ElementRegistry {
      */
     getSearchRoots (parent: string | undefined, tree: TreeNode[], platform: string): TreeNode[] {
         return parent ? [this.resolve(parent, tree, platform)] : tree
+    }
+
+    /**
+     * The elements of a look at the screen that a selector matches, in the
+     * order of the tree.
+     * - XPath is matched in the full tree, from the parent of a chained
+     *   selector if there is one (`$(a).$('.//b')`), as XPath says: `//b`
+     *   still searches the whole screen there, as with Appium.
+     * - Any other selector is matched in its parent and the elements below
+     *   it, see `getSearchRoots`, else in the UI tree, or in the full tree
+     *   for a query with `full`.
+     * @throws `no such element` and `stale element reference` for the
+     *         parent, see `getSearchRoots`. Also `stale element reference`
+     *         if the look has no full tree and the selector needs it: it
+     *         was a look for another selector.
+     *         `invalid selector` for XPath that can not be read.
+     */
+    /**
+     * Whether a look at the screen for an element or a selector has to
+     * take the full tree too: for XPath, for an element of the full tree,
+     * and for what is searched in one of those. The selector says it, so
+     * a look for any other selector takes the UI tree only and is as fast
+     * as in a test without XPath.
+     * @param target  the id of an element, or the selector of a find
+     */
+    needsFullTree (target: string | Pick<ElementSearch, 'using' | 'parent' | 'full'>): boolean {
+        let query = typeof target === 'string' ? this.#queries.get(target) : target
+        while (query) {
+            if (query.using === 'xpath' || query.full) {
+                return true
+            }
+            query = query.parent ? this.#queries.get(query.parent) : undefined
+        }
+        return false
+    }
+
+    find (search: ElementSearch, tree: TreeNode[], platform: string): TreeNode[] {
+        if (search.using !== 'xpath') {
+            const roots = search.parent || !search.full
+                ? this.getSearchRoots(search.parent, tree, platform)
+                : this.#getFullTree(tree, search).full
+            return findNodes(roots, platform, search.using, search.value)
+        }
+        const { full, screen } = this.#getFullTree(tree, search)
+        if (!search.parent) {
+            return findByXPath(full, platform, search.value, undefined, screen)
+        }
+        const parent = toFullNode(this.resolve(search.parent, tree, platform), full)
+        if (!parent) {
+            throw new ElementError(
+                'stale element reference',
+                `The element that the selector "${search.value}" (${search.using}) is searched in is not on the screen anymore`
+            )
+        }
+        return findByXPath(full, platform, search.value, parent, screen)
+    }
+
+    #getFullTree (tree: TreeNode[], { using, value }: ElementSearch) {
+        const look = getFullTree(tree)
+        if (!look) {
+            throw new ElementError(
+                'stale element reference',
+                `The last look at the screen has no full UI tree for the selector "${value}" (${using})`
+            )
+        }
+        return look
     }
 
     clear () {
