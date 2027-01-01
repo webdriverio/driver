@@ -19,7 +19,7 @@ describe.skipIf(process.platform === 'win32')('start', () => {
         const driver = path.join(root, 'msedgedriver')
         fs.writeFileSync(driver, `#!/bin/sh\necho "$@" > '${argsFile}'\nhead -c 2097152 /dev/zero\ntouch '${marker}'\n`, { mode: 0o755 })
 
-        const child = await start({ customEdgeDriverPath: driver, port: 1234, spawnOpts: { stdio: 'ignore' } })
+        const child = await start({ customEdgeDriverPath: driver, edgeDriverVersion: '154.0.1.2', port: 1234, spawnOpts: { stdio: 'ignore' } })
         // the fake driver exits once it is done; with a piped stdout it would block and never exit
         const code = await new Promise<number | null>((resolve, reject) => {
             const timer = setTimeout(() => reject(new Error('the fake driver did not exit in time')), 15_000)
@@ -33,6 +33,7 @@ describe.skipIf(process.platform === 'win32')('start', () => {
         expect(fs.existsSync(marker)).toBe(true)
         const args = fs.readFileSync(argsFile, 'utf8')
         expect(args).toContain('--port=1234')
+        expect(args).not.toContain('--edge-driver-version')
         expect(args).not.toContain('spawn')
     }, 20_000)
 })

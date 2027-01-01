@@ -7,10 +7,10 @@ import { DEFAULT_ALLOWED_ORIGINS, DEFAULT_ALLOWED_IPS, log } from './constants.j
 import type { EdgedriverParameters } from './types.js'
 
 export async function start (params: EdgedriverParameters) {
-    const { cacheDir, customEdgeDriverPath, spawnOpts = {}, ...startArgs } = params
+    const { cacheDir, customEdgeDriverPath, edgeDriverVersion, spawnOpts = {}, ...startArgs } = params
     let binaryFilePath = customEdgeDriverPath || process.env.EDGEDRIVER_PATH
     if (!binaryFilePath) {
-        binaryFilePath = await downloadDriver(params.edgeDriverVersion, cacheDir)
+        binaryFilePath = await downloadDriver(edgeDriverVersion, cacheDir)
     }
 
     if (!(await hasAccess(binaryFilePath))) {
