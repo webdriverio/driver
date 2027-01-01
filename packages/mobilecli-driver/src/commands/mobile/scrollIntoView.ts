@@ -139,7 +139,7 @@ export function getDeadline ({ testTimeout }: Pick<Session, 'testTimeout'>) {
         : Date.now() + Math.max(testTimeout - TEST_TIMEOUT_MARGIN, testTimeout / 2)
 }
 
-const TEST_TIMEOUT_ERROR = 'Element not found before the test timeout'
+export const TEST_TIMEOUT_ERROR = 'Element not found before the test timeout'
 
 /**
  * whether the error is the one of `scrollIntoView()` for an element that
@@ -432,7 +432,7 @@ function getQuery (session: Session, { elementId, index }: ScrollElement): Eleme
      * Neither does mobilecli know XPath, or the elements that only the
      * full tree has: the swipe loop finds those in every look too.
      */
-    return query?.using === 'xpath' || query?.full ? undefined : query
+    return query?.using === 'xpath' || query?.using === '-android uiautomator' || query?.full ? undefined : query
 }
 
 /**

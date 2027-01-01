@@ -2,7 +2,7 @@ import { PACKAGE_NAME } from '../../constants.js'
 import { ElementError } from '../../elements.js'
 import { getFullTree } from '../../fullTree.js'
 import type { GestureAction } from '../../gestures.js'
-import { act, dumpUI, getLastUITree, getScreenSize, waitForStillScreen, waitForVisible } from '../../screen.js'
+import { act, dumpUI, getLastUITree, getScreenSize, resolveUiAutomator, waitForStillScreen, waitForVisible } from '../../screen.js'
 import { findNodes, toTreeSelector, type TreeNode } from '../../tree.js'
 import type { Session } from '../../types.js'
 import { isInFullTree } from '../../xpath.js'
@@ -601,7 +601,9 @@ async function getScrollable (session: Session, name: string, elementId?: string
  *   `HorizontalScrollView`.
  * - At most `maxSwipes` swipes, 30 by default, then it fails with `no such
  *   element`.
- * - Only the strategies of the driver; `fromStart` is not supported.
+ * - Only the strategies of the driver; `fromStart` is not supported. A
+ *   `-android uiautomator` string is read as for a find, so a
+ *   `UiScrollable` in it scrolls first.
  * Mobilewright: `locator.scrollIntoViewIfNeeded()`. mobilecli:
  * `device.dump.ui`, `device.io.swipe`, `device.io.scrollUntil`
  */
@@ -621,9 +623,19 @@ export async function mobileScrollToSelector (session: Session, params: ScriptPa
     if (fromStart) {
         throw new Error(`The 'fromStart' of "mobile: ${name}" is not supported by ${PACKAGE_NAME}`)
     }
+    const isUiAutomator = query.using === '-android uiautomator'
+    if (isUiAutomator) {
+        // read the string once, so that a string that can not be read fails here
+        const selectors = await resolveUiAutomator(session, query.value)
+        if (!selectors) {
+            // the list or the row of a `UiScrollable` is not there: a find has no element then
+            throw new ElementError('no such element', `"mobile: ${name}" did not find the element with the selector "${selector}" (${strategy})`)
+        }
+        session.elements.rememberUiSelectors(query.value, selectors)
+    }
     const scrollable = await getScrollable(session, name, getElementId(name, params))
     const direction = params.direction === undefined ? scrollable.direction : getScriptDirection(`mobile: ${name}`, params.direction)
-    const targetId = session.elements.register({ ...query, index: 0 })
+    const targetId = session.elements.register({ ...query, index: 0, ...(isUiAutomator ? { first: true } : {}) })
 
     const result = await scrollTo(session, targetId, maxSwipes as number, REVERSE[direction], scrollable.id)
     if (!result.found) {

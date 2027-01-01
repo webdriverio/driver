@@ -17,7 +17,7 @@ import type { Session } from '../../types.js'
 export async function findElementFromElement (session: Session, elementId: string, using: string, value: string) {
     // without an id the search would be on the whole screen: fail as every element command does
     session.elements.getQuery(elementId)
-    const [element] = await findElementReferences(session, using, value, elementId)
+    const [element] = await findElementReferences(session, using, value, elementId, false)
     return element || {
         error: 'no such element',
         message: `No element in or below the element with the id "${elementId}" matches the selector "${value}" (${using})`,

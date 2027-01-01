@@ -157,6 +157,10 @@ export interface Session {
      */
     elements: ElementRegistry
     /**
+     * what `UiScrollable` keeps between two finds, see `uiautomator.ts`
+     */
+    uiAutomator?: { maxSearchSwipes?: number }
+    /**
      * the last look at the screen, see `findElementReferences`
      */
     lastDump?: ScreenDump

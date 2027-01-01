@@ -36,6 +36,7 @@ Mobilecli has no element search of its own. The engine reads the UI tree of the 
 | `XCUIElementTypeButton`, `android.widget.Button` (class name) | The element type. | The class. |
 | `android.webkit.WebView`, `button` (css selector that is only a class) | `XCUIElementType` and the tag: `button` is `XCUIElementTypeButton`. | The whole class. |
 | `//XCUIElementTypeButton[@name="Login"]`, `//*[@text="Login"]` (XPath) | XPath 1.0 with the names of the XML of XCUITest, see [XPath](#xpath). | XPath 2.0 with the names of the XML of UiAutomator2, see [XPath](#xpath). |
+| `android=new UiSelector().text("Login")` (`-android uiautomator`) | Not there: an `invalid selector` error. | `UiSelector` and `UiScrollable` of UiAutomator, see [UiSelector](#uiselector). |
 
 They match the same attributes as in Appium, so a selector that works with Appium finds the same element here. Prefer `~` with an accessibility id: it works on both platforms and survives changes to the layout.
 
@@ -45,24 +46,24 @@ await $('id=login').click()                            // id
 await $('android.widget.Button').click()               // class name
 await $('android.webkit.WebView').waitForDisplayed()   // class name, sent as a css selector
 await $('//*[@text="Login"]').click()                  // XPath
+await $('android=new UiSelector().text("Login")').click()   // UiSelector, Android only
 ```
 
 WebdriverIO sends a class as a class name only if it starts with `android.widget`, `android.view` or `XCUIElementType`. Any other class, such as `android.webkit.WebView`, goes out as a css selector. Appium finds that css selector as a class, and so does the engine. See [Class Name](https://webdriver.io/docs/selectors#class-name).
 
 `-ios predicate string` and `-ios class chain` are not supported yet.
 
-The engine does not support these selectors, and there are no plans to add them:
+The engine does not support CSS that is more than a class, such as `#login` or `[text="Login"]`, and there are no plans to add it. WebdriverIO does not support CSS as a selector for native apps.
 
-- `-android uiautomator`, such as `$('android=new UiSelector().text("Login")')`.
-- CSS that is more than a class, such as `#login` or `[text="Login"]`. WebdriverIO does not support CSS as a selector for native apps.
-
-To find an Android element that only has a text, use XPath (`//*[@text="Login"]`), or get all elements of its class with `$$` and compare `getText()`, as in [Android dropdowns](#android-dropdowns). Both also work with Appium.
+To find an Android element that only has a text, use XPath (`//*[@text="Login"]`) or a UiSelector (`android=new UiSelector().text("Login")`). Both also work with Appium.
 
 Any selector that is not supported fails with an `invalid selector` error that lists the supported ones:
 
 ```
 The selector "label == \"Login\"" uses the strategy "-ios predicate string", which @wdio/mobilecli-driver does not support. Supported are: accessibility id, id, class name, xpath, and a css selector that is only a class, such as "android.webkit.WebView".
 ```
+
+On Android the list also has `-android uiautomator`.
 
 ### XPath
 
@@ -116,6 +117,55 @@ What to know when you use XPath:
 - **The text selectors of WebdriverIO do not work for a native app**, with Appium either: `$('=Login')` and `$('Button=Login')` fail with an `invalid selector` error, and `$('.=Login')` becomes XPath on the text of a web page, which a native app does not have, and finds nothing. Use the attribute: `//*[@text="Login"]` on Android, `//*[@label="Login"]` on iOS.
 - On Android, XPath needs the agent of Mobilecli on the device. When it does not answer, Mobilecli falls back to `uiautomator dump`, and a find with XPath fails with an error that says so.
 
+### UiSelector
+
+On Android, `$` and `$$` take the `-android uiautomator` strategy of Appium: a `UiSelector`, or a `UiScrollable` that scrolls to an element. A string that works with Appium (UiAutomator2) finds the same element here. On iOS it fails with an `invalid selector` error, as with Appium.
+
+```ts
+await $('android=new UiSelector().text("Login")').click()
+await $('android=new UiSelector().className("android.widget.EditText").instance(1)').setValue('secret')
+await $('android=new UiSelector().description("list").childSelector(new UiSelector().textContains("Row 3"))').click()
+await $('android=new UiSelector().resourceIdMatches(".*:id/title").enabled(true)').getText()
+const fields = await $$('android=new UiSelector().className("android.widget.EditText")')
+
+// scroll the list until the element is on the screen, and return it
+await $('android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Row 40"))').click()
+```
+
+Mobilecli has no UiAutomator. The engine reads the string itself and matches it in the full UI tree of the device, the tree that [XPath](#xpath) uses, in the order and with the rules of UiAutomator. It was compared with Appium on the demo app of WebdriverIO: 128 strings with `$` and `$$` on eight screens, 136 chained finds and 21 strings that scroll gave the same element or the same error, apart from the differences below.
+
+| | What works |
+|---|---|
+| Forms of a string | `new UiSelector().text("a")`, `UiSelector().text("a")`, `.text("a")` and `text("a")`. Several selectors with `;` between them. |
+| Text | `text`, `textContains`, `textStartsWith`, `textMatches`. The text of an empty field is its hint, as in UiAutomator. An element without a text matches none of them, also not `text("")` or `textMatches(".*")`. |
+| Description | `description`, `descriptionContains`, `descriptionStartsWith`, `descriptionMatches`: the `content-desc`. |
+| Class, id, package | `className`, `classNameMatches`, `resourceId`, `resourceIdMatches`, `packageName`, `packageNameMatches`. `className(android.widget.Button)` works without quotes too. |
+| State | `enabled`, `clickable`, `longClickable`, `checkable`, `checked`, `focusable`, `focused`, `scrollable`, `selected`, each with `true` or `false`. |
+| Place | `index(n)`: the place of an element in its parent. `instance(n)`: the n-th match on the screen. Both start at 0. |
+| Other elements | `childSelector(selector)`: an element anywhere below the match. `fromParent(selector)`: an element below the parent of the match, which can be the match itself. |
+| `UiScrollable` | `scrollIntoView(selector)`, `scrollTextIntoView(text)`, `scrollDescriptionIntoView(text)`, `scrollForward()`, `scrollBackward()`, `scrollToBeginning(maxSwipes)`, `scrollToEnd(maxSwipes)`, `flingForward()`, `flingBackward()`, `flingToBeginning(maxSwipes)`, `flingToEnd(maxSwipes)`, `getChildByText(selector, text)`, `getChildByDescription(selector, text)`, `getChildByInstance(selector, instance)`, `setAsVerticalList()`, `setAsHorizontalList()`, `setMaxSearchSwipes(n)`, `setSwipeDeadZonePercentage(n)`. |
+
+What to know when you use it, all as with Appium unless it says so:
+
+- **`$` takes the first selector of the string, `$$` the elements of all of them**, one selector after the other, each element once.
+- **`textMatches`, `descriptionMatches`, `classNameMatches` and `resourceIdMatches` match the whole value**, so `textMatches("Log")` does not find `Login` and `textMatches("Log.*")` does. `(?i)` at the start makes it ignore capitals. The expression is a Java one in UiAutomator and a JavaScript one in the engine: what both have works the same, which is nearly everything that a selector needs. Keep away from what only Java has, such as `\p{Alpha}`, `(?x)` and possessive quantifiers (`a*+`).
+- **The text methods other than `text` and `textMatches` ignore capitals**: `textContains("login")` finds `LOGIN`. The same for the description.
+- **An element that the user can not see is not found**, but it counts for `index`.
+- **With a dialog or a dropdown open, only its elements are found**: the tree of the device has the window on top only.
+- **A string is quoted with `"`**, with `\"` for a quote in it. `text('Login')` fails with an `invalid selector` error that says so.
+- **In an element**, `$(a).$('android=...')` searches below `a` and does not find `a` itself.
+- **A `UiScrollable` scrolls while the element is searched for.** `scrollIntoView` first looks for the element on the screen. When it is not there, it swipes back to the start of the list, and then forward until the element is on the screen, at most 30 swipes each way (`setMaxSearchSwipes`, which stays for the session). The find of `waitForDisplayed()` and of a retry scrolls again when the element is not found, but a command on the element that was found does not.
+- **What a `UiScrollable` returns** is the element that it scrolled to, the row of `getChildBy...`, or the list itself for a method that only scrolls (`scrollToEnd(5)`). After a setter the list is returned when it had to scroll: `setAsVerticalList().scrollIntoView(...)` can give the list and not the element. Put the setter last, or find the element with a second `$`.
+- **No element when the list or the row is not there**: `$` fails as for any element that is not found, and `$$` gives no elements.
+
+Different from Appium:
+
+- **It is faster.** A find with a UiSelector takes as long as a find with another selector, which is about 15 ms on an emulator against 35 ms with Appium, and a `UiScrollable` that scrolled the swipe screen of the demo app to its end took 5.3 s against 7.5 s.
+- **The scroll does not end on the same pixel.** The finger moves over the same line as in UiAutomator, with a speed that moves the list about as far. The element is on the screen after it, its place can differ by some 150 pixels, and a fling goes further than in UiAutomator.
+- **A class without quotes is not checked.** Appium loads `className(android.widget.Button)` as a class of Android and fails for a class that the device does not have. The engine takes any name.
+- **An expression that can not be read** is an `invalid selector` error, and an `unknown error` with Appium.
+- `mobile: scroll` with `strategy: '-android uiautomator'` reads the string as a find does, and then scrolls to the element when it is not on the screen.
+
 ### Chained selectors
 
 `$` and `$$` of an element search in that element, with the same selectors:
@@ -139,9 +189,9 @@ await $('//android.widget.ScrollView').$('~row-3').click()   // another selector
 - `$(selector).$('..')`, for the parent of an element, finds nothing, with Appium too: nothing is above the element in its XML. Write the parent in one XPath: `$('//*[@content-desc="row-3"]/..')`.
 - `.` is the element itself on iOS. On Android it is the document of the element, so `./*` is the element itself there and not its children. `.//` works the same on both for what is below the element.
 
-`scrollIntoView()` swipes to an element of a chained selector or of XPath one swipe at a time, also on Android, where it is one call for other elements: mobilecli does not know the parent, or XPath. A screenshot of such an element that is partly on the screen takes that part, and does not scroll the rest into view.
+`scrollIntoView()` swipes to an element of a chained selector, of XPath or of a UiSelector one swipe at a time, also on Android, where it is one call for other elements: mobilecli does not know the parent, XPath or UiSelector. A screenshot of such an element that is partly on the screen takes that part, and does not scroll the rest into view.
 
-Mobilecli leaves elements out of the UI tree that have no label, text or id and can not be used. Only XPath finds such an element. Give the elements that your tests use an accessibility id.
+Mobilecli leaves elements out of the UI tree that have no label, text or id and can not be used. Only XPath and, on Android, a UiSelector find such an element. Give the elements that your tests use an accessibility id.
 
 ## Tap
 

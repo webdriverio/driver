@@ -76,7 +76,7 @@ export type Strategy = typeof SUPPORTED_STRATEGIES[number]
 /**
  * a strategy that matches one element at a time, by its own fields
  */
-export type TreeStrategy = Exclude<Strategy, 'xpath'>
+export type TreeStrategy = Exclude<Strategy, 'xpath' | '-android uiautomator'>
 
 type Matcher = (node: TreeNode, value: string) => boolean
 
@@ -143,7 +143,7 @@ const CSS_CLASS_SELECTOR = /^[A-Za-z_][\w-]*(\.[A-Za-z_][\w-]*)*$/
  */
 export function toTreeSelector (using: string, value: string, platform: string): { using: Strategy, value: string } | undefined {
     if (isSupportedStrategy(using)) {
-        return { using, value }
+        return using === '-android uiautomator' && platform !== 'android' ? undefined : { using, value }
     }
     const css = value.trim()
     if (using !== 'css selector' || !CSS_CLASS_SELECTOR.test(css)) {

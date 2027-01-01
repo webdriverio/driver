@@ -353,7 +353,7 @@ describe('mobile: scroll of UiAutomator2', () => {
         const session = createSession(ANDROID_DEVICE)
         const fetchMock = mockScreen(ANDROID_DEVICE, (moves) => androidList(moves))
 
-        await expect(mobileScrollToSelector(session, { strategy: '-android uiautomator', selector: 'new UiSelector()' })).rejects.toThrow('The strategy "-android uiautomator" of "mobile: scroll" is not supported by @wdio/mobilecli-driver')
+        await expect(mobileScrollToSelector(session, { strategy: '-android viewtag', selector: 'logo' })).rejects.toThrow('The strategy "-android viewtag" of "mobile: scroll" is not supported by @wdio/mobilecli-driver')
         await expect(mobileScrollToSelector(session, { strategy: 'id', selector: 'logo', fromStart: true })).rejects.toThrow('The \'fromStart\' of "mobile: scroll" is not supported by @wdio/mobilecli-driver')
         await expect(mobileScrollToSelector(session, { selector: 'logo' })).rejects.toThrow('"mobile: scroll" needs a strategy and a selector')
         await expect(mobileScrollToSelector(session, { strategy: 'id', selector: 'logo', maxSwipes: -1 })).rejects.toThrow('The \'maxSwipes\' of "mobile: scroll" must be a whole number of at least 0, got -1')

@@ -564,9 +564,11 @@ describe('findByXPath', () => {
 })
 
 describe('isInFullTree', () => {
-    it('knows the elements of a full tree once XPath ran on it', () => {
+    it('knows the elements of a full tree, before and after XPath ran on it', () => {
         const full = toFullTree(ANDROID_RAW, 'android')
-        expect(isInFullTree(full, full[0])).toBe(false)
+        expect(isInFullTree(full, full[0])).toBe(true)
+        expect(isInFullTree(full, full[0].children![0].children![0])).toBe(true)
+        expect(isInFullTree(full, ANDROID[0])).toBe(false)
 
         findByXPath(full, 'android', '//*')
 

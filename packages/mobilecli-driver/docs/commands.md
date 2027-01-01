@@ -18,8 +18,8 @@ The name in that message is the protocol command that WebdriverIO sent, which ca
 
 | Command | Notes |
 |---|---|
-| [`$(selector)`](https://webdriver.io/docs/api/browser/$) | Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`) and XPath, see [Selectors](./writing-tests.md#selectors). |
-| [`$$(selector)`](https://webdriver.io/docs/api/browser/$$) | Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`) and XPath, see [Selectors](./writing-tests.md#selectors). |
+| [`$(selector)`](https://webdriver.io/docs/api/browser/$) | Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`), XPath and, on Android, `-android uiautomator` (`android=new UiSelector()`), see [Selectors](./writing-tests.md#selectors). |
+| [`$$(selector)`](https://webdriver.io/docs/api/browser/$$) | Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`), XPath and, on Android, `-android uiautomator` (`android=new UiSelector()`), see [Selectors](./writing-tests.md#selectors). |
 | [`$(selector).click()`](https://webdriver.io/docs/api/element/click) | A tap in the middle of the element, or at another place with `{ x, y }`. `{ duration }` holds the finger down. On iOS an element that is scrolled away is swiped onto the screen first, without options. The option `button` is not supported. |
 | [`$(selector).longPress()`](https://webdriver.io/docs/api/mobile/longPress) |  |
 | [`browser.tap()`](https://webdriver.io/docs/api/mobile/tap) | A tap in the middle of the element, after a scroll to an element that WebdriverIO did not find, or on iOS one that is scrolled away, with the options `direction`, `maxScrolls` and `scrollableElement`. `browser.tap({ x, y })` taps that place on the screen. See [Tap](./writing-tests.md#tap). |
@@ -85,6 +85,6 @@ These work with [Appium](https://webdriver.io/docs/appium) and are not built for
 | Device clouds | Only local devices are supported. Support for device clouds is in progress. |
 | Other mobile commands | The other [mobile commands](https://webdriver.io/docs/api/mobile) and the `mobile:` scripts with `browser.execute()` other than the [gesture scripts](./writing-tests.md#gesture-scripts) |
 
-`-android uiautomator` (`android=new UiSelector()...`) and, for native apps, CSS that is more than a class (`#login`, `[text="Login"]`) are not in this list: the engine does not support them, and there are no plans to add them. See [Selectors](./writing-tests.md#selectors) for what to use instead.
+For native apps, CSS that is more than a class (`#login`, `[text="Login"]`) is not in this list: the engine does not support it, and there are no plans to add it. See [Selectors](./writing-tests.md#selectors) for what to use instead.
 
 More commands and selectors are added during the beta. To run a test that needs one of them today, run it with Appium: see [Run the same tests with Appium](./mobilecli.md#run-the-same-tests-with-appium).

@@ -305,10 +305,16 @@ function invalidSelector (expression: string, reason: string) {
 }
 
 /**
- * whether an element is one of a full tree that XPath ran on before
+ * Whether an element is one of a full tree: the element itself, not one
+ * that looks like it. An element that a selector found in the full tree
+ * (XPath, UiSelector) is, one of the UI tree is not.
  */
-export function isInFullTree (full: TreeNode[], node: TreeNode) {
-    return Boolean(doms.get(full)?.elements.has(node))
+export function isInFullTree (full: TreeNode[], node: TreeNode): boolean {
+    if (doms.get(full)?.elements.has(node)) {
+        return true
+    }
+    const isIn = (nodes: TreeNode[]): boolean => nodes.some((candidate) => candidate === node || isIn(candidate.children ?? []))
+    return isIn(full)
 }
 
 /**

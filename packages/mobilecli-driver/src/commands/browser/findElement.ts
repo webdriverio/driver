@@ -9,7 +9,7 @@ import type { Session } from '../../types.js'
  *         the element and waits for the element when a command needs it.
  */
 export async function findElement (session: Session, using: string, value: string) {
-    const [element] = await findElementReferences(session, using, value)
+    const [element] = await findElementReferences(session, using, value, undefined, false)
     return element || {
         error: 'no such element',
         message: `No element on the screen matches the selector "${value}" (${using})`,

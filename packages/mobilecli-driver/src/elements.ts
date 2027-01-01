@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 
 import { getFullTree } from './fullTree.js'
 import { findNodes, type Strategy, type TreeNode } from './tree.js'
+import { findBySelectors, parseUiAutomator, type UiSelector } from './uiautomator.js'
 import { findByXPath, isInFullTree } from './xpath.js'
 
 /**
@@ -28,6 +29,12 @@ export interface ElementQuery {
      * is, also without this.
      */
     full?: boolean
+    /**
+     * Only for `-android uiautomator`: the element of `$`, which is the
+     * first element of the first statement of the string. Without it the
+     * element is one of `$$`, which has the elements of all statements.
+     */
+    first?: boolean
 }
 
 /**
@@ -109,6 +116,7 @@ export class ElementRegistry {
     #ids = new Map<string, string>()
     #seen = new Map<string, Observation>()
     #lastSearch?: ElementSearch
+    #uiSelectors = new Map<string, UiSelector[]>()
     #searches = 0
 
     /**
@@ -116,7 +124,7 @@ export class ElementRegistry {
      * has one id in WebDriver no matter how often it is found.
      */
     register (query: ElementQuery): string {
-        const key = JSON.stringify([query.using, query.value, query.index, query.parent ?? null, query.full ?? false])
+        const key = JSON.stringify([query.using, query.value, query.index, query.parent ?? null, query.full ?? false, query.first ?? false])
         let id = this.#ids.get(key)
         if (!id) {
             id = randomUUID()
@@ -124,6 +132,16 @@ export class ElementRegistry {
             this.#queries.set(id, query)
         }
         return id
+    }
+
+    /**
+     * Keep the selectors that a `-android uiautomator` string stands for,
+     * see `resolveUiAutomator`: what is left of it after the scrolls of a
+     * `UiScrollable`. An element is found again with them, without a
+     * scroll. A later find of the same string replaces them.
+     */
+    rememberUiSelectors (value: string, selectors: UiSelector[]) {
+        this.#uiSelectors.set(value, selectors)
     }
 
     /**
@@ -255,7 +273,7 @@ export class ElementRegistry {
         let some = false
         let top = false
         while (query) {
-            top = query.using === 'xpath' || Boolean(query.full)
+            top = query.using === 'xpath' || query.using === '-android uiautomator' || Boolean(query.full)
             some ||= top
             query = query.parent ? this.#queries.get(query.parent) : undefined
         }
@@ -278,6 +296,23 @@ export class ElementRegistry {
      *         `invalid selector` for XPath that can not be read.
      */
     find (search: ElementSearch, tree: TreeNode[], platform: string): TreeNode[] {
+        if (search.using === '-android uiautomator') {
+            // without a find before it, the string as it is: the selector of each statement
+            const selectors = this.#uiSelectors.get(search.value) ?? parseUiAutomator(search.value).map(({ selector }) => selector)
+            const multiple = !search.first
+            const { full } = this.#getFullTree(tree, search)
+            if (!search.parent) {
+                return findBySelectors(full, selectors, multiple)
+            }
+            const parent = toFullNode(this.resolve(search.parent, tree, platform), full)
+            if (!parent) {
+                throw new ElementError(
+                    'stale element reference',
+                    `The element that the selector "${search.value}" (${search.using}) is searched in is not on the screen anymore`
+                )
+            }
+            return findBySelectors(full, selectors, multiple, parent)
+        }
         if (search.using !== 'xpath') {
             if (!search.parent && !search.full && getFullTree(tree)?.full === tree) {
                 throw new ElementError(
@@ -317,6 +352,7 @@ export class ElementRegistry {
 
     clear () {
         this.forgetSearch()
+        this.#uiSelectors.clear()
         this.#queries.clear()
         this.#ids.clear()
         this.#seen.clear()
