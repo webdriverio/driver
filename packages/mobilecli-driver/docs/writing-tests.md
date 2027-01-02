@@ -103,6 +103,8 @@ XPath finds elements that the other selectors do not: the engine matches it in t
 
 An attribute that is not there matches nothing, without an error.
 
+On Android, `@focusable`, `@long-clickable`, `@package`, `@password` and `@scrollable` are not gated: mobilecli 1.0.33 leaves them out of the raw dump that XPath reads, so without mobile-next/mobilecli#679 they are wrong, and the engine does not say so.
+
 The attributes have the values of `getAttribute()`, and an element only has an attribute when Appium gives it one:
 
 - **Android:** an element without a `content-desc` or `resource-id` does not have that attribute, so `//*[@content-desc]` finds the elements that have one and `//*[@content-desc=""]` finds nothing. Every element has a `text`, which is empty for an element without one. An empty text field has its hint as `text`, and only a text field has a `hint`. The `index` counts the elements that the user can not see too, so it can skip a number.
@@ -116,6 +118,7 @@ What to know when you use XPath:
 - **An XPath that can not be read fails** with an `invalid selector` error, and so does one that gives a number or a text, such as `count(//*)`. XCUITest finds nothing for it without an error. An XPath that selects attributes (`//*/@name`) finds nothing, as with Appium.
 - **The text selectors of WebdriverIO do not work for a native app**, with Appium either: `$('=Login')` and `$('Button=Login')` fail with an `invalid selector` error, and `$('.=Login')` becomes XPath on the text of a web page, which a native app does not have, and finds nothing. Use the attribute: `//*[@text="Login"]` on Android, `//*[@label="Login"]` on iOS.
 - On Android, XPath needs the agent of Mobilecli on the device. When it does not answer, Mobilecli falls back to `uiautomator dump`, and a find with XPath fails with an error that says so.
+- `[1]` on `preceding-sibling` is the nearest sibling, as in the XPath spec. Appium's UiAutomator2 returns the first sibling in document order, so with Appium it can be another element.
 
 ### UiSelector
 
@@ -132,6 +135,8 @@ const fields = await $$('android=new UiSelector().className("android.widget.Edit
 await $('android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Row 40"))').click()
 ```
 
+The `scrollable(true)` of that example needs mobile-next/mobilecli#679 on mobilecli 1.0.33, see the State row below.
+
 Mobilecli has no UiAutomator. The engine reads the string itself and matches it in the full UI tree of the device, the tree that [XPath](#xpath) uses, in the order and with the rules of UiAutomator. It was compared with Appium on the demo app of WebdriverIO: 128 strings with `$` and `$$` on eight screens, 136 chained finds and 21 strings that scroll gave the same element or the same error, apart from the differences below.
 
 | | What works |
@@ -139,10 +144,10 @@ Mobilecli has no UiAutomator. The engine reads the string itself and matches it 
 | Forms of a string | `new UiSelector().text("a")`, `UiSelector().text("a")`, `.text("a")` and `text("a")`. Several selectors with `;` between them. |
 | Text | `text`, `textContains`, `textStartsWith`, `textMatches`. The text of an empty field is its hint, as in UiAutomator. An element without a text matches none of them, also not `text("")` or `textMatches(".*")`. |
 | Description | `description`, `descriptionContains`, `descriptionStartsWith`, `descriptionMatches`: the `content-desc`. |
-| Class, id, package | `className`, `classNameMatches`, `resourceId`, `resourceIdMatches`, `packageName`, `packageNameMatches`. `className(android.widget.Button)` works without quotes too. |
-| State | `enabled`, `clickable`, `longClickable`, `checkable`, `checked`, `focusable`, `focused`, `scrollable`, `selected`, each with `true` or `false`. |
+| Class, id, package | `className`, `classNameMatches`, `resourceId`, `resourceIdMatches`, `packageName`, `packageNameMatches`. `className(android.widget.Button)` works without quotes too. `packageName` and `packageNameMatches` need mobile-next/mobilecli#679 on mobilecli 1.0.33. |
+| State | `enabled`, `clickable`, `longClickable`, `checkable`, `checked`, `focusable`, `focused`, `scrollable`, `selected`, each with `true` or `false`. `focusable`, `longClickable` and `scrollable` need mobile-next/mobilecli#679 on mobilecli 1.0.33: without it the selector fails with an `invalid selector` error. |
 | Place | `index(n)`: the place of an element in its parent. `instance(n)`: the n-th match on the screen. Both start at 0. |
-| Other elements | `childSelector(selector)`: an element anywhere below the match. `fromParent(selector)`: an element below the parent of the match, which can be the match itself. |
+| Other elements | `childSelector(selector)`: an element anywhere below the match. `fromParent(selector)`: an element below the parent of the match, which can be the match itself. Either selector can use the criteria above that need mobile-next/mobilecli#679. |
 | `UiScrollable` | `scrollIntoView(selector)`, `scrollTextIntoView(text)`, `scrollDescriptionIntoView(text)`, `scrollForward()`, `scrollBackward()`, `scrollToBeginning(maxSwipes)`, `scrollToEnd(maxSwipes)`, `flingForward()`, `flingBackward()`, `flingToBeginning(maxSwipes)`, `flingToEnd(maxSwipes)`, `getChildByText(selector, text)`, `getChildByDescription(selector, text)`, `getChildByInstance(selector, instance)`, `setAsVerticalList()`, `setAsHorizontalList()`, `setMaxSearchSwipes(n)`, `setSwipeDeadZonePercentage(n)`. |
 
 What to know when you use it, all as with Appium unless it says so:
@@ -508,7 +513,7 @@ Booleans are the strings `'true'` and `'false'`. A value that the element does n
 | Android | `checkable`, `checked`, `class`, `clickable`, `content-desc`, `displayed`, `enabled`, `focusable`, `focused`, `hint`, `long-clickable`, `package`, `password`, `resource-id`, `scrollable`, `selected`, `text`, `bounds`, and their aliases (`className`, `contentDescription`, `longClickable`, `resourceId`, `name`) |
 | iOS | `type`, `name`, `label`, `value`, `placeholderValue`, `enabled`, `selected`, `focused`, `visible`, `rect`, and their `wd` aliases (`wdValue`) |
 
-Other attributes fail. `hittable`, `accessible`, `traits`, `index`, `minValue` and `maxValue` on iOS are not in the UI tree of mobilecli: XCUITest reads them with an extra call for every element. On Android, `checkable`, `focusable`, `long-clickable`, `package`, `password`, `scrollable` and `displayed` need mobilecli 1.0.30 or later. `rect` on iOS can be 1 or 2 points smaller than with Appium.
+Other attributes fail. `hittable`, `accessible`, `traits`, `index`, `minValue` and `maxValue` on iOS are not in the UI tree of mobilecli: XCUITest reads them with an extra call for every element. On Android, `checkable`, `focusable`, `long-clickable`, `package`, `password`, `scrollable` and `displayed` need mobilecli 1.0.30 or later. mobilecli 1.0.33 leaves `focusable`, `long-clickable`, `package`, `password` and `scrollable` out of its raw dump, and `checkable` out of its UI tree, until mobile-next/mobilecli#679 is released: without it `getAttribute()` of those six fails, and `displayed` reads `'true'` for a hidden element. `rect` on iOS can be 1 or 2 points smaller than with Appium.
 
 ## Screenshots
 

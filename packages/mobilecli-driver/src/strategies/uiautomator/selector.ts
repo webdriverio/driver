@@ -78,6 +78,20 @@ export class UiObjectNotFoundError extends Error {
 export const clone = (selector: UiSelector): UiSelector => structuredClone(selector)
 
 /**
+ * the criteria that need a property of the raw dump of Android which
+ * mobilecli 1.0.33 leaves out
+ */
+const NODE_PROPERTY_CRITERIA = ['scrollable', 'focusable', 'longClickable', 'packageName', 'packageNameMatches'] as const
+
+/**
+ * whether the selector, or a selector below it, asks for such a criterion
+ */
+export function usesNodeProperties (selector: UiSelector): boolean {
+    return NODE_PROPERTY_CRITERIA.some((criterion) => selector[criterion] !== undefined) ||
+        [selector.child, selector.parent, selector.container, selector.pattern].some((next) => next !== undefined && usesNodeProperties(next))
+}
+
+/**
  * `UiSelector.getLastSubSelector`
  */
 function getLastSubSelector (selector: UiSelector): UiSelector {

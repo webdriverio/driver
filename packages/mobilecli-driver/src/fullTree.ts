@@ -204,6 +204,56 @@ function toIOSNode (raw: IOSRawNode): TreeNode {
 }
 
 /**
+ * the hierarchy of the raw dump of Android, `undefined` for a dump that the driver can not read
+ */
+function parseAndroidHierarchy (rawData: unknown): AndroidRawNode[] | undefined {
+    let data = rawData
+    if (typeof data === 'string') {
+        try {
+            data = JSON.parse(data)
+        } catch {
+            data = undefined
+        }
+    }
+    const hierarchy = (data as { hierarchy?: AndroidRawNode[] } | undefined)?.hierarchy
+    return Array.isArray(hierarchy) ? hierarchy : undefined
+}
+
+/**
+ * @throws if the dump is not one that the driver can read, see `toFullTree`
+ */
+function readAndroidHierarchy (rawData: unknown): AndroidRawNode[] {
+    const hierarchy = parseAndroidHierarchy(rawData)
+    if (!hierarchy) {
+        throw new Error(
+            'A selector of the full UI tree (XPath or UiSelector) needs a dump that the driver can read, and mobilecli did not return one. ' +
+            'It does so when its agent on the Android device does not answer and it falls back to "uiautomator dump".'
+        )
+    }
+    return hierarchy
+}
+
+/**
+ * the properties that mobilecli 1.0.33 leaves out of the raw dump of
+ * Android, see mobile-next/mobilecli#679. `visible` is not one of them: the
+ * fixed mobilecli sends it only when it is false, so its absence tells nothing.
+ */
+const ANDROID_NODE_PROPERTY_KEYS = ['focusable', 'long-clickable', 'package', 'password', 'scrollable']
+
+const hasNodeProperty = (raw: AndroidRawNode): boolean =>
+    ANDROID_NODE_PROPERTY_KEYS.some((key) => key in raw) || (raw.children ?? []).some(hasNodeProperty)
+
+/**
+ * Whether the raw dump of Android has the properties that mobilecli 1.0.33
+ * leaves out, `undefined` for a dump that the driver can not read or one
+ * without an element, which tells nothing.
+ */
+export function hasNodeProperties (rawData: unknown): boolean | undefined {
+    const hierarchy = parseAndroidHierarchy(rawData)
+    return !hierarchy || hierarchy.length === 0 ? undefined : hierarchy.some(hasNodeProperty)
+}
+
+/**
  * The raw dump of mobilecli as a full tree.
  * @param rawData   `rawData` of `device.dump.ui` with `format: "raw"`
  * @param platform  the platform of the device, as mobilecli names it
@@ -213,22 +263,7 @@ function toIOSNode (raw: IOSRawNode): TreeNode {
  */
 export function toFullTree (rawData: unknown, platform: string): TreeNode[] {
     if (platform === ANDROID) {
-        let data = rawData
-        if (typeof data === 'string') {
-            try {
-                data = JSON.parse(data)
-            } catch {
-                data = undefined
-            }
-        }
-        const hierarchy = (data as { hierarchy?: AndroidRawNode[] } | undefined)?.hierarchy
-        if (!Array.isArray(hierarchy)) {
-            throw new Error(
-                'An XPath selector needs the full UI tree of the device, and mobilecli did not return one that the driver can read. ' +
-                'It does so when its agent on the Android device does not answer and it falls back to "uiautomator dump".'
-            )
-        }
-        return toAndroidNodes(hierarchy)
+        return toAndroidNodes(readAndroidHierarchy(rawData))
     }
 
     if (!rawData || typeof rawData !== 'object' || Array.isArray(rawData)) {

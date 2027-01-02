@@ -1,5 +1,6 @@
 import logger from '@wdio/logger'
 
+import { checkSelectorNodeProperties } from '../../attributes.js'
 import { getDeadline, TEST_TIMEOUT_ERROR, TEST_TIMEOUT_MARGIN } from '../../commands/mobile/scrollIntoView/index.js'
 import { PACKAGE_NAME } from '../../constants.js'
 import { act, dumpUI, getScreenSize, sleep } from '../../screen/index.js'
@@ -52,7 +53,12 @@ const SCROLL_HOLD_TIME = 250
  */
 export async function resolveUiAutomator (session: Session, value: string): Promise<UiSelector[] | undefined> {
     const statements = parseUiAutomator(value)
+    const asked = statements.flatMap(({ selector, calls }) => [
+        selector,
+        ...(calls ?? []).flatMap(({ args }) => args.filter((arg): arg is UiSelector => typeof arg === 'object'))
+    ])
     if (statements.every(({ calls }) => !calls)) {
+        await checkSelectorNodeProperties(session, asked)
         return statements.map(({ selector }) => selector)
     }
     let roots: TreeNode[] | undefined
@@ -62,6 +68,7 @@ export async function resolveUiAutomator (session: Session, value: string): Prom
     const look = async () => {
         if (!roots) {
             roots = (await dumpUI(session, 'full')).elements
+            await checkSelectorNodeProperties(session, asked)
             // after a turn of the device the size that the driver knows is the old one
             screen = await getScreenSize(session)
         }
@@ -152,5 +159,6 @@ export async function resolveUiAutomator (session: Session, value: string): Prom
         }
         throw error
     }
+    await checkSelectorNodeProperties(session, asked)
     return selectors
 }

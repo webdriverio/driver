@@ -18,10 +18,14 @@ const rect = { x: 131, y: 1196, width: 122, height: 71 }
  * A session on a screen with these elements, and the id of the first one.
  * `version` is what `server.info` says.
  */
+const RAW_NODE_PROPERTIES = {
+    class: 'android.widget.Switch', checkable: false, focusable: false, 'long-clickable': false, package: 'com.wdiodemoapp', password: false, scrollable: false
+}
+
 async function onScreen (elements: TreeNode[], { android = false, version = '1.0.30', select = elements[0] } = {}) {
     const session = createSession(android ? ANDROID_DEVICE : undefined)
     const fetchMock = mockServer({
-        'device.dump.ui': () => ({ elements }),
+        'device.dump.ui': ({ format }) => (format === 'raw' ? { rawData: { hierarchy: [RAW_NODE_PROPERTIES] } } : { elements }),
         'server.info': () => ({ name: 'mobilecli', version })
     })
     const using = android ? (select.label ? 'accessibility id' : 'class name') : 'accessibility id'

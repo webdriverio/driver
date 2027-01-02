@@ -1,4 +1,6 @@
 import { ANDROID, PACKAGE_NAME } from './constants.js'
+import { hasNodeProperties } from './fullTree.js'
+import { usesNodeProperties, type UiSelector } from './strategies/uiautomator/selector.js'
 import { isNodeOnScreen, type TreeNode } from './tree.js'
 import type { Session } from './types.js'
 
@@ -35,6 +37,10 @@ interface Attribute {
      * the mobilecli that the driver works with
      */
     since?: string
+    /**
+     * a property that mobilecli 1.0.33 leaves out of the raw dump of Android
+     */
+    nodeProperty?: boolean
 }
 
 /**
@@ -42,6 +48,8 @@ interface Attribute {
  * `password`, `scrollable`, `package` and `visible` in the UI tree of
  * Android. An older one leaves them out, which is the same as `false`, so
  * the driver checks the version instead of returning a wrong `'false'`.
+ * mobilecli 1.0.33 still leaves five of them out of the raw dump, and `checkable`
+ * out of its UI tree, until mobile-next/mobilecli#679: a version can not say that, see `checkNodeProperties`.
  */
 export const ANDROID_NODE_PROPERTIES_VERSION = '1.0.30'
 
@@ -52,19 +60,19 @@ export const ANDROID_NODE_PROPERTIES_VERSION = '1.0.30'
 const androidText = (value: string | undefined) => value ?? 'null'
 
 const ANDROID_ATTRIBUTES: Record<string, Attribute> = {
-    checkable: { read: (node) => bool(node.checkable), since: ANDROID_NODE_PROPERTIES_VERSION },
+    checkable: { read: (node) => bool(node.checkable), since: ANDROID_NODE_PROPERTIES_VERSION, nodeProperty: true },
     checked: { read: (node) => bool(node.checked) },
     class: { read: (node) => node.type },
     clickable: { read: (node) => bool(node.clickable) },
     'content-desc': { read: (node) => androidText(node.label) },
     enabled: { read: (node) => bool(node.enabled !== false) },
-    focusable: { read: (node) => bool(node.focusable), since: ANDROID_NODE_PROPERTIES_VERSION },
+    focusable: { read: (node) => bool(node.focusable), since: ANDROID_NODE_PROPERTIES_VERSION, nodeProperty: true },
     focused: { read: (node) => bool(node.focused) },
-    'long-clickable': { read: (node) => bool(node.longClickable), since: ANDROID_NODE_PROPERTIES_VERSION },
-    package: { read: (node) => androidText(node.package), since: ANDROID_NODE_PROPERTIES_VERSION },
-    password: { read: (node) => bool(node.password), since: ANDROID_NODE_PROPERTIES_VERSION },
+    'long-clickable': { read: (node) => bool(node.longClickable), since: ANDROID_NODE_PROPERTIES_VERSION, nodeProperty: true },
+    package: { read: (node) => androidText(node.package), since: ANDROID_NODE_PROPERTIES_VERSION, nodeProperty: true },
+    password: { read: (node) => bool(node.password), since: ANDROID_NODE_PROPERTIES_VERSION, nodeProperty: true },
     'resource-id': { read: (node) => androidText(node.identifier) },
-    scrollable: { read: (node) => bool(node.scrollable), since: ANDROID_NODE_PROPERTIES_VERSION },
+    scrollable: { read: (node) => bool(node.scrollable), since: ANDROID_NODE_PROPERTIES_VERSION, nodeProperty: true },
     selected: { read: (node) => bool(node.selected) },
     /**
      * never `'null'`: an empty text field shows its hint, and UiAutomator2
@@ -322,4 +330,54 @@ export async function checkAttributeSupport (session: Session, name: string, att
         `The attribute "${name}" needs mobilecli ${attribute.since} or later, the mobilecli server is ${version}. ` +
         'Update the mobilecli package.'
     )
+}
+
+/**
+ * the issue that adds the properties which mobilecli 1.0.33 leaves out of its dump of Android
+ */
+export const NODE_PROPERTIES_NEED = 'a mobilecli with mobile-next/mobilecli#679'
+
+function missingNodeProperties (what: string) {
+    return new Error(
+        `${what} needs ${NODE_PROPERTIES_NEED}: this mobilecli server does not send focusable, long-clickable, package, password or scrollable ` +
+        'in its raw dump of the Android device, nor checkable in its UI tree.'
+    )
+}
+
+/**
+ * Whether the raw dump of Android has the properties that mobilecli 1.0.33
+ * leaves out. Kept for the session: the UI tree of a look does not tell it,
+ * and a look may not have taken the raw dump. A dump without an element tells
+ * nothing, so it refuses nothing and the next check asks again.
+ */
+async function hasAndroidNodeProperties (session: Session) {
+    if (session.nodeProperties === undefined) {
+        const raw = await session.rpc.call<{ rawData?: unknown }>('device.dump.ui', { deviceId: session.device.id, format: 'raw' })
+        const has = hasNodeProperties(raw?.rawData)
+        if (has === undefined) {
+            return true
+        }
+        session.nodeProperties = has
+    }
+    return session.nodeProperties
+}
+
+/**
+ * @throws if the attribute is one of the properties that this mobilecli does not send
+ */
+export async function checkNodeProperties (session: Session, name: string, attribute: Attribute) {
+    if (attribute.nodeProperty && !(await hasAndroidNodeProperties(session))) {
+        throw missingNodeProperties(`The attribute "${name}"`)
+    }
+}
+
+/**
+ * @throws `invalid selector` if a selector asks for one of the properties that this mobilecli does not send
+ */
+export async function checkSelectorNodeProperties (session: Session, selectors: UiSelector[]) {
+    if (selectors.some(usesNodeProperties) && !(await hasAndroidNodeProperties(session))) {
+        const error = missingNodeProperties('A UiSelector')
+        error.name = 'invalid selector'
+        throw error
+    }
 }
