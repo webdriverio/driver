@@ -416,7 +416,10 @@ function readLike (pattern: string): LikePart[] {
  * (`name LIKE label`), and this takes at most the length of the text times
  * that of the pattern, whatever the pattern is.
  */
-function isLike (text: string, pattern: string): boolean {
+function isLike (text: string, pattern: string, anyCase: boolean): boolean {
+    // Character by character, and not on texts in lower case: "İ" is two characters in lower case, and
+    // "Σ" and "ς" are only the same in upper case.
+    const same = (a: string, b: string) => a === b || (anyCase && (a.toLowerCase() === b.toLowerCase() || a.toUpperCase() === b.toUpperCase()))
     const parts = readLike(pattern)
     const chars = Array.from(text)
     let at = 0
@@ -429,7 +432,7 @@ function isLike (text: string, pattern: string): boolean {
         if (current && 'any' in current) {
             star = part++
             starAt = at
-        } else if (current && ('one' in current || current.char === chars[at])) {
+        } else if (current && ('one' in current || same(current.char, chars[at]))) {
             at++
             part++
         } else if (star !== -1) {
@@ -501,7 +504,7 @@ function compare (comparison: Comparison, subject: Subject, text: string): boole
         return isText(left) && isText(right) && fold(left, options).endsWith(fold(right, options))
     case 'LIKE':
         return typeof left === 'string' && isText(right) &&
-            isLike(fold(left, options), fold(right, options))
+            isLike(fold(left, { anyCase: false, anyAccent: options.anyAccent }), fold(right, { anyCase: false, anyAccent: options.anyAccent }), options.anyCase)
     default: {
         if (typeof left !== 'string' || !isText(right)) {
             return false

@@ -287,6 +287,14 @@ describe('findByPredicate', () => {
             expect(findByPredicate(tree, 'name LIKE "a*c*"')).toHaveLength(1)
             expect(findByPredicate(tree, 'name LIKE "a*d"')).toEqual([])
             expect(findByPredicate(tree, 'name LIKE "abc?"')).toEqual([])
+            // any case, character by character: "İ" is two characters in lower case, "Σ" and "ς" are the same in upper case
+            const greek = [node('ς', ''), node('İ', ''), node('ÉCOLE', '')]
+            expect(findByPredicate(greek, 'name LIKE[c] "Σ"').map(({ name }) => name)).toEqual(['ς'])
+            expect(findByPredicate(greek, 'name LIKE "Σ"')).toEqual([])
+            expect(findByPredicate(greek, 'name LIKE[c] "?"').map(({ name }) => name)).toEqual(['ς', 'İ'])
+            expect(findByPredicate(greek, 'name LIKE[c] "i*"').map(({ name }) => name)).toEqual([])
+            expect(findByPredicate(greek, 'name LIKE[cd] "ecol?"').map(({ name }) => name)).toEqual(['ÉCOLE'])
+            expect(findByPredicate(greek, 'name LIKE[c] "ecole"')).toEqual([])
         })
 
         it('fails for a regular expression that can not be read', () => {
