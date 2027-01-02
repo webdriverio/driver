@@ -35,7 +35,7 @@ The name in that message is the protocol command that WebdriverIO sent, which ca
 | [`$(selector).setValue()`](https://webdriver.io/docs/api/element/setValue) | `string` and `number` values. `{ mask: true }` works. On an iOS picker wheel it turns the wheel to the value, see [iOS picker wheels](./writing-tests.md#ios-picker-wheels). |
 | [`$(selector).addValue()`](https://webdriver.io/docs/api/element/addValue) | `string` and `number` values. `{ mask: true }` works. On an iOS picker wheel it turns the wheel to the value, see [iOS picker wheels](./writing-tests.md#ios-picker-wheels). |
 | [`$(selector).clearValue()`](https://webdriver.io/docs/api/element/clearValue) |  |
-| [`$(selector).getText()`](https://webdriver.io/docs/api/element/getText) | The text, else the label, else the value, see [Read an element](./writing-tests.md#read-an-element). |
+| [`$(selector).getText()`](https://webdriver.io/docs/api/element/getText) | On iOS the text, else the label, else the value. On Android as with Appium, see [Read an element](./writing-tests.md#read-an-element). |
 | [`$(selector).getValue()`](https://webdriver.io/docs/api/element/getValue) | See [Read an element](./writing-tests.md#read-an-element). |
 | [`$(selector).getAttribute()`](https://webdriver.io/docs/api/element/getAttribute) | Returns what Appium returns, and does not wait. Not every attribute of Appium, see [Read an attribute](./writing-tests.md#read-an-attribute). |
 | [`$(selector).getLocation()`](https://webdriver.io/docs/api/element/getLocation) | In points on iOS and in pixels on Android, as with Appium. Waits until the element is visible and on the screen. |

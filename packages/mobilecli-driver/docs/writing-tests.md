@@ -105,7 +105,7 @@ An attribute that is not there matches nothing, without an error.
 
 The attributes have the values of `getAttribute()`, and an element only has an attribute when Appium gives it one:
 
-- **Android:** an element without a `content-desc` or `resource-id` does not have that attribute, so `//*[@content-desc]` finds the elements that have one and `//*[@content-desc=""]` finds nothing. Every element has a `text`, which is empty for an element without one. An empty text field has its hint as `text`, and only a text field has a `hint`. The `index` counts the elements that the user can not see too, so it can skip a number.
+- **Android:** an element without a `content-desc` or `resource-id` does not have that attribute, so `//*[@content-desc]` finds the elements that have one and `//*[@content-desc=""]` finds nothing. Every element has a `text`, which is empty for an element without one. An empty text field has its hint as `text`, a slider or progress bar its position (`50.0`), and only a text field has a `hint`. The `index` counts the elements that the user can not see too, so it can skip a number.
 - **iOS:** an element has a `name`, `label`, `value` or `placeholderValue` only when it has one, except for a text field, which has an empty `label`. The `value` of an empty text field is its placeholder, that of a text is its label and that of a selected button is `1`. `x`, `y`, `width` and `height` are whole points, rounded as XCUITest does: the smallest frame of whole points around the element.
 
 What to know when you use XPath:
@@ -472,14 +472,14 @@ await $('~button-LOGIN').click()
 
 | Command | Returns |
 |---|---|
-| `getText()` | The text of the element. If it has none, its label (the `content-desc` on Android). If it has none either, its value. |
+| `getText()` | On iOS, the text of the element. If it has none, its label. If it has none either, its value. On Android, as with Appium: the position of a slider, else the text, else the hint of an empty field. |
 | `getValue()` | The value of the element, for example what is typed in a field. An empty string if it has none. |
 | `getLocation()`, `getSize()` | The place or size of the element, in points on iOS and in pixels on Android, as with Appium. They wait until the element is visible and on the screen, and never return the place of an element that can not be seen, see [Waiting and timeouts](./waiting.md). |
 | `isDisplayed()` | Whether the element is on the screen and visible. `false` for an element that is not there. |
 | `isEnabled()` | Whether the element is enabled. `false` for an element that is not there. |
 
 :::info
-`getText()` can return something else than with Appium, which returns the value before the label on iOS and never the `content-desc` on Android. Check `getText()` assertions when you move a suite from Appium.
+`getText()` on iOS can return something else than with Appium, which returns the value before the label. Check those assertions when you move an iOS suite from Appium.
 :::
 
 The matchers of `expect` that use these commands work too:

@@ -26,6 +26,25 @@ const bool = (value: boolean | undefined) => (value === true ? 'true' : 'false')
 const firstText = (...values: (string | undefined)[]) => values.find((value) => typeof value === 'string' && value !== '')
 
 /**
+ * `Float.toString` of Java, which UiAutomator2 uses for the position of a slider.
+ * The shortest digits of the float, as JDK 19 and later print them; an older JDK
+ * sometimes prints one more digit. An exact tie can round up here where Java
+ * takes the even digit (1259251.25: `1259251.3` here, `1259251.2` in Java).
+ */
+const javaFloat = (value: number) => {
+    const float = Math.fround(value)
+    const shortest = Array.from({ length: 9 }, (_, digits) => float.toExponential(digits))
+        .find((text) => Math.fround(Number(text)) === float) ?? float.toExponential(8)
+    const magnitude = Math.abs(float)
+    if (magnitude !== 0 && (magnitude >= 1e7 || magnitude < 1e-3)) {
+        const [mantissa, exponent] = shortest.split('e')
+        return `${mantissa.includes('.') ? mantissa : `${mantissa}.0`}E${Number(exponent)}`
+    }
+    const plain = Number(shortest)
+    return Number.isInteger(plain) ? plain.toFixed(1) : String(plain)
+}
+
+/**
  * How the driver reads an attribute from an element of the UI tree
  */
 interface Attribute {
@@ -70,7 +89,7 @@ const ANDROID_ATTRIBUTES: Record<string, Attribute> = {
      * never `'null'`: an empty text field shows its hint, and UiAutomator2
      * returns the hint as its text. mobilecli has the hint as `placeholder`.
      */
-    text: { read: (node) => firstText(node.text, node.placeholder) ?? '' },
+    text: { read: (node) => node.range ? javaFloat(node.range.current) : firstText(node.text, node.placeholder) ?? '' },
     hint: { read: (node) => androidText(node.placeholder) },
     bounds: { read: ({ rect: { x, y, width, height } }) => `[${x},${y}][${x + width},${y + height}]` },
     /**

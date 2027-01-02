@@ -78,6 +78,17 @@ describe('getElementAttribute on Android', () => {
         expect(await (await onScreen([SWITCH], { android: true })).read('text')).toBe('')
     })
 
+    it('reads the position of a slider as its text, in the notation of Java', async () => {
+        const slider = (current: number): TreeNode => ({ type: 'android.widget.SeekBar', text: '', label: 'input-volume', range: { current }, rect })
+
+        expect(await (await onScreen([slider(50)], { android: true })).read('text')).toBe('50.0')
+        expect(await (await onScreen([slider(50)], { android: true })).read('name')).toBe('50.0')
+        expect(await (await onScreen([slider(0.75)], { android: true })).read('text')).toBe('0.75')
+        expect(await (await onScreen([slider(0.0001)], { android: true })).read('text')).toBe('1.0E-4')
+        expect(await (await onScreen([slider(1e7)], { android: true })).read('text')).toBe('1.0E7')
+        expect(await (await onScreen([slider(12345678)], { android: true })).read('text')).toBe('1.2345678E7')
+    })
+
     it('reads what newer mobilecli versions have, and asks the version once', async () => {
         const field: TreeNode = {
             type: 'android.widget.EditText', text: '', label: 'input-password', password: true, focusable: true,
