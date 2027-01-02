@@ -263,9 +263,30 @@ describe('findByPredicate', () => {
             // a class by itself, and a literal in a class
             expect(found('label MATCHES "[:alpha:]+"')).toEqual(['Réservé', 'zero', 'abc'])
             expect(found('label MATCHES "[\\\\Qa-z\\\\E]+"')).toEqual(['a-z'])
-            // an expression that comes from an element and is none matches nothing
-            expect(findByPredicate([node('(')], 'name MATCHES label')).toEqual([])
-            expect(findByPredicate([node('abc')], 'name MATCHES label')).toHaveLength(1)
+            expect(found('label MATCHES "[[:digit:]]+"')).toEqual(['١٢٣'])
+            // a text of the app is not run as a regular expression: it could be made to take forever
+            expect(() => found('name MATCHES label')).toThrow(
+                'is not valid at position 14 ("label"): the regular expression of MATCHES has to be written out as a text between quotes, as in: name MATCHES "row-[0-9]+". ' +
+                'A value of an element is not run as a regular expression'
+            )
+            expect(() => found('name MATCHES lowercase("A")')).toThrow('the regular expression of MATCHES has to be written out')
+            expect(found('name MATCHES nil')).toEqual([])
+        })
+
+        it('matches LIKE in a time that does not depend on what the pattern is, also for a pattern of the app', () => {
+            const node = (name: string, label: string): TreeNode => ({ type: 'Other', name, label, rect: { x: 0, y: 0, width: 10, height: 10 } })
+            const tree = [node(`${'a'.repeat(5000)}!`, `${'*a'.repeat(40)}*b`), node('Login\n', 'Login'), node('a*b', 'a\\*b'), node('axb', 'a\\*b'), node('abc', '**a**?c**'), node('', '*')]
+            const start = Date.now()
+
+            expect(findByPredicate(tree, 'name LIKE label').map(({ label }) => label)).toEqual(['a\\*b', '**a**?c**', '*'])
+            expect(Date.now() - start).toBeLessThan(1000)
+            // the whole text: a line break at the end is a character too
+            expect(findByPredicate(tree, 'name LIKE "Login"')).toEqual([])
+            expect(findByPredicate(tree, 'name LIKE "Login?"')).toHaveLength(1)
+            expect(findByPredicate(tree, 'name LIKE[c] "A?C"')).toHaveLength(1)
+            expect(findByPredicate(tree, 'name LIKE "a*c*"')).toHaveLength(1)
+            expect(findByPredicate(tree, 'name LIKE "a*d"')).toEqual([])
+            expect(findByPredicate(tree, 'name LIKE "abc?"')).toEqual([])
         })
 
         it('fails for a regular expression that can not be read', () => {

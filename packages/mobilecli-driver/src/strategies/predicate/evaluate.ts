@@ -244,7 +244,7 @@ const WIDER_ESCAPES: Record<string, [outside: string, inClass?: string]> = {
  * the POSIX classes of ICU (`[[:alpha:]]`) as what JavaScript has
  */
 const POSIX_CLASSES: Record<string, string> = {
-    alpha: '\\p{L}', digit: '\\d', alnum: '\\p{L}\\p{N}', upper: '\\p{Lu}', lower: '\\p{Ll}', space: '\\s', punct: '\\p{P}', xdigit: '0-9A-Fa-f'
+    alpha: '\\p{L}', digit: '\\p{Nd}', alnum: '\\p{L}\\p{N}', upper: '\\p{Lu}', lower: '\\p{Ll}', space: '\\s', punct: '\\p{P}', xdigit: '0-9A-Fa-f'
 }
 
 const escapeRegExp = (value: string, inClass: boolean) => value.replace(inClass ? /[\\^$.*+?()[\]{}|/-]/g : /[\\^$.*+?()[\]{}|/]/g, '\\$&')
@@ -374,32 +374,76 @@ export function toRegExp (pattern: string, anyCase: boolean, text: string, at?: 
     return found
 }
 
+type LikePart = { any: true } | { one: true } | { char: string }
+
+const likePatterns = new Map<string, LikePart[]>()
+
 /**
  * the pattern of `LIKE`: `*` is any text, `?` is one character, a
- * backslash before one of them makes it the character itself
+ * backslash before a character makes it the character itself
  */
-function likeToRegExp (pattern: string, anyCase: boolean): RegExp {
-    const key = `like:${anyCase ? 'i' : '-'}${pattern}`
-    let found = regExps.get(key)
-    if (!found) {
-        let source = ''
-        for (let index = 0; index < pattern.length; index++) {
-            const char = pattern[index]
-            if (char === '\\' && index + 1 < pattern.length) {
-                source += pattern[++index].replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
+function readLike (pattern: string): LikePart[] {
+    let parts = likePatterns.get(pattern)
+    if (!parts) {
+        parts = []
+        const chars = Array.from(pattern)
+        for (let index = 0; index < chars.length; index++) {
+            const char = chars[index]
+            if (char === '\\' && index + 1 < chars.length) {
+                parts.push({ char: chars[++index] })
             } else if (char === '*') {
-                source += '.*'
-            } else if (char === '?') {
-                source += '.'
+                // two `*` in a row are one
+                if (!('any' in (parts[parts.length - 1] ?? {}))) {
+                    parts.push({ any: true })
+                }
             } else {
-                source += char.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
+                parts.push(char === '?' ? { one: true } : { char })
             }
         }
-        // with `u`, `?` is one character also for an emoji
-        found = new RegExp(`^${source}$`, anyCase ? 'isu' : 'su')
-        regExps.set(key, found)
+        if (likePatterns.size > 500) {
+            likePatterns.clear()
+        }
+        likePatterns.set(pattern, parts)
     }
-    return found
+    return parts
+}
+
+/**
+ * Whether the whole text matches a pattern of `LIKE`. A character is a
+ * code point, so `?` is also one emoji.
+ *
+ * Not with a regular expression: the pattern can be a text of the app
+ * (`name LIKE label`), and this takes at most the length of the text times
+ * that of the pattern, whatever the pattern is.
+ */
+function isLike (text: string, pattern: string): boolean {
+    const parts = readLike(pattern)
+    const chars = Array.from(text)
+    let at = 0
+    let part = 0
+    // the last `*` and where in the text it was tried
+    let star = -1
+    let starAt = 0
+    while (at < chars.length) {
+        const current = parts[part]
+        if (current && 'any' in current) {
+            star = part++
+            starAt = at
+        } else if (current && ('one' in current || current.char === chars[at])) {
+            at++
+            part++
+        } else if (star !== -1) {
+            // the `*` takes one character more
+            part = star + 1
+            at = ++starAt
+        } else {
+            return false
+        }
+    }
+    while (part < parts.length && 'any' in parts[part]) {
+        part++
+    }
+    return part === parts.length
 }
 
 const EXACT: Options = { anyCase: false, anyAccent: false }
@@ -457,23 +501,15 @@ function compare (comparison: Comparison, subject: Subject, text: string): boole
         return isText(left) && isText(right) && fold(left, options).endsWith(fold(right, options))
     case 'LIKE':
         return typeof left === 'string' && isText(right) &&
-            likeToRegExp(fold(right, { anyCase: false, anyAccent: options.anyAccent }), options.anyCase).test(fold(left, { anyCase: false, anyAccent: options.anyAccent }))
+            isLike(fold(left, options), fold(right, options))
     default: {
         if (typeof left !== 'string' || !isText(right)) {
             return false
         }
-        // `[d]` takes the accents from both, as for `LIKE`
+        // `[d]` takes the accents from both, as for `LIKE`. The expression is always one that is written
+        // out in the string, see the parser: a text of the app is never run as a regular expression.
         const accents = { anyCase: false, anyAccent: options.anyAccent }
-        try {
-            return toRegExp(fold(right, accents), options.anyCase, text).test(fold(left, accents))
-        } catch (error) {
-            // An expression that is written out was read with the string. One that comes from an
-            // element (`name MATCHES label`) is a text of the app: it matches nothing when it is no expression.
-            if (comparison.right.kind === 'value') {
-                throw error
-            }
-            return false
-        }
+        return toRegExp(fold(right, accents), options.anyCase, text).test(fold(left, accents))
     }
     }
 }

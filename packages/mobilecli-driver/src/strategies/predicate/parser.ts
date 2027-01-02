@@ -237,8 +237,19 @@ class Parser {
         if (operator === 'BETWEEN' && (right.kind !== 'list' || right.items.length !== 2)) {
             throw this.#error(`BETWEEN takes a list of two values, as in: ${this.text.slice(start.at, operatorToken.at).trim()} BETWEEN {0, 100}`, rightToken)
         }
-        if (operator === 'MATCHES' && right.kind === 'value' && typeof right.value === 'string') {
-            toRegExp(right.value, anyCase, this.text, rightToken.at)
+        if (operator === 'MATCHES') {
+            // A regular expression can take very long on a text that is made for it, and JavaScript can not
+            // stop one. So a text of the app (`value MATCHES label`) is never run as an expression.
+            if (right.kind !== 'value') {
+                throw this.#error(
+                    'the regular expression of MATCHES has to be written out as a text between quotes, as in: name MATCHES "row-[0-9]+". ' +
+                    'A value of an element is not run as a regular expression',
+                    rightToken
+                )
+            }
+            if (typeof right.value === 'string') {
+                toRegExp(right.value, anyCase, this.text, rightToken.at)
+            }
         }
         return {
             kind: 'comparison',
