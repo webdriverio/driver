@@ -1,5 +1,5 @@
 import { waitForReachable } from './reachable.js'
-import { act, focusForFill, isPickerWheel, textParams, turnPickerWheel } from '../../screen/index.js'
+import { act, focusForFill, isEmptyIOSField, isPickerWheel, textParams, turnPickerWheel, waitForIOSKeyboard } from '../../screen/index.js'
 import type { Session, TextOptions } from '../../types.js'
 
 /**
@@ -31,6 +31,13 @@ export async function setElementValue (session: Session, elementId: string, text
     }
 
     await focusForFill(session, elementId, node)
-    await act(session, 'device.io.fill', textParams(session, String(text)), undefined, { mask: options?.mask === true })
+    // Nothing to replace in an empty field on iOS: typing is a fill without the clear key, once the
+    // keyboard is up. When it does not come up in the time of that key, the fill is what it was.
+    const empty = isEmptyIOSField(session, node)
+    if (empty && String(text) === '') {
+        return null
+    }
+    const method = empty && await waitForIOSKeyboard(session) ? 'device.io.text' : 'device.io.fill'
+    await act(session, method, textParams(session, String(text)), undefined, { mask: options?.mask === true })
     return null
 }

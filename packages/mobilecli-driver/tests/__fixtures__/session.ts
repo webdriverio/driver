@@ -106,31 +106,42 @@ export const INPUT: TreeNode = {
 /**
  * A server with a screen that has one text field. A tap gives it the focus
  * after `focusAfter` more looks at the screen, never if it is not set.
+ * The field has the text `value`, `''` for an empty field, and a fill or
+ * typing changes it. `keyboard` is whether the keyboard is up, `null`
+ * for a mobilecli that can not tell.
  */
-export function mockInput ({ focused = false, focusAfter }: { focused?: boolean, focusAfter?: number } = {}) {
-    const state = { focused, dumpsUntilFocus: undefined as number | undefined }
+export function mockInput (
+    { focused = false, focusAfter, value = 'old text', keyboard = true }: { focused?: boolean, focusAfter?: number, value?: string, keyboard?: boolean | (() => boolean) | null } = {}
+) {
+    const state = { focused, value, dumpsUntilFocus: undefined as number | undefined }
     return mockServer({
         'device.dump.ui': () => {
             if (state.dumpsUntilFocus !== undefined && state.dumpsUntilFocus-- <= 0) {
                 state.focused = true
             }
-            return { elements: [{ ...INPUT, ...(state.focused ? { focused: true } : {}) }] }
+            return { elements: [{ ...INPUT, ...(state.value ? { value: state.value } : {}), ...(state.focused ? { focused: true } : {}) }] }
         },
         'device.io.tap': () => {
             state.dumpsUntilFocus = focusAfter
         },
-        'device.io.fill': () => undefined,
-        'device.io.text': () => undefined
+        'device.io.fill': ({ text }) => {
+            state.value = String(text)
+        },
+        'device.io.text': ({ text }) => {
+            state.value += String(text)
+        },
+        ...(keyboard === null ? {} : { 'device.io.keyboard.status': () => ({ visible: typeof keyboard === 'function' ? keyboard() : keyboard }) })
     })
 }
 
 /**
  * A form that scrolls, with the email field at `fieldY` until mobilecli
  * scrolled it onto the screen at y 600. The field gets the focus when it
- * is tapped. With `found: false` the swipes do not find it.
+ * is tapped. With `found: false` the swipes do not find it. The field has
+ * the text `value` until it is filled.
  */
-export function mockScrolledForm (fieldY: number, { found = true } = {}) {
-    const state = { scrolled: false, focused: false }
+export function mockScrolledForm (fieldY: number, { found = true, value = 'old text' } = {}) {
+    const state = { scrolled: false, focused: false, value }
     const scrollUntil = vi.fn(() => {
         state.scrolled = found
         return { found, scrolls: found ? 1 : 10 }
@@ -142,6 +153,7 @@ export function mockScrolledForm (fieldY: number, { found = true } = {}) {
                 children: [{
                     type: 'TextField', identifier: 'input-email', label: 'input-email',
                     rect: { x: 20, y: state.scrolled ? 600 : fieldY, width: 362, height: 40 },
+                    ...(state.value ? { value: state.value } : {}),
                     ...(state.focused ? { focused: true } : {})
                 }]
             }]
@@ -150,7 +162,9 @@ export function mockScrolledForm (fieldY: number, { found = true } = {}) {
         'device.io.tap': () => {
             state.focused = true
         },
-        'device.io.fill': () => undefined,
+        'device.io.fill': ({ text }) => {
+            state.value = String(text)
+        },
         'device.io.text': () => undefined,
         'device.io.scrollUntil': scrollUntil
     })
