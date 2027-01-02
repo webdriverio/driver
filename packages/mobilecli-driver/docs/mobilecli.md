@@ -11,7 +11,7 @@ The Mobilecli engine runs your WebdriverIO tests on Android and iOS through [mob
 The Mobilecli engine is in beta:
 
 - It runs on local emulators, simulators and devices only. Support for device clouds is in progress.
-- It finds elements by accessibility id, id, class name, XPath, `-android uiautomator` (Android), `-ios predicate string` (iOS) and a css selector that is only a class, such as `android.webkit.WebView`. More selectors are added in the next releases.
+- It finds elements by accessibility id, id, class name, XPath, `-android uiautomator` (Android), `-ios predicate string` and `-ios class chain` (iOS) and a css selector that is only a class, such as `android.webkit.WebView`. More selectors are added in the next releases.
 - It taps, swipes, scrolls, drags, pinches and zooms, types, reads text, takes screenshots and closes the keyboard. Webviews are not supported yet.
 
 See [Supported commands](./commands.md) for the full list.
@@ -179,7 +179,7 @@ The Appium config needs `appium`, `@wdio/appium-service` and the UiAutomator2 dr
 - `The mobilecli service found 1 capability for mobilecli, but "automationProtocol" is not "@wdio/mobilecli-driver".`: add `automationProtocol: '@wdio/mobilecli-driver'` to your config. See [automationProtocol](https://webdriver.io/docs/wdio-mobilecli-service#automationprotocol).
 - `multiple devices found` with `In WebdriverIO, set the capability "mobilecli:udid" to one of them.`: more than one device is online. Add `'mobilecli:udid'` with an id from `mobilecli devices --include-offline`.
 - `The capability "platformName" is "iOS", but the device emulator-5554 is an Android device.`: the device that mobilecli picked is of the other platform. Set `'mobilecli:udid'` to a device of the platform you want.
-- `The selector "**/XCUIElementTypeButton" uses the strategy "-ios class chain", which @wdio/mobilecli-driver does not support.`: use an accessibility id (`~`), an id (`id=`), a class name (`android.widget.Button`, `android.webkit.WebView`), XPath, a UiSelector on Android or a predicate string on iOS. See [Selectors](./writing-tests.md#selectors).
+- `The selector "#login" uses the strategy "css selector", which @wdio/mobilecli-driver does not support.`: use an accessibility id (`~`), an id (`id=`), a class name (`android.widget.Button`, `android.webkit.WebView`), XPath, a UiSelector on Android, or a predicate string or a class chain on iOS. See [Selectors](./writing-tests.md#selectors).
 - `The command "getOrientation" is not supported by @wdio/mobilecli-driver`: the command is not built yet. See [Supported commands](./commands.md), or run this test with Appium.
 - `The app com.wdiodemoapp was started, but it was not in the foreground within 20000ms`: the app takes longer to start, which is common on a real device. Raise `appLaunchTimeout` in `mobilecli:options`, see [Apps](./configuration.md#apps).
 - A tap does nothing, or hits the wrong element: the on-screen keyboard may cover the element. Mobilecli leaves the keyboard out of the UI tree, so the engine can not see that the element is behind it. Close the keyboard with `browser.hideKeyboard()` first, see [The keyboard](./writing-tests.md#the-keyboard).

@@ -94,7 +94,7 @@ describe('findElement', () => {
 
     it.each([
         ['css selector', '.button'],
-        ['-ios class chain', '**/XCUIElementTypeButton'],
+        ['-image', 'iVBORw0KGgo='],
         ['link text', 'General']
     ])('throws an invalid selector error for the strategy "%s"', async (using, value) => {
         const { fetchMock } = mockScreen(IOS_TREE)
@@ -102,7 +102,7 @@ describe('findElement', () => {
         await expect(findElement(createSession(), using, value)).rejects.toThrow(expect.objectContaining({
             name: 'invalid selector',
             message: `The selector "${value}" uses the strategy "${using}", which @wdio/mobilecli-driver does not support. ` +
-                'Supported are: accessibility id, id, class name, xpath, -ios predicate string, and a css selector that is only a class, such as "XCUIElementTypeButton".'
+                'Supported are: accessibility id, id, class name, xpath, -ios predicate string, -ios class chain, and a css selector that is only a class, such as "XCUIElementTypeButton".'
         }))
         expect(fetchMock).not.toHaveBeenCalled()
     })

@@ -157,7 +157,7 @@ describe('findElements', () => {
     it('throws an invalid selector error for a strategy that is not supported', async () => {
         const { fetchMock } = mockScreen(IOS_TREE)
 
-        await expect(findElements(createSession(), '-ios class chain', '**/XCUIElementTypeButton'))
+        await expect(findElements(createSession(), '-image', 'iVBORw0KGgo='))
             .rejects.toThrow(expect.objectContaining({ name: 'invalid selector' }))
         expect(fetchMock).not.toHaveBeenCalled()
     })

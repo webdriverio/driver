@@ -30,6 +30,25 @@ function isSame (a: TreeNode, b: TreeNode): boolean {
         childrenOfA.every((child, index) => isSame(child, childrenOfB[index]))
 }
 
+const uniqueChildren = new WeakMap<TreeNode, { node: TreeNode, index: number }[]>()
+
+/**
+ * The children of an element as XCUITest has them, each with its place
+ * among all children: iOS reports some elements twice below one parent,
+ * such as the scroll bars of a scroll view, and XCUITest has such an
+ * element once. Of the children that are the same in every field, with all
+ * below them, only the first is one.
+ */
+export function getUniqueChildren (parent: TreeNode) {
+    let unique = uniqueChildren.get(parent)
+    if (!unique) {
+        const children = parent.children ?? []
+        unique = children.flatMap((node, index) => (children.slice(0, index).some((earlier) => isSame(earlier, node)) ? [] : [{ node, index }]))
+        uniqueChildren.set(parent, unique)
+    }
+    return unique
+}
+
 /**
  * Find the elements that match a predicate string.
  *
@@ -40,8 +59,7 @@ function isSame (a: TreeNode, b: TreeNode): boolean {
  *
  * iOS reports some elements twice below one parent, such as the scroll bars
  * of a scroll view. XCUITest finds such an element once, and so does the
- * driver: of the children of an element that are the same in every field,
- * with all below them, only the first is searched.
+ * driver, see `getUniqueChildren`.
  * @param full     the full tree of a look at the screen
  * @param text     the predicate string
  * @param context  The element that is searched, for a chained selector
@@ -67,12 +85,9 @@ export function findByPredicate (full: TreeNode[], text: string, context?: TreeN
             if (matches(predicate, subject, text)) {
                 found.push(subject.node)
             }
-            const children = subject.node.children ?? []
-            children.forEach((node, index) => {
-                if (!children.slice(0, index).some((earlier) => isSame(earlier, node))) {
-                    next.push({ node, index, screen })
-                }
-            })
+            for (const { node, index } of getUniqueChildren(subject.node)) {
+                next.push({ node, index, screen })
+            }
         }
         level = next
     }

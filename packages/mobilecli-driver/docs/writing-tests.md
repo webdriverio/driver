@@ -38,6 +38,7 @@ Mobilecli has no element search of its own. The engine reads the UI tree of the 
 | `//XCUIElementTypeButton[@name="Login"]`, `//*[@text="Login"]` (XPath) | XPath 1.0 with the names of the XML of XCUITest, see [XPath](#xpath). | XPath 2.0 with the names of the XML of UiAutomator2, see [XPath](#xpath). |
 | `android=new UiSelector().text("Login")` (`-android uiautomator`) | Not there: an `invalid selector` error. | `UiSelector` and `UiScrollable` of UiAutomator, see [UiSelector](#uiselector). |
 | `-ios predicate string:label == "Login"` (`-ios predicate string`) | A predicate of `NSPredicate` on the attributes of an element, see [Predicate string](#predicate-string). | Not there: an `invalid selector` error. |
+| ``-ios class chain:**/XCUIElementTypeCell[`name == "row-3"`]`` (`-ios class chain`) | A path of steps through the tree, each with a type, predicates and a position, see [Class chain](#class-chain). | Not there: an `invalid selector` error. |
 
 They match the same attributes as in Appium, so a selector that works with Appium finds the same element here. Prefer `~` with an accessibility id: it works on both platforms and survives changes to the layout.
 
@@ -49,11 +50,10 @@ await $('android.webkit.WebView').waitForDisplayed()   // class name, sent as a 
 await $('//*[@text="Login"]').click()                  // XPath
 await $('android=new UiSelector().text("Login")').click()   // UiSelector, Android only
 await $('-ios predicate string:label == "Login"').click()   // predicate string, iOS only
+await $('-ios class chain:**/XCUIElementTypeButton[`label == "Login"`]').click()   // class chain, iOS only
 ```
 
 WebdriverIO sends a class as a class name only if it starts with `android.widget`, `android.view` or `XCUIElementType`. Any other class, such as `android.webkit.WebView`, goes out as a css selector. Appium finds that css selector as a class, and so does the engine. See [Class Name](https://webdriver.io/docs/selectors#class-name).
-
-`-ios class chain` is not supported yet.
 
 The engine does not support CSS that is more than a class, such as `#login` or `[text="Login"]`, and there are no plans to add it. WebdriverIO does not support CSS as a selector for native apps.
 
@@ -62,10 +62,10 @@ To find an Android element that only has a text, use XPath (`//*[@text="Login"]`
 Any selector that is not supported fails with an `invalid selector` error that lists the supported ones:
 
 ```
-The selector "**/XCUIElementTypeButton" uses the strategy "-ios class chain", which @wdio/mobilecli-driver does not support. Supported are: accessibility id, id, class name, xpath, -ios predicate string, and a css selector that is only a class, such as "XCUIElementTypeButton".
+The selector "#login" uses the strategy "css selector", which @wdio/mobilecli-driver does not support. Supported are: accessibility id, id, class name, xpath, -ios predicate string, -ios class chain, and a css selector that is only a class, such as "XCUIElementTypeButton".
 ```
 
-The list is that of the platform of the device: on Android it has `-android uiautomator` in place of `-ios predicate string`. A selector of the other platform fails with an error that says which platform it is for.
+The list is that of the platform of the device: on Android it has `-android uiautomator` in place of `-ios predicate string` and `-ios class chain`. A selector of the other platform fails with an error that says which platform it is for.
 
 ### XPath
 
@@ -250,6 +250,74 @@ Different from Appium:
 - **Not read**, each with an error that says so: what is for a list (`ANY`, `ALL`, `NONE`, `SOME`, `SUBQUERY()`, `@count`, `name[0]`), what runs code of the app (`FUNCTION()`, `CAST()`), what only code can fill in (`%@`, `$variable`), and `SELF` or `rect` without a part. An element has no lists to compare, and Appium finds nothing for most of these.
 - `mobile: scroll` with `predicateString` reads the string as a find does, and swipes until the first element that matches is on the screen.
 
+### Class chain
+
+On iOS, `$` and `$$` take the `-ios class chain` strategy of Appium: a path of steps through the tree, as XPath, with the predicates of a [predicate string](#predicate-string). A chain that works with Appium finds the same elements here, in the same order.
+
+```ts
+await $('-ios class chain:**/XCUIElementTypeButton[`label == "Login"`]').click()
+await $('-ios class chain:**/XCUIElementTypeCell[`name BEGINSWITH "row-"`][-1]').getText()
+await $('-ios class chain:**/XCUIElementTypeCell[$label == "Wi-Fi"$]/XCUIElementTypeSwitch').click()
+await $('-ios class chain:**/XCUIElementTypeStaticText[`label == "Email"`]/../XCUIElementTypeTextField').setValue('test@webdriver.io')
+const rows = await $$('-ios class chain:XCUIElementTypeWindow/**/XCUIElementTypeTable/XCUIElementTypeCell')
+```
+
+Mobilecli has no class chains. The engine reads the chain itself and matches it in the full UI tree of the device, the tree that [XPath](#xpath) and a predicate string use, with one look at the screen.
+
+#### The steps
+
+A chain is one or more steps with a `/` between them. Nothing in it has spaces around it, apart from what is inside a predicate.
+
+| Part of a step | Example | What it finds |
+|---|---|---|
+| A type | `XCUIElementTypeButton` | The children of that type of the step before it. The first step starts at the app: `XCUIElementTypeWindow` is a window of the app. |
+| Any type | `*`, `XCUIElementTypeAny` | The children of any type. |
+| `**/` before the step | `**/XCUIElementTypeButton` | The elements at any depth below the step before it, not only its children. |
+| A predicate on the element | `` [`name == "Login"`] `` | The elements of the step that match the predicate, which is a [predicate string](#predicate-string). A backtick in the predicate is written twice. |
+| A predicate on what is below it | `[$name == "Login"$]` | The elements of the step with an element below them that matches. A dollar sign in the predicate is written twice. |
+| A position | `[1]`, `[-1]` | One element of the step: the first is `[1]`, the last is `[-1]`. It comes after the predicates, once. |
+| An axis before the type | `..`, `^XCUIElementTypeCell`, `>*`, `<*`, `~*` | Not what is below the step before it, but its parent (`..`, without a type), its ancestors (`^`), the siblings after it (`>`), before it (`<`) or all of them (`~`). |
+
+A step can have more than one predicate, and an element has to match all of them.
+
+#### Attributes
+
+The predicates of a chain are predicate strings, with the same [attributes](#attributes): `name`, `label`, `value`, `type`, `placeholderValue`, `enabled`, `visible`, `selected`, `focused`, `index` and `rect`. What is not supported in a predicate string is not supported in a chain, for the same reason and with the same error:
+
+```
+The class chain "**/XCUIElementTypeButton[`hittable == 1`]" is not valid at position 25 ("[`hittable ="...): its predicate can not be used. The predicate string "hittable == 1" is not valid at position 1 ("hittable == "...): the attribute "hittable" is not supported: XCUITest asks the device for it with a call for every element, which mobilecli does not do. An element that is "visible" and "enabled" can be tapped
+```
+
+#### What to know
+
+All as with Appium:
+
+- **The elements come level by level from the top of the tree**, as with a predicate string, also with an axis. That is not the order of the page source, which XPath has. One kind of chain is different: without an axis and with a position before its last step, the elements come per element of the step before. `**/XCUIElementTypeTable[1]/XCUIElementTypeCell/**/XCUIElementTypeStaticText` gives all texts of the first cell, then those of the second.
+- **A position counts over all elements of its step, not per parent.** `**/XCUIElementTypeCell/XCUIElementTypeButton[1]` is one button, the first of all buttons in a cell. The XPath for it is `(//XCUIElementTypeCell/XCUIElementTypeButton)[1]`, not `//XCUIElementTypeCell/XCUIElementTypeButton[1]`. With a position a step is one element, and the next step starts there: `**/XCUIElementTypeCell[2]/XCUIElementTypeButton` are the buttons of the second cell.
+- **A position on an axis counts from the nearest element** for the ancestors (`^*[1]` is the parent) and the siblings before (`<*[1]` is the one next to the element), and in the order of the tree for the siblings after and all siblings.
+- **The app is no match of a step.** `**/XCUIElementTypeApplication` finds nothing. It is only found as an ancestor.
+- **In an element**, `$(a).$('-ios class chain:...')` starts at `a`: `*` are the children of `a`, and `a` itself is no match, which is different from a predicate string. An axis can leave `a`: `$(a).$('-ios class chain:..')` is its parent.
+- **`[$predicate$]` also matches an element that matches the predicate itself**, in a chain without an axis and without a position before its last step. `**/XCUIElementTypeTextField[$name == "email"$]` finds the field with that name. In other chains it only matches an element with a match below it. Both are what WebDriverAgent does, which matches the two kinds of chains in two ways.
+- **An element that iOS reports twice below one parent**, such as the scroll bars of a scroll view, is one element in a chain without an axis and without a position before its last step, and two elements in other chains. The page source has it twice.
+
+Different from Appium:
+
+- **It is faster.** A find with a class chain takes as long as a find with another selector.
+- **A chain that can not be read is an `invalid selector` error** that says what is wrong and where. Appium finds nothing for it, so `$` fails with "no such element" and `$$` gives no elements.
+
+  ```
+  The class chain "**/XCUIElementTypeButton[label == "Login"]" is not valid at position 26 ("label == "Lo"...): after "[" comes a predicate between backticks ([`name == "Login"`]) or dollar signs ([$name == "Login"$]), or a position ([2], [-1])
+  ```
+
+- **A type that does not exist is an error.** Appium takes a type that starts with `XCUIElementType` and that it does not know, such as `XCUIElementTypebutton`, for `XCUIElementTypeOther`, and finds every element of that type without an error.
+
+  ```
+  The class chain "**/XCUIElementTypebutton" is not valid at position 4 ("XCUIElementT"...): "XCUIElementTypebutton" is not a type of an element. Did you mean "XCUIElementTypeButton"?
+  ```
+
+- **An ancestor that is the window or the app can be used.** Appium returns it for `^*` or `^XCUIElementTypeWindow`, and then fails with a `stale element reference` error on every command with it.
+- **`visible` and the attributes in a sum or a function** are as in a [predicate string](#predicate-string).
+
 ### Chained selectors
 
 `$` and `$$` of an element search in that element, with the same selectors:
@@ -260,7 +328,7 @@ const rows = await $('~list').$$('android.view.ViewGroup')
 await $('~list').$('~row-3').$('android.widget.TextView').getText()
 ```
 
-The element itself is also found when the selector matches it, as with Appium: `$('~list').$('~list')` is the list. The same for a predicate string, see [Predicate string](#predicate-string).
+The element itself is also found when the selector matches it, as with Appium: `$('~list').$('~list')` is the list. The same for a predicate string, see [Predicate string](#predicate-string). A class chain starts at the element and does not find the element itself, see [Class chain](#class-chain).
 
 XPath in an element only searches in that element, as with Appium, which makes the XML of that element only:
 
@@ -273,9 +341,9 @@ await $('//android.widget.ScrollView').$('~row-3').click()   // another selector
 - `$(selector).$('..')`, for the parent of an element, finds nothing, with Appium too: nothing is above the element in its XML. Write the parent in one XPath: `$('//*[@content-desc="row-3"]/..')`.
 - `.` is the element itself on iOS. On Android it is the document of the element, so `./*` is the element itself there and not its children. `.//` works the same on both for what is below the element.
 
-`scrollIntoView()` swipes to an element of a chained selector, of XPath, of a UiSelector or of a predicate string one swipe at a time, also on Android, where it is one call for other elements: mobilecli does not know the parent, XPath, UiSelector or predicates. A screenshot of such an element that is partly on the screen takes that part, and does not scroll the rest into view.
+`scrollIntoView()` swipes to an element of a chained selector, of XPath, of a UiSelector, of a predicate string or of a class chain one swipe at a time, also on Android, where it is one call for other elements: mobilecli does not know the parent, XPath, UiSelector, predicates or class chains. A screenshot of such an element that is partly on the screen takes that part, and does not scroll the rest into view.
 
-Mobilecli leaves elements out of the UI tree that have no label, text or id and can not be used. Only XPath, a UiSelector on Android and a predicate string on iOS find such an element. Give the elements that your tests use an accessibility id.
+Mobilecli leaves elements out of the UI tree that have no label, text or id and can not be used. Only XPath, a UiSelector on Android, and a predicate string and a class chain on iOS find such an element. Give the elements that your tests use an accessibility id.
 
 ## Tap
 

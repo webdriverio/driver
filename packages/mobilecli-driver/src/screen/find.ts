@@ -1,9 +1,10 @@
 import { ELEMENT_KEY } from 'webdriver'
 
-import { ANDROID, ANDROID_UIAUTOMATOR, IOS_PREDICATE_STRING, PACKAGE_NAME, PLATFORM_NAMES, PLATFORM_STRATEGIES, SUPPORTED_STRATEGIES } from '../constants.js'
+import { ANDROID, ANDROID_UIAUTOMATOR, IOS_CLASS_CHAIN, IOS_PREDICATE_STRING, PACKAGE_NAME, PLATFORM_NAMES, PLATFORM_STRATEGIES, SUPPORTED_STRATEGIES } from '../constants.js'
 import { ElementError, type ElementSearch } from '../elements.js'
 import { toTreeSelector } from '../strategies/index.js'
 import { type TreeNode } from '../tree.js'
+import { parseClassChain } from '../strategies/classChain/index.js'
 import { parsePredicate } from '../strategies/predicate/index.js'
 import type { UiSelector } from '../strategies/uiautomator/index.js'
 import { resolveUiAutomator } from '../strategies/uiautomator/device.js'
@@ -43,7 +44,7 @@ import { dumpUI, hasTrees } from './look.js'
 export async function findElementReferences (session: Session, requestedUsing: string, requestedValue: string, parentId?: string, multiple = true) {
     const selector = toTreeSelector(requestedUsing, requestedValue, session.device.platform)
     if (!selector) {
-        // `-android uiautomator` is of Android only, `-ios predicate string` of iOS
+        // `-android uiautomator` is of Android only, `-ios predicate string` and `-ios class chain` of iOS
         const { platform } = session.device
         const strategies = SUPPORTED_STRATEGIES.filter((strategy) => (PLATFORM_STRATEGIES[strategy] ?? platform) === platform)
         const other = PLATFORM_STRATEGIES[requestedUsing]
@@ -71,6 +72,10 @@ export async function findElementReferences (session: Session, requestedUsing: s
     if (using === IOS_PREDICATE_STRING) {
         // a string that can not be read fails here, before the look at the screen
         parsePredicate(value)
+    }
+    if (using === IOS_CLASS_CHAIN) {
+        // as a predicate string: a chain that can not be read fails before the look at the screen
+        parseClassChain(value)
     }
     if (parentId !== undefined) {
         // an id that is not of this session fails before the search is remembered
