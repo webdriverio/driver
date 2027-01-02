@@ -296,6 +296,7 @@ These gesture scripts of Appium work with `browser.execute()`, with their params
 | `mobile: scrollGesture` | Android | `device.io.gesture` |
 | `mobile: scroll` with `name` or `toVisible`, `mobile: scrollToElement` | iOS | as [`scrollIntoView()`](#swipe-and-scroll) |
 | `mobile: scroll`, `mobile: scrollBackTo` | Android | as [`scrollIntoView()`](#swipe-and-scroll) |
+| `mobile: pressKey` | Android | `device.io.button` for keycodes 3, 4, 23 to 26 and 187, `device.io.keys` for keycodes 7 to 16, 19 to 22, 29 to 54, 61, 62, 66, 67, 92, 93, 111, 112, 122, 123 and 131 to 142, see [mobile: pressKey](#mobile-presskey) |
 
 ```ts
 // iOS (XCUITest)
@@ -372,6 +373,10 @@ A modifier holds for every key after it in the same call, until `Key.NULL`. The 
 - On iOS, `Key.Delete` (delete the character after the cursor) has no effect yet, and text fields do not react to Home and End.
 
 A key that is not supported fails before anything is typed. Each key that is pressed takes about 0.3 s, so type text as text, not key by key.
+
+### mobile: pressKey
+
+`browser.execute('mobile: pressKey', { keycode, metastate })` presses an Android keycode. The bits of `metastate` for Shift, Alt, Ctrl and Command (left, right or either) are the modifiers, so `{ keycode: 29, metastate: 0x1000 }` presses Ctrl+A. The driver rejects, before it sends anything, a `flags` that is not 0, `isLongPress`, a `source`, `metastate` bits other than these four modifiers, a modifier on a button keycode, and a keycode that is not in the table of [Gesture scripts](#gesture-scripts), so it never presses another key. On iOS the script is not supported.
 
 ## Pickers and dropdowns
 

@@ -212,3 +212,100 @@ export async function keys (session: Session, value: unknown, browser?: KeysBrow
             : act(session, 'device.io.keys', { keys: step.keys }))
     }
 }
+
+/**
+ * The Android keycodes that `device.io.button` presses, by the button name
+ * of mobilecli
+ */
+const BUTTON_KEYCODES: Record<number, string> = {
+    3: 'HOME',
+    4: 'BACK',
+    23: 'DPAD_CENTER',
+    24: 'VOLUME_UP',
+    25: 'VOLUME_DOWN',
+    26: 'POWER',
+    187: 'APP_SWITCH'
+}
+
+/**
+ * The Android keycodes that `device.io.keys` presses, by the key name of
+ * mobilecli
+ */
+const KEYCODE_KEYS: Record<number, string> = {
+    19: 'up',
+    20: 'down',
+    21: 'left',
+    22: 'right',
+    61: 'tab',
+    62: 'space',
+    66: 'enter',
+    67: 'backspace',
+    92: 'pageup',
+    93: 'pagedown',
+    111: 'escape',
+    112: 'forwarddelete',
+    122: 'home',
+    123: 'end',
+    ...Object.fromEntries(Array.from({ length: 10 }, (_, i) => [7 + i, String(i)])),
+    ...Object.fromEntries(Array.from({ length: 26 }, (_, i) => [29 + i, String.fromCharCode(0x61 + i)])),
+    ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [131 + i, `f${i + 1}`]))
+}
+
+/**
+ * The bits of `metastate` of Android's KeyEvent, by the modifier name of the
+ * combo format of `keys()`: the left, the right and the either bit of each
+ */
+const META_STATE_MODIFIERS: Record<string, number> = {
+    shift: 0x1 | 0x40 | 0x80,
+    alt: 0x2 | 0x10 | 0x20,
+    ctrl: 0x1000 | 0x2000 | 0x4000,
+    cmd: 0x10000 | 0x20000 | 0x40000
+}
+const META_STATE_BITS = Object.values(META_STATE_MODIFIERS).reduce((bits, mask) => bits | mask, 0)
+
+const PRESS_KEY_SUPPORTED = `keycodes ${[...Object.keys(BUTTON_KEYCODES), ...Object.keys(KEYCODE_KEYS)].map(Number).sort((a, b) => a - b).join(', ')}, a metastate of shift, alt, ctrl or cmd (not on a button keycode), flags 0, no isLongPress and no source`
+
+/**
+ * `mobile: pressKey` of Appium on Android: a button of `device.io.button`,
+ * or a key of `device.io.keys` with the metastate bits as modifiers. Params
+ * the driver can not press are rejected before anything is sent.
+ * Mobilewright: `screen.pressButton()` for the buttons, `screen.goBack()` for BACK. mobilecli:
+ * `device.io.button` for the buttons, and `device.io.keys` for the other keys.
+ */
+export async function mobilePressKey (session: Session, params: Record<string, unknown> = {}) {
+    const rejected = (reason: string) => new Error(`"mobile: pressKey" ${reason}, not supported by ${PACKAGE_NAME}. Supported: ${PRESS_KEY_SUPPORTED}.`)
+    const { keycode, metastate = 0, flags = 0, isLongPress, source } = params
+
+    if (typeof keycode !== 'number' || !Number.isInteger(keycode)) {
+        throw rejected('needs a keycode that is an integer')
+    }
+    if (typeof metastate !== 'number' || !Number.isInteger(metastate) || (metastate & ~META_STATE_BITS) !== 0) {
+        throw rejected(`has the metastate ${metastate} with bits other than shift, alt, ctrl and cmd`)
+    }
+    if (flags !== 0) {
+        throw rejected(`has flags ${flags}`)
+    }
+    if (isLongPress) {
+        throw rejected('has isLongPress')
+    }
+    if (source !== undefined) {
+        throw rejected('has a source')
+    }
+
+    const modifiers = Object.keys(META_STATE_MODIFIERS).filter((name) => metastate & META_STATE_MODIFIERS[name])
+    const button = BUTTON_KEYCODES[keycode]
+    if (button) {
+        if (modifiers.length > 0) {
+            throw rejected(`has a modifier on the button keycode ${keycode}`)
+        }
+        await act(session, 'device.io.button', { button })
+        return null
+    }
+
+    const key = KEYCODE_KEYS[keycode]
+    if (!key) {
+        throw rejected(`has the keycode ${keycode}, which is not in the list`)
+    }
+    await act(session, 'device.io.keys', { keys: [[...modifiers, key].join('+')] })
+    return null
+}

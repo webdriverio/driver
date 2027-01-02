@@ -49,7 +49,7 @@ export const SUPPORTED_PROTOCOL_COMMANDS: readonly string[] = [
  * supported commands. A command in `SUPPORTED_COMMANDS` has its note there.
  */
 export const PROTOCOL_COMMAND_NOTES: Readonly<Record<string, string>> = {
-    executeScript: 'Only the gesture scripts of Appium, see [Gesture scripts](/docs/mobile-testing/mobilecli/writing-tests#gesture-scripts). JavaScript can not run in a native app.',
+    executeScript: 'Only the gesture scripts of Appium, and `mobile: pressKey` on Android, see [Gesture scripts](/docs/mobile-testing/mobilecli/writing-tests#gesture-scripts) and [mobile: pressKey](/docs/mobile-testing/mobilecli/writing-tests#mobile-presskey). JavaScript can not run in a native app.',
     findElement: 'Only the strategies `accessibility id`, `id`, `class name`, and a `css selector` that is only a class, see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).',
     findElements: 'Only the strategies `accessibility id`, `id`, `class name`, and a `css selector` that is only a class, see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).',
     findElementFromElement: 'Only the strategies `accessibility id`, `id`, `class name`, and a `css selector` that is only a class, see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).',
@@ -154,7 +154,7 @@ export const SUPPORTED_COMMANDS: readonly SupportedCommand[] = [
         scope: 'browser',
         command: 'execute',
         usage: "browser.execute('mobile: pinch', params)",
-        note: 'Only the gesture scripts of Appium, with their params: `mobile: tap`, `mobile: doubleTap`, `mobile: twoFingerTap`, `mobile: tapWithNumberOfTaps`, `mobile: touchAndHold`, `mobile: pinch`, `mobile: rotateElement`, `mobile: dragFromToWithVelocity`, `mobile: dragFromToForDuration`, `mobile: swipe`, `mobile: scroll` and `mobile: scrollToElement` on iOS, and `mobile: clickGesture`, `mobile: doubleClickGesture`, `mobile: longClickGesture`, `mobile: pinchOpenGesture`, `mobile: pinchCloseGesture`, `mobile: dragGesture`, `mobile: swipeGesture`, `mobile: flingGesture`, `mobile: scrollGesture`, `mobile: scroll` and `mobile: scrollBackTo` on Android, see [Gesture scripts](/docs/mobile-testing/mobilecli/writing-tests#gesture-scripts). JavaScript can not run in a native app.'
+        note: 'Only the gesture scripts of Appium, with their params: `mobile: tap`, `mobile: doubleTap`, `mobile: twoFingerTap`, `mobile: tapWithNumberOfTaps`, `mobile: touchAndHold`, `mobile: pinch`, `mobile: rotateElement`, `mobile: dragFromToWithVelocity`, `mobile: dragFromToForDuration`, `mobile: swipe`, `mobile: scroll` and `mobile: scrollToElement` on iOS, and `mobile: clickGesture`, `mobile: doubleClickGesture`, `mobile: longClickGesture`, `mobile: pinchOpenGesture`, `mobile: pinchCloseGesture`, `mobile: dragGesture`, `mobile: swipeGesture`, `mobile: flingGesture`, `mobile: scrollGesture`, `mobile: scroll` and `mobile: scrollBackTo` on Android, and `mobile: pressKey` on Android, see [Gesture scripts](/docs/mobile-testing/mobilecli/writing-tests#gesture-scripts) and [mobile: pressKey](/docs/mobile-testing/mobilecli/writing-tests#mobile-presskey). JavaScript can not run in a native app.'
     },
     {
         scope: 'browser',
