@@ -8,6 +8,7 @@ import {
 import { mobileSwipeGesture } from '../mobile/swipe.js'
 import { mobileDoubleTap, mobileLongPress, mobileTap } from '../mobile/tap.js'
 import { mobileRotateElement, mobileTapWithNumberOfTaps, mobileTwoFingerTap } from '../mobile/touches.js'
+import { mobilePressKey } from '../mobile/keys.js'
 
 type MobileScript = (session: Session, params?: Record<string, unknown>) => Promise<unknown>
 
@@ -42,7 +43,8 @@ export const MOBILE_SCRIPTS: Record<Platform, Record<string, MobileScript>> = {
         scrollGesture: mobileScrollGesture,
         flingGesture: mobileFlingGesture,
         scroll: mobileScrollToSelector,
-        scrollBackTo: mobileScrollBackTo
+        scrollBackTo: mobileScrollBackTo,
+        pressKey: mobilePressKey
     }
 }
 
