@@ -33,6 +33,17 @@ describe('elementClear', () => {
         expect(getMethods(fetchMock)).toEqual(['dump.ui', 'dump.ui', 'dump.ui', 'io.fill', 'dump.ui'])
     })
 
+    it('does not touch an empty field on iOS, as XCUITest: no tap, no clear key and no keyboard', async () => {
+        const session = createSession()
+        const fetchMock = mockInput({ value: '' })
+        const input = await findElementId(session, 'accessibility id', 'text-input', { justNow: true })
+        fetchMock.mockClear()
+
+        expect(await elementClear(session, input)).toBe(null)
+
+        expect(getMethods(fetchMock)).toEqual(['dump.ui'])
+    })
+
     it('fails if the field still has a value after the clear', async () => {
         const session = createSession()
         const fetchMock = mockServer({

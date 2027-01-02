@@ -331,9 +331,9 @@ await browser.execute('mobile: swipeGesture', { elementId: await $('~carousel').
 
 | Command | What happens |
 |---|---|
-| `$('~input-email').setValue('test@webdriver.io')` | Replaces what is in the field with the text. |
+| `$('~input-email').setValue('test@webdriver.io')` | Replaces what is in the field with the text. On iOS an empty field is typed in without clearing it first, which saves about 0.1 s. |
 | `$('~input-email').addValue('.nl')` | Adds the text to what is in the field. |
-| `$('~input-email').clearValue()` | Empties the field, and fails if the field still has a value after that. |
+| `$('~input-email').clearValue()` | Empties the field, and fails if the field still has a value after that. On iOS an empty field is not touched, as with Appium: it gets no focus and the keyboard does not come up. |
 
 Mobilecli types into the field that has the focus, so the engine taps the element first. An element that already has the focus is not tapped again: `addValue()` then adds the text where the cursor is. On iOS a tap on a field that has the focus would open the edit menu and lose the text. On iOS `setValue()`, `addValue()` and `clearValue()` first swipe a field that is scrolled away onto the screen, as `click()` does and as XCTest does with Appium. Only `string` and `number` values are supported. On an iOS picker wheel `setValue()` and `addValue()` turn the wheel instead, see [iOS picker wheels](#ios-picker-wheels).
 

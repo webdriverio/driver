@@ -1,5 +1,5 @@
 import { waitForReachable } from './reachable.js'
-import { act, focusForFill, getNode } from '../../screen/index.js'
+import { act, focusForFill, getNode, isEmptyIOSField } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**
@@ -11,7 +11,12 @@ import type { Session } from '../../types.js'
  * Mobilewright: `locator.clear()`. mobilecli: `device.io.fill` with no text
  */
 export async function elementClear (session: Session, elementId: string) {
-    await focusForFill(session, elementId, await waitForReachable(session, elementId))
+    const node = await waitForReachable(session, elementId)
+    // nothing to clear: XCUITest does not touch an empty field either, so the keyboard does not come up
+    if (isEmptyIOSField(session, node)) {
+        return null
+    }
+    await focusForFill(session, elementId, node)
     await act(session, 'device.io.fill', { text: '' })
 
     /**

@@ -1,6 +1,6 @@
 import logger from '@wdio/logger'
 
-import { PACKAGE_NAME } from '../constants.js'
+import { IOS, PACKAGE_NAME } from '../constants.js'
 import { type TreeNode } from '../tree.js'
 import type { Session, TextOptions } from '../types.js'
 import { sleep, act } from './look.js'
@@ -95,6 +95,61 @@ export function textParams (session: Session, text: string): { text: string, typ
     const { typingFrequency } = session.settings
     return typingFrequency === undefined ? { text } : { text, typingFrequency }
 }
+
+/**
+ * Whether a field on iOS has no text, by the look at the screen that found
+ * it: it has no value then, also when it shows a placeholder, which is a
+ * value of its own.
+ *
+ * `device.io.fill` on iOS presses the clear key and then types. Every
+ * event of XCTest takes about 240 ms, whatever is in it, so the clear key
+ * costs that much for nothing in a field that is empty. XCUITest skips it
+ * too: `elementClear` of Appium took 32 ms on an empty field. On Android a
+ * fill is one call that sets the text, so there is nothing to save.
+ */
+export function isEmptyIOSField (session: Session, node: TreeNode) {
+    return session.device.platform === IOS && (node.value === undefined || node.value === '')
+}
+
+/**
+ * the time that the clear key of a fill takes on iOS, which is what typing
+ * without it can save
+ */
+const CLEAR_KEY_TIME = 240
+
+/**
+ * Whether the keyboard of iOS comes up within the time that the clear key
+ * of a fill takes.
+ *
+ * The agent of mobilecli types fast when the keyboard is up. When it is
+ * not, it waits for it, types the first character slowly and waits half a
+ * second, which takes about a second more. A fill gives the keyboard the
+ * time of its clear key to come up after the tap on the field. Typing
+ * without the clear key has to give it that time too: on the forms screen
+ * of the demo app the keyboard was not up yet in 2 of 3 runs. The calls for
+ * the state of the keyboard took 36 to 104 ms there.
+ * @return `false` when the keyboard is not up in time, or mobilecli can
+ *         not tell: a fill is then as fast as before
+ */
+export async function waitForIOSKeyboard (session: Session) {
+    const deadline = Date.now() + CLEAR_KEY_TIME
+    for (;;) {
+        try {
+            const status = await session.rpc.call<{ visible?: boolean }>('device.io.keyboard.status', { deviceId: session.device.id })
+            if (status?.visible === true) {
+                return true
+            }
+        } catch {
+            return false
+        }
+        if (Date.now() >= deadline) {
+            return false
+        }
+        await sleep(KEYBOARD_POLL_INTERVAL)
+    }
+}
+
+const KEYBOARD_POLL_INTERVAL = 20
 
 /**
  * Give an element the focus for `device.io.fill`, which fills the field
