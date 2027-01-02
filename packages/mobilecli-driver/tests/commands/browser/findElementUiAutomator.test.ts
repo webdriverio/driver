@@ -145,13 +145,13 @@ describe('-android uiautomator', () => {
             expect(fetchMock).not.toHaveBeenCalled()
         })
 
-        it('is not supported on iOS', async () => {
+        it('is for Android only, and says so on iOS', async () => {
             const { fetchMock } = mockScreen(IOS_TREE)
 
             await expect(findElement(createSession(), USING, 'new UiSelector().text("Login")')).rejects.toThrow(expect.objectContaining({
                 name: 'invalid selector',
-                message: 'The selector "new UiSelector().text("Login")" uses the strategy "-android uiautomator", which @wdio/mobilecli-driver does not support. ' +
-                    'Supported are: accessibility id, id, class name, xpath, and a css selector that is only a class, such as "android.webkit.WebView".'
+                message: 'The selector "new UiSelector().text("Login")" uses the strategy "-android uiautomator", which is for Android: the device of this session runs iOS. ' +
+                    'Supported on iOS are: accessibility id, id, class name, xpath, -ios predicate string, and a css selector that is only a class, such as "XCUIElementTypeButton".'
             }))
             expect(fetchMock).not.toHaveBeenCalled()
         })

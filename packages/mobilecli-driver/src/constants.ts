@@ -55,7 +55,17 @@ export const ID = 'id'
 export const CLASS_NAME = 'class name'
 export const XPATH = 'xpath'
 export const ANDROID_UIAUTOMATOR = '-android uiautomator'
-export const SUPPORTED_STRATEGIES = [ACCESSIBILITY_ID, ID, CLASS_NAME, XPATH, ANDROID_UIAUTOMATOR] as const
+export const IOS_PREDICATE_STRING = '-ios predicate string'
+export const SUPPORTED_STRATEGIES = [ACCESSIBILITY_ID, ID, CLASS_NAME, XPATH, ANDROID_UIAUTOMATOR, IOS_PREDICATE_STRING] as const
+
+/**
+ * the strategies of one platform: on the other one the driver does not
+ * support them, as Appium
+ */
+export const PLATFORM_STRATEGIES: Record<string, Platform> = {
+    [ANDROID_UIAUTOMATOR]: ANDROID,
+    [IOS_PREDICATE_STRING]: IOS
+}
 
 /**
  * the strategy that WebdriverIO sends a class with that it does not know
@@ -67,7 +77,7 @@ export const CSS_SELECTOR = 'css selector'
  * the strategies that are matched in the full tree (`fullTree.ts`), and
  * not element by element in the UI tree of mobilecli
  */
-export const FULL_TREE_STRATEGIES = [XPATH, ANDROID_UIAUTOMATOR] as const
+export const FULL_TREE_STRATEGIES = [XPATH, ANDROID_UIAUTOMATOR, IOS_PREDICATE_STRING] as const
 
 /**
  * whether a strategy is matched in the full tree, see `FULL_TREE_STRATEGIES`

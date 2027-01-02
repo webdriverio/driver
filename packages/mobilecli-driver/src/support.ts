@@ -96,13 +96,13 @@ export const SUPPORTED_COMMANDS: readonly SupportedCommand[] = [
         scope: 'browser',
         command: '$',
         usage: '$(selector)',
-        note: 'Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`), XPath and, on Android, `-android uiautomator` (`android=new UiSelector()`), see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).'
+        note: 'Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`), XPath, `-android uiautomator` on Android (`android=new UiSelector()`) and `-ios predicate string` on iOS, see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).'
     },
     {
         scope: 'browser',
         command: '$$',
         usage: '$$(selector)',
-        note: 'Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`), XPath and, on Android, `-android uiautomator` (`android=new UiSelector()`), see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).'
+        note: 'Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`), XPath, `-android uiautomator` on Android (`android=new UiSelector()`) and `-ios predicate string` on iOS, see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).'
     },
     {
         scope: 'element',
