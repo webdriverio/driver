@@ -1,4 +1,4 @@
-import { waitForOnScreen } from '../../screen.js'
+import { waitForOnScreen } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**

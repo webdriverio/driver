@@ -1,5 +1,5 @@
 import { waitForReachable } from './reachable.js'
-import { act, focusForFill, getNode } from '../../screen.js'
+import { act, focusForFill, getNode } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**

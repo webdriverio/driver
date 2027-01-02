@@ -1,5 +1,5 @@
 import { waitForReachableInView } from '../element/reachable.js'
-import { act, getCenter, getInViewInLastLook } from '../../screen.js'
+import { act, getCenter, getInViewInLastLook } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 import { performActions } from '../browser/performActions.js'
 

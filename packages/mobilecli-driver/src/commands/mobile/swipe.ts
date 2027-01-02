@@ -1,7 +1,7 @@
 import logger from '@wdio/logger'
 
 import { ANDROID, CLASS_NAME, IOS, PACKAGE_NAME } from '../../constants.js'
-import { act, dumpUI, getScreenSize, waitForInView, waitForStillScreen, waitForVisible } from '../../screen.js'
+import { act, dumpUI, getScreenSize, waitForInView, waitForStillScreen, waitForVisible } from '../../screen/index.js'
 import { findNodes } from '../../strategies/byAttribute.js'
 import type { Session } from '../../types.js'
 

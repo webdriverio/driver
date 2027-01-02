@@ -1,8 +1,8 @@
 import { ANDROID, IOS } from '../../constants.js'
 import { waitForReachableInView } from '../element/reachable.js'
-import { act, getCenter, getScreenSize, isScrolledAway, readNode } from '../../screen.js'
+import { act, getCenter, getScreenSize, isScrolledAway, readNode } from '../../screen/index.js'
 import type { Session } from '../../types.js'
-import type { ScrollIntoViewOptions } from './scrollIntoView.js'
+import type { ScrollIntoViewOptions } from './scrollIntoView/index.js'
 
 /**
  * the options of `tap()` of WebdriverIO

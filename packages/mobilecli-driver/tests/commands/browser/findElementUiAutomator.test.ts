@@ -9,7 +9,7 @@ import { findElementsFromElement } from '../../../src/commands/element/findEleme
 import { getElementAttribute } from '../../../src/commands/element/getElementAttribute.js'
 import { getElementText } from '../../../src/commands/element/getElementText.js'
 import { isElementDisplayed } from '../../../src/commands/element/isElementDisplayed.js'
-import { mobileScrollToSelector } from '../../../src/commands/mobile/scrollScripts.js'
+import { mobileScrollToSelector } from '../../../src/commands/mobile/scrollScripts/index.js'
 import { ElementRegistry } from '../../../src/elements.js'
 import { ANDROID_RAW } from '../../__fixtures__/rawTrees.js'
 import { ANDROID_DEVICE, getRequests, mockServer } from '../../__fixtures__/server.js'

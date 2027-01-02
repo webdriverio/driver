@@ -12,7 +12,7 @@
 /**
  * The WebDriver and Appium protocol commands that the driver implements:
  * the keys of `BROWSER_COMMANDS` and `ELEMENT_COMMANDS` in
- * `commands/index.ts`. A test checks that both lists are the same.
+ * `commands/protocol.ts`. A test checks that both lists are the same.
  */
 export const SUPPORTED_PROTOCOL_COMMANDS: readonly string[] = [
     'deleteSession',

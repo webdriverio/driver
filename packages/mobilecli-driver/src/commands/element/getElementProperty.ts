@@ -1,5 +1,5 @@
 import { PACKAGE_NAME } from '../../constants.js'
-import { waitForVisible } from '../../screen.js'
+import { waitForVisible } from '../../screen/index.js'
 import { getNodeValue } from '../../tree.js'
 import type { Session } from '../../types.js'
 

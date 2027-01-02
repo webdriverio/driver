@@ -4,7 +4,7 @@ import { mobilePinch, mobilePinchGesture } from '../mobile/pinch.js'
 import { mobileDragFromToForDuration, mobileDragFromToWithVelocity, mobileDragGesture } from '../mobile/drag.js'
 import {
     mobileFlingGesture, mobileScroll, mobileScrollBackTo, mobileScrollGesture, mobileScrollToElement, mobileScrollToSelector, mobileSwipe
-} from '../mobile/scrollScripts.js'
+} from '../mobile/scrollScripts/index.js'
 import { mobileSwipeGesture } from '../mobile/swipe.js'
 import { mobileDoubleTap, mobileLongPress, mobileTap } from '../mobile/tap.js'
 import { mobileRotateElement, mobileTapWithNumberOfTaps, mobileTwoFingerTap } from '../mobile/touches.js'

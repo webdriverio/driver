@@ -2,7 +2,7 @@ import os from 'node:os'
 import { UNICODE_CHARACTERS } from '@wdio/utils'
 
 import { ANDROID, IOS, PACKAGE_NAME } from '../../constants.js'
-import { act, textParams } from '../../screen.js'
+import { act, textParams } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**

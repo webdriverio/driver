@@ -3,7 +3,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 
 import { isElementDisplayed } from '../../../src/commands/element/isElementDisplayed.js'
 import { isElementEnabled } from '../../../src/commands/element/isElementEnabled.js'
-import { dumpUI, forgetScreen } from '../../../src/screen.js'
+import { dumpUI, forgetScreen } from '../../../src/screen/index.js'
 import { ANDROID_DEVICE, IOS_DEVICE, mockServer } from '../../__fixtures__/server.js'
 import { IOS_TREE } from '../../__fixtures__/trees.js'
 import { INPUT, createSession, findElementId, getMethods, mockScreen, passTime } from '../../__fixtures__/session.js'

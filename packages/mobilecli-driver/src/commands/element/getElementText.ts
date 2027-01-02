@@ -1,4 +1,4 @@
-import { waitForVisible } from '../../screen.js'
+import { waitForVisible } from '../../screen/index.js'
 import { getNodeText } from '../../tree.js'
 import type { Session } from '../../types.js'
 

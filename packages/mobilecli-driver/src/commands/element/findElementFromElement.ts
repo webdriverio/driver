@@ -1,4 +1,4 @@
-import { findElementReferences } from '../../screen.js'
+import { findElementReferences } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**

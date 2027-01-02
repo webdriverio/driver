@@ -1,5 +1,5 @@
 import { waitForReachable } from './reachable.js'
-import { act, focusElement, isPickerWheel, textParams, turnPickerWheel } from '../../screen.js'
+import { act, focusElement, isPickerWheel, textParams, turnPickerWheel } from '../../screen/index.js'
 import type { Session, TextOptions } from '../../types.js'
 
 /**

@@ -6,7 +6,7 @@ import { findElementFromElement } from '../../../src/commands/element/findElemen
 import {
     DEFAULT_FLING_SPEED, DEFAULT_MAX_SWIPES, DEFAULT_SCROLL_SPEED, IOS_SCROLL_SPEED, MAX_SCROLLS_TO_ELEMENT, MIN_FLING_SPEED, SCROLL_HOLD,
     mobileFlingGesture, mobileScroll, mobileScrollBackTo, mobileScrollGesture, mobileScrollToElement, mobileScrollToSelector, mobileSwipe
-} from '../../../src/commands/mobile/scrollScripts.js'
+} from '../../../src/commands/mobile/scrollScripts/index.js'
 import type { TreeNode } from '../../../src/tree.js'
 import { ANDROID_DEVICE, IOS_DEVICE, getRequests, mockServer } from '../../__fixtures__/server.js'
 import { createSession, findElementId, passTime } from '../../__fixtures__/session.js'

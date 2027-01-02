@@ -1,8 +1,8 @@
 import logger from '@wdio/logger'
 
-import { getDeadline, TEST_TIMEOUT_ERROR, TEST_TIMEOUT_MARGIN } from '../../commands/mobile/scrollIntoView.js'
+import { getDeadline, TEST_TIMEOUT_ERROR, TEST_TIMEOUT_MARGIN } from '../../commands/mobile/scrollIntoView/index.js'
 import { PACKAGE_NAME } from '../../constants.js'
-import { act, dumpUI, getScreenSize, sleep } from '../../screen.js'
+import { act, dumpUI, getScreenSize, sleep } from '../../screen/index.js'
 import type { TreeNode } from '../../tree.js'
 import type { Session } from '../../types.js'
 import { parseUiAutomator } from './parser.js'

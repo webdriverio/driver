@@ -1,4 +1,4 @@
-import { peekNode, isOnScreen } from '../../screen.js'
+import { peekNode, isOnScreen } from '../../screen/index.js'
 import { isNodeVisible } from '../../tree.js'
 import type { Session } from '../../types.js'
 

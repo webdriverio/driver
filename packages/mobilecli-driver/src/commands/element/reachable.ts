@@ -1,5 +1,5 @@
-import { MAX_SCROLLS_TO_ELEMENT, scrollToVisible } from '../mobile/scrollScripts.js'
-import { getCenter, getInViewRect, isScrolledAway, waitForActionable, waitForInView } from '../../screen.js'
+import { MAX_SCROLLS_TO_ELEMENT, scrollToVisible } from '../mobile/scrollScripts/index.js'
+import { getCenter, getInViewRect, isScrolledAway, waitForActionable, waitForInView } from '../../screen/index.js'
 import type { TreeNode } from '../../tree.js'
 import type { Session } from '../../types.js'
 
