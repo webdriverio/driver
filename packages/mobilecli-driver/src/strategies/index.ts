@@ -9,6 +9,7 @@ import { ANDROID, CLASS_NAME, CSS_SELECTOR, PLATFORM_STRATEGIES, SUPPORTED_STRAT
  * - `xpath`: in the full tree, see `xpath.ts`
  * - `-android uiautomator`: in the full tree, see `uiautomator/`
  * - `-ios predicate string`: in the full tree, see `predicate/`
+ * - `-ios class chain`: in the full tree, see `classChain/`
  * The names of the strategies are in `constants.ts`.
  */
 

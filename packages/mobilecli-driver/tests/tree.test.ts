@@ -16,7 +16,7 @@ describe('isSupportedStrategy', () => {
         expect(isSupportedStrategy('css selector')).toBe(false)
         expect(isSupportedStrategy('-android uiautomator')).toBe(true)
         expect(isSupportedStrategy('-ios predicate string')).toBe(true)
-        expect(isSupportedStrategy('-ios class chain')).toBe(false)
+        expect(isSupportedStrategy('-image')).toBe(false)
     })
 })
 
@@ -60,7 +60,7 @@ describe('toTreeSelector', () => {
     })
 
     it('does not take other strategies', () => {
-        expect(toTreeSelector('-ios class chain', '**/XCUIElementTypeButton', 'ios')).toBeUndefined()
+        expect(toTreeSelector('-image', 'iVBORw0KGgo=', 'ios')).toBeUndefined()
     })
 
     it('takes a strategy of one platform only on that platform', () => {

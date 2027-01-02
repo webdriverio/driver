@@ -56,7 +56,8 @@ export const CLASS_NAME = 'class name'
 export const XPATH = 'xpath'
 export const ANDROID_UIAUTOMATOR = '-android uiautomator'
 export const IOS_PREDICATE_STRING = '-ios predicate string'
-export const SUPPORTED_STRATEGIES = [ACCESSIBILITY_ID, ID, CLASS_NAME, XPATH, ANDROID_UIAUTOMATOR, IOS_PREDICATE_STRING] as const
+export const IOS_CLASS_CHAIN = '-ios class chain'
+export const SUPPORTED_STRATEGIES = [ACCESSIBILITY_ID, ID, CLASS_NAME, XPATH, ANDROID_UIAUTOMATOR, IOS_PREDICATE_STRING, IOS_CLASS_CHAIN] as const
 
 /**
  * the strategies of one platform: on the other one the driver does not
@@ -64,7 +65,8 @@ export const SUPPORTED_STRATEGIES = [ACCESSIBILITY_ID, ID, CLASS_NAME, XPATH, AN
  */
 export const PLATFORM_STRATEGIES: Record<string, Platform> = {
     [ANDROID_UIAUTOMATOR]: ANDROID,
-    [IOS_PREDICATE_STRING]: IOS
+    [IOS_PREDICATE_STRING]: IOS,
+    [IOS_CLASS_CHAIN]: IOS
 }
 
 /**
@@ -77,7 +79,7 @@ export const CSS_SELECTOR = 'css selector'
  * the strategies that are matched in the full tree (`fullTree.ts`), and
  * not element by element in the UI tree of mobilecli
  */
-export const FULL_TREE_STRATEGIES = [XPATH, ANDROID_UIAUTOMATOR, IOS_PREDICATE_STRING] as const
+export const FULL_TREE_STRATEGIES = [XPATH, ANDROID_UIAUTOMATOR, IOS_PREDICATE_STRING, IOS_CLASS_CHAIN] as const
 
 /**
  * whether a strategy is matched in the full tree, see `FULL_TREE_STRATEGIES`

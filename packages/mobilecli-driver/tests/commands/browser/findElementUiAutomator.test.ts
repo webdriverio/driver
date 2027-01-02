@@ -151,7 +151,7 @@ describe('-android uiautomator', () => {
             await expect(findElement(createSession(), USING, 'new UiSelector().text("Login")')).rejects.toThrow(expect.objectContaining({
                 name: 'invalid selector',
                 message: 'The selector "new UiSelector().text("Login")" uses the strategy "-android uiautomator", which is for Android: the device of this session runs iOS. ' +
-                    'Supported on iOS are: accessibility id, id, class name, xpath, -ios predicate string, and a css selector that is only a class, such as "XCUIElementTypeButton".'
+                    'Supported on iOS are: accessibility id, id, class name, xpath, -ios predicate string, -ios class chain, and a css selector that is only a class, such as "XCUIElementTypeButton".'
             }))
             expect(fetchMock).not.toHaveBeenCalled()
         })

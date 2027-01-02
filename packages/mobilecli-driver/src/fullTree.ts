@@ -70,7 +70,7 @@ interface IOSRawNode {
  * the names of `XCUIElement.ElementType`, as the agent has them
  * (`elementTypeNames` in `AXElement.swift`)
  */
-const IOS_ELEMENT_TYPES = [
+export const IOS_ELEMENT_TYPES = [
     'Any', 'Other', 'Application', 'Group', 'Window', 'Sheet', 'Drawer', 'Alert', 'Dialog', 'Button',
     'RadioButton', 'RadioGroup', 'CheckBox', 'DisclosureTriangle', 'PopUpButton', 'ComboBox', 'MenuButton',
     'ToolbarButton', 'Popover', 'Keyboard', 'Key', 'NavigationBar', 'TabBar', 'TabGroup', 'Toolbar', 'StatusBar',
