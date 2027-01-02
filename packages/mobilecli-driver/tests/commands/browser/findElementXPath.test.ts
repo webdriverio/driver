@@ -287,7 +287,7 @@ describe('XPath', () => {
             mockScreen(ANDROID_TREE, '<?xml version="1.0"?><hierarchy rotation="0"></hierarchy>')
 
             await expect(findElement(session, 'xpath', '//android.widget.EditText')).rejects.toThrow(
-                'An XPath selector needs the full UI tree of the device, and mobilecli did not return one that the driver can read. ' +
+                'A selector of the full UI tree (XPath or UiSelector) needs a dump that the driver can read, and mobilecli did not return one. ' +
                 'It does so when its agent on the Android device does not answer and it falls back to "uiautomator dump".'
             )
         })

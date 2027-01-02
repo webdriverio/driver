@@ -1,4 +1,4 @@
-import { checkAttributeSupport, getAttributeDefinition } from '../../attributes.js'
+import { checkAttributeSupport, checkNodeProperties, getAttributeDefinition } from '../../attributes.js'
 import { readNode } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
@@ -13,5 +13,6 @@ import type { Session } from '../../types.js'
 export async function getElementAttribute (session: Session, elementId: string, name: string) {
     const attribute = getAttributeDefinition(session, name)
     await checkAttributeSupport(session, name, attribute)
+    await checkNodeProperties(session, name, attribute)
     return attribute.read(await readNode(session, elementId), session)
 }

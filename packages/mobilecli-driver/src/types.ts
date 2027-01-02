@@ -174,6 +174,11 @@ export interface Session {
      */
     mobilecliVersion?: string
     /**
+     * whether mobilecli sends the Android properties that 1.0.33 leaves out of
+     * its raw dump (see `ANDROID_NODE_PROPERTY_KEYS` in `fullTree.ts`), once a raw dump showed it, see `hasAndroidNodeProperties`
+     */
+    nodeProperties?: boolean
+    /**
      * the methods that the mobilecli server or the device does not have,
      * once a command found out, so it does not ask again
      */

@@ -13,7 +13,7 @@ import { mobileScrollToSelector } from '../../../src/commands/mobile/scrollScrip
 import { ElementRegistry } from '../../../src/elements.js'
 import { ANDROID_RAW } from '../../__fixtures__/rawTrees.js'
 import { ANDROID_DEVICE, getRequests, mockServer } from '../../__fixtures__/server.js'
-import { ELEMENT_KEY, NO_WAIT, createSession, findElementId, getTaps, mockScreen } from '../../__fixtures__/session.js'
+import { ELEMENT_KEY, NO_WAIT, createSession, findElementId, getMethods, getTaps, mockScreen } from '../../__fixtures__/session.js'
 import { ANDROID_TREE, IOS_TREE } from '../../__fixtures__/trees.js'
 
 vi.mock('@wdio/logger', () => import(path.join(process.cwd(), 'tests', '__mocks__', '@wdio/logger')))
@@ -61,6 +61,18 @@ describe('-android uiautomator', () => {
             await findElementId(session, 'accessibility id', 'username')
 
             expect(getLooks(fetchMock)).toEqual(['json'])
+        })
+
+        it('finds by focusable and packageNameMatches when mobilecli sends them', async () => {
+            const session = android()
+            mockScreen(ANDROID_TREE, ANDROID_RAW)
+            session.mobilecliVersion = '1.0.33'
+
+            const focused = await findElement(session, USING, 'new UiSelector().focusable(true)')
+            const inPackage = await findElements(session, USING, 'new UiSelector().packageNameMatches(".*example.*")') as Reference[]
+
+            expect(await getElementAttribute(session, idOf(focused), 'resource-id')).toBe(USERNAME)
+            expect(inPackage.length).toBeGreaterThan(0)
         })
 
         it('counts an element that the user can not see for index, and does not find it', async () => {
@@ -530,5 +542,113 @@ describe('-android uiautomator', () => {
 
             await expect(mobileScrollToSelector(session, { strategy: USING, selector: 'new UiSelector().nope()' })).rejects.toThrow('UiSelector has no `nope` method')
         })
+    })
+})
+
+describe('a mobilecli that leaves out the properties of mobile-next/mobilecli#679', () => {
+    const LEFT_OUT = ['focusable', 'long-clickable', 'package', 'password', 'scrollable']
+    const RAW = JSON.stringify(JSON.parse(ANDROID_RAW), (key, value) => (LEFT_OUT.includes(key) ? undefined : value))
+    const NEEDS = /needs a mobilecli with mobile-next\/mobilecli#679/
+
+    it('rejects a UiSelector that asks for one of them, instead of matching nothing', async () => {
+        const session = android()
+        mockScreen(ANDROID_TREE, RAW)
+
+        await expect(findElement(session, USING, 'new UiSelector().scrollable(true)')).rejects.toThrow(NEEDS)
+        await expect(findElement(session, USING, 'new UiSelector().packageName("com.example.app")')).rejects.toThrow(NEEDS)
+    })
+
+    it('rejects a UiScrollable that scrolls a list by one of them', async () => {
+        const session = android()
+        mockScreen(ANDROID_TREE, RAW)
+
+        await expect(
+            findElement(session, USING, 'new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Login"))')
+        ).rejects.toThrow(NEEDS)
+    })
+
+    it.each([
+        'new UiSelector().focusable(true)',
+        'new UiSelector().longClickable(true)',
+        'new UiSelector().packageNameMatches(".*example.*")',
+        'new UiSelector().childSelector(new UiSelector().scrollable(true))',
+        'new UiSelector().fromParent(new UiSelector().focusable(true))',
+        'new UiSelector().text("Login").childSelector(new UiSelector().packageName("com.example.app"))'
+    ])('rejects %s', async (value) => {
+        const session = android()
+        mockScreen(ANDROID_TREE, RAW)
+
+        await expect(findElement(session, USING, value)).rejects.toThrow(NEEDS)
+    })
+
+    it.each([
+        'new UiScrollable(new UiSelector().className("android.widget.FrameLayout")).scrollIntoView(new UiSelector().packageName("com.example.app"))',
+        'new UiScrollable(new UiSelector().className("android.widget.FrameLayout")).getChildByText(new UiSelector().focusable(true), "Login")'
+    ])('rejects a selector of a UiScrollable method before any swipe: %s', async (value) => {
+        const session = android()
+        const { fetchMock } = mockScreen(ANDROID_TREE, RAW)
+
+        await expect(findElement(session, USING, value)).rejects.toThrow(NEEDS)
+        expect(getMethods(fetchMock)).not.toContain('io.gesture')
+    })
+
+    it('finds by checkable, which the raw dump still has, and rejects getAttribute of scrollable', async () => {
+        const session = android()
+        mockScreen(ANDROID_TREE, RAW)
+        session.mobilecliVersion = '1.0.33'
+
+        const element = await findElement(session, USING, 'new UiSelector().checkable(false).className("android.widget.EditText").instance(1)')
+
+        expect(await getElementAttribute(session, idOf(element), 'resource-id')).toBe(PASSWORD)
+        await expect(getElementAttribute(session, idOf(element), 'scrollable')).rejects.toThrow(NEEDS)
+    })
+
+    it('finds an element with a selector that does not ask for them, and reads its other attributes', async () => {
+        const session = android()
+        mockScreen(ANDROID_TREE, RAW)
+
+        const element = await findElement(session, USING, 'new UiSelector().text("Login")')
+
+        expect(await getElementText(session, idOf(element))).toBe('Login')
+        expect(await getElementAttribute(session, idOf(element), 'resource-id')).toBe('com.example.app:id/title')
+    })
+
+    it('rejects getAttribute of one of them', async () => {
+        const session = android()
+        mockScreen(ANDROID_TREE, RAW)
+        const element = await findElement(session, USING, 'new UiSelector().text("Login")')
+        session.mobilecliVersion = '1.0.33'
+
+        await expect(getElementAttribute(session, idOf(element), 'scrollable')).rejects.toThrow(NEEDS)
+    })
+
+    it('rejects getAttribute of one of them on an element found by accessibility id', async () => {
+        const session = android()
+        mockScreen(ANDROID_TREE, RAW)
+        session.mobilecliVersion = '1.0.33'
+
+        const element = await findElement(session, 'accessibility id', 'username')
+
+        await expect(getElementAttribute(session, idOf(element), 'focusable')).rejects.toThrow(NEEDS)
+    })
+
+    it('rejects getAttribute of one of them after a look for a UiSelector, which the look for an accessibility id replaces', async () => {
+        const session = android()
+        mockScreen(ANDROID_TREE, RAW)
+        session.mobilecliVersion = '1.0.33'
+        await findElement(session, USING, 'new UiSelector().text("Login")')
+        const element = await findElement(session, 'accessibility id', 'username')
+
+        await expect(getElementAttribute(session, idOf(element), 'scrollable')).rejects.toThrow(NEEDS)
+    })
+
+    it('reads them on an element found by accessibility id when mobilecli sends them', async () => {
+        const session = android()
+        mockScreen(ANDROID_TREE, ANDROID_RAW)
+        session.mobilecliVersion = '1.0.33'
+
+        const element = await findElement(session, 'accessibility id', 'username')
+
+        expect(await getElementAttribute(session, idOf(element), 'scrollable')).toBe('false')
     })
 })

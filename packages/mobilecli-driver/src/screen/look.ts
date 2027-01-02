@@ -1,6 +1,6 @@
-import { IOS } from '../constants.js'
+import { ANDROID, IOS } from '../constants.js'
 import { type TreeNeed } from '../elements.js'
-import { setFullTree, toFullTree, getFullTree } from '../fullTree.js'
+import { setFullTree, toFullTree, getFullTree, hasNodeProperties } from '../fullTree.js'
 import { type DumpResult } from '../tree.js'
 import type { ScreenDump, Session } from '../types.js'
 import { getScreenSize } from './size.js'
@@ -37,6 +37,10 @@ export async function dumpUI (session: Session, need: TreeNeed = 'ui') {
         const known = session.device.screenSize
         const screen = known && session.device.platform === IOS ? await getScreenSize(session) : known
         setFullTree(dump.elements, { full: need === 'full' ? dump.elements : full, screen })
+        const nodeProperties = session.device.platform === ANDROID && session.nodeProperties === undefined ? hasNodeProperties(raw?.rawData) : undefined
+        if (nodeProperties !== undefined) {
+            session.nodeProperties = nodeProperties
+        }
     }
     return dump
 }

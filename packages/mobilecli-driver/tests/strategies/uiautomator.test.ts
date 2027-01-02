@@ -6,6 +6,7 @@ import {
     findBySelectors, findFirst, parseSelector, parseUiAutomator, runScrollable,
     type ScrollableCall, type UiDevice, type UiSelector
 } from '../../src/strategies/uiautomator/index.js'
+import { usesNodeProperties } from '../../src/strategies/uiautomator/selector.js'
 import { LOGIN_EXPECTED, LOGIN_RAW } from '../__fixtures__/uiautomatorScreen.js'
 
 /**
@@ -668,5 +669,22 @@ describe('strings that are not complete', () => {
             name: 'invalid selector',
             message: expect.stringContaining(message)
         }))
+    })
+})
+
+describe('usesNodeProperties', () => {
+    const below: [string, UiSelector][] = [
+        ['child', { child: { focusable: true } }],
+        ['parent', { parent: { scrollable: true } }],
+        ['container', { container: { longClickable: true }, pattern: {} }],
+        ['pattern', { container: {}, pattern: { focusable: true } }],
+        ['pattern of a child', { child: { pattern: { packageName: 'com.example.app' } } }]
+    ]
+    it.each(below)('finds a criterion of mobilecli 1.0.33 below the %s', (_name, selector) => {
+        expect(usesNodeProperties(selector)).toBe(true)
+    })
+
+    it('does not find one in a selector with other criteria only', () => {
+        expect(usesNodeProperties({ text: 'Login', child: { className: 'android.widget.TextView' } })).toBe(false)
     })
 })
