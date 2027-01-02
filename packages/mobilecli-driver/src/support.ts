@@ -12,7 +12,7 @@
 /**
  * The WebDriver and Appium protocol commands that the driver implements:
  * the keys of `BROWSER_COMMANDS` and `ELEMENT_COMMANDS` in
- * `commands/index.ts`. A test checks that both lists are the same.
+ * `commands/protocol.ts`. A test checks that both lists are the same.
  */
 export const SUPPORTED_PROTOCOL_COMMANDS: readonly string[] = [
     'deleteSession',
@@ -96,13 +96,13 @@ export const SUPPORTED_COMMANDS: readonly SupportedCommand[] = [
         scope: 'browser',
         command: '$',
         usage: '$(selector)',
-        note: 'Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`) and XPath, see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).'
+        note: 'Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`), XPath and, on Android, `-android uiautomator` (`android=new UiSelector()`), see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).'
     },
     {
         scope: 'browser',
         command: '$$',
         usage: '$$(selector)',
-        note: 'Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`) and XPath, see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).'
+        note: 'Accessibility id (`~`), id (`id=`), class name (`android.widget.Button`), a class sent as a css selector (`android.webkit.WebView`), XPath and, on Android, `-android uiautomator` (`android=new UiSelector()`), see [Selectors](/docs/mobile-testing/mobilecli/writing-tests#selectors).'
     },
     {
         scope: 'element',

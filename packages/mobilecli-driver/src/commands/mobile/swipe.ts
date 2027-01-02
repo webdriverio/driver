@@ -1,8 +1,8 @@
 import logger from '@wdio/logger'
 
-import { PACKAGE_NAME } from '../../constants.js'
-import { act, dumpUI, getScreenSize, waitForInView, waitForStillScreen, waitForVisible } from '../../screen.js'
-import { findNodes } from '../../tree.js'
+import { ANDROID, CLASS_NAME, IOS, PACKAGE_NAME } from '../../constants.js'
+import { act, dumpUI, getScreenSize, waitForInView, waitForStillScreen, waitForVisible } from '../../screen/index.js'
+import { findNodes } from '../../strategies/byAttribute.js'
 import type { Session } from '../../types.js'
 
 const log = logger(PACKAGE_NAME)
@@ -98,12 +98,12 @@ export async function getSwipeArea (session: Session, scrollableElement?: SwipeO
         return rect
     }
 
-    if (session.device.platform === 'ios') {
+    if (session.device.platform === IOS) {
         const { width, height } = await getScreenSize(session)
         return { x: 0, y: 0, width, height }
     }
 
-    const [scrollView] = findNodes((await dumpUI(session)).elements, 'android', 'class name', 'android.widget.ScrollView')
+    const [scrollView] = findNodes((await dumpUI(session)).elements, ANDROID, CLASS_NAME, 'android.widget.ScrollView')
     if (!scrollView) {
         throw new Error(NO_SCROLL_VIEW_ERROR)
     }

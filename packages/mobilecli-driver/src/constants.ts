@@ -39,11 +39,42 @@ export const PLATFORM_NAMES: Record<string, string> = {
 }
 
 /**
+ * the platforms of a device, as mobilecli names them
+ */
+export const ANDROID = 'android'
+export const IOS = 'ios'
+export type Platform = typeof ANDROID | typeof IOS
+
+/**
  * The selector strategies that the driver can match in the UI tree of
  * mobilecli. mobilecli has no element search of its own. `xpath` is matched
  * in the full tree, see `fullTree.ts`.
  */
-export const SUPPORTED_STRATEGIES = ['accessibility id', 'id', 'class name', 'xpath'] as const
+export const ACCESSIBILITY_ID = 'accessibility id'
+export const ID = 'id'
+export const CLASS_NAME = 'class name'
+export const XPATH = 'xpath'
+export const ANDROID_UIAUTOMATOR = '-android uiautomator'
+export const SUPPORTED_STRATEGIES = [ACCESSIBILITY_ID, ID, CLASS_NAME, XPATH, ANDROID_UIAUTOMATOR] as const
+
+/**
+ * the strategy that WebdriverIO sends a class with that it does not know
+ * the start of, see `toTreeSelector`
+ */
+export const CSS_SELECTOR = 'css selector'
+
+/**
+ * the strategies that are matched in the full tree (`fullTree.ts`), and
+ * not element by element in the UI tree of mobilecli
+ */
+export const FULL_TREE_STRATEGIES = [XPATH, ANDROID_UIAUTOMATOR] as const
+
+/**
+ * whether a strategy is matched in the full tree, see `FULL_TREE_STRATEGIES`
+ */
+export const isFullTreeStrategy = (using: string | undefined): using is typeof FULL_TREE_STRATEGIES[number] => (
+    (FULL_TREE_STRATEGIES as readonly (string | undefined)[]).includes(using)
+)
 
 /**
  * What a user can change with the capability `mobilecli:options`, and what

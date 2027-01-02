@@ -1,7 +1,7 @@
 import { ELEMENT_KEY } from 'webdriver'
 
 import { PACKAGE_NAME } from './constants.js'
-import { getCenter, waitForInView } from './screen.js'
+import { getCenter, waitForInView } from './screen/index.js'
 import type { Session } from './types.js'
 
 /**

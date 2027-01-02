@@ -6,7 +6,7 @@ import { findElementFromElement } from '../../../src/commands/element/findElemen
 import {
     DEFAULT_FLING_SPEED, DEFAULT_MAX_SWIPES, DEFAULT_SCROLL_SPEED, IOS_SCROLL_SPEED, MAX_SCROLLS_TO_ELEMENT, MIN_FLING_SPEED, SCROLL_HOLD,
     mobileFlingGesture, mobileScroll, mobileScrollBackTo, mobileScrollGesture, mobileScrollToElement, mobileScrollToSelector, mobileSwipe
-} from '../../../src/commands/mobile/scrollScripts.js'
+} from '../../../src/commands/mobile/scrollScripts/index.js'
 import type { TreeNode } from '../../../src/tree.js'
 import { ANDROID_DEVICE, IOS_DEVICE, getRequests, mockServer } from '../../__fixtures__/server.js'
 import { createSession, findElementId, passTime } from '../../__fixtures__/session.js'
@@ -353,7 +353,7 @@ describe('mobile: scroll of UiAutomator2', () => {
         const session = createSession(ANDROID_DEVICE)
         const fetchMock = mockScreen(ANDROID_DEVICE, (moves) => androidList(moves))
 
-        await expect(mobileScrollToSelector(session, { strategy: '-android uiautomator', selector: 'new UiSelector()' })).rejects.toThrow('The strategy "-android uiautomator" of "mobile: scroll" is not supported by @wdio/mobilecli-driver')
+        await expect(mobileScrollToSelector(session, { strategy: '-android viewtag', selector: 'logo' })).rejects.toThrow('The strategy "-android viewtag" of "mobile: scroll" is not supported by @wdio/mobilecli-driver')
         await expect(mobileScrollToSelector(session, { strategy: 'id', selector: 'logo', fromStart: true })).rejects.toThrow('The \'fromStart\' of "mobile: scroll" is not supported by @wdio/mobilecli-driver')
         await expect(mobileScrollToSelector(session, { selector: 'logo' })).rejects.toThrow('"mobile: scroll" needs a strategy and a selector')
         await expect(mobileScrollToSelector(session, { strategy: 'id', selector: 'logo', maxSwipes: -1 })).rejects.toThrow('The \'maxSwipes\' of "mobile: scroll" must be a whole number of at least 0, got -1')

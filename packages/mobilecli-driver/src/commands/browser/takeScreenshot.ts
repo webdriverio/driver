@@ -1,4 +1,4 @@
-import { captureScreen, isStillScreenshot, waitForStillScreenIfNeeded } from '../../screen.js'
+import { captureScreen, isStillScreenshot, waitForStillScreenIfNeeded } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**

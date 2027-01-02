@@ -2,7 +2,7 @@ import path from 'node:path'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
 import { elementClick } from '../../../src/commands/element/elementClick.js'
-import { NOT_IN_TREE_HINT } from '../../../src/screen.js'
+import { NOT_IN_TREE_HINT } from '../../../src/screen/index.js'
 import { ANDROID_DEVICE, IOS_DEVICE, ServerError, getRequests, mockServer } from '../../__fixtures__/server.js'
 import type { TreeNode } from '../../../src/tree.js'
 import { IOS_TREE } from '../../__fixtures__/trees.js'

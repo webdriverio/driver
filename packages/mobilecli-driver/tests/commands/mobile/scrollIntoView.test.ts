@@ -1,12 +1,12 @@
 import path from 'node:path'
 import { describe, it, expect, vi } from 'vitest'
 
-import { scrollIntoView } from '../../../src/commands/mobile/scrollIntoView.js'
+import { scrollIntoView } from '../../../src/commands/mobile/scrollIntoView/index.js'
 import { isElementDisplayed } from '../../../src/commands/element/isElementDisplayed.js'
 import { findElement } from '../../../src/commands/browser/findElement.js'
 import { findElementFromElement } from '../../../src/commands/element/findElementFromElement.js'
 import { ANDROID_DEVICE, IOS_DEVICE, ServerError, getRequests, mockServer } from '../../__fixtures__/server.js'
-import { forgetScreen } from '../../../src/screen.js'
+import { forgetScreen } from '../../../src/screen/index.js'
 import { createSession, findElementId } from '../../__fixtures__/session.js'
 
 vi.mock('@wdio/logger', () => import(path.join(process.cwd(), 'tests', '__mocks__', '@wdio/logger')))

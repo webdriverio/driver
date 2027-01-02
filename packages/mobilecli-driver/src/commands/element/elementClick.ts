@@ -1,5 +1,5 @@
 import { waitForReachable } from './reachable.js'
-import { tapNode } from '../../screen.js'
+import { tapNode } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**

@@ -1,4 +1,4 @@
-import { dumpUI } from '../../screen.js'
+import { dumpUI } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**

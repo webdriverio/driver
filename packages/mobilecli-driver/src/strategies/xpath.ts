@@ -1,9 +1,10 @@
 import fontoxpath from 'fontoxpath'
 import xpath from 'xpath'
 
-import { getXmlAttributes } from './attributes.js'
-import { getSiblingIndex } from './fullTree.js'
-import type { TreeNode } from './tree.js'
+import { ANDROID } from '../constants.js'
+import { getXmlAttributes } from '../attributes.js'
+import { getSiblingIndex } from '../fullTree.js'
+import type { TreeNode } from '../tree.js'
 
 /**
  * XPath on the full tree of mobilecli (`fullTree.ts`).
@@ -127,7 +128,7 @@ function setChildren (parent: DomNode, children: DomNode[]) {
  * @param wrapped  below the element that the XML of Appium starts with
  */
 function buildDom (roots: TreeNode[], platform: string, screen: Screen | undefined, wrapped: boolean): Dom {
-    const android = platform === 'android'
+    const android = platform === ANDROID
     const document = createNode(DOCUMENT_NODE, '#document', null, null)
     const elements = new Map<TreeNode, DomNode>()
 
@@ -180,7 +181,7 @@ function getDom (full: TreeNode[], platform: string, screen?: Screen) {
          * app there, and the `AppiumAUT` of its page source is not in it.
          * Only a tree with more than one app needs an element around them.
          */
-        dom = buildDom(full, platform, screen, platform === 'android' || full.length !== 1)
+        dom = buildDom(full, platform, screen, platform === ANDROID || full.length !== 1)
         doms.set(full, dom)
     }
     return dom
@@ -305,10 +306,16 @@ function invalidSelector (expression: string, reason: string) {
 }
 
 /**
- * whether an element is one of a full tree that XPath ran on before
+ * Whether an element is one of a full tree: the element itself, not one
+ * that looks like it. An element that a selector found in the full tree
+ * (XPath, UiSelector) is, one of the UI tree is not.
  */
-export function isInFullTree (full: TreeNode[], node: TreeNode) {
-    return Boolean(doms.get(full)?.elements.has(node))
+export function isInFullTree (full: TreeNode[], node: TreeNode): boolean {
+    if (doms.get(full)?.elements.has(node)) {
+        return true
+    }
+    const isIn = (nodes: TreeNode[]): boolean => nodes.some((candidate) => candidate === node || isIn(candidate.children ?? []))
+    return isIn(full)
 }
 
 /**
@@ -350,12 +357,12 @@ export function findByXPath (full: TreeNode[], platform: string, expression: str
     let start = dom.document
     if (context) {
         const elementDom = getElementDom(context, platform, screen)
-        start = platform === 'android' ? elementDom.document : elementDom.elements.get(context)!
+        start = platform === ANDROID ? elementDom.document : elementDom.elements.get(context)!
     }
 
     let selected: unknown
     try {
-        selected = platform === 'android' ? selectOnAndroid(expression, start) : selectOnIOS(expression, start)
+        selected = platform === ANDROID ? selectOnAndroid(expression, start) : selectOnIOS(expression, start)
     } catch (error) {
         throw invalidSelector(expression, error instanceof Error ? error.message : String(error))
     }

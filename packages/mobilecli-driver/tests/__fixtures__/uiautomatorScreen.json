@@ -1,0 +1,1821 @@
+{
+ "hierarchy": [
+  {
+   "class": "android.widget.FrameLayout",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1080,
+    "height": 2424
+   },
+   "range": null,
+   "pane-title": "",
+   "children": [
+    {
+     "class": "android.widget.LinearLayout",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1080,
+      "height": 2424
+     },
+     "range": null,
+     "pane-title": "",
+     "children": [
+      {
+       "class": "android.widget.FrameLayout",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 2424
+       },
+       "range": null,
+       "pane-title": "",
+       "children": [
+        {
+         "class": "android.widget.LinearLayout",
+         "resource-id": "com.wdiodemoapp:id/action_bar_root",
+         "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 2424
+         },
+         "range": null,
+         "pane-title": "",
+         "children": [
+          {
+           "class": "android.widget.FrameLayout",
+           "resource-id": "android:id/content",
+           "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 2424
+           },
+           "range": null,
+           "pane-title": "",
+           "children": [
+            {
+             "class": "android.widget.FrameLayout",
+             "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1080,
+              "height": 2424
+             },
+             "range": null,
+             "pane-title": "",
+             "children": [
+              {
+               "class": "android.view.ViewGroup",
+               "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 2424
+               },
+               "range": null,
+               "pane-title": "",
+               "children": [
+                {
+                 "class": "android.view.ViewGroup",
+                 "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1080,
+                  "height": 2424
+                 },
+                 "range": null,
+                 "pane-title": "",
+                 "children": [
+                  {
+                   "class": "android.view.ViewGroup",
+                   "rect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 1080,
+                    "height": 2424
+                   },
+                   "range": null,
+                   "pane-title": "",
+                   "children": [
+                    {
+                     "class": "android.view.ViewGroup",
+                     "rect": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 1080,
+                      "height": 2424
+                     },
+                     "range": null,
+                     "pane-title": "",
+                     "children": [
+                      {
+                       "class": "android.widget.ScrollView",
+                       "rect": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2424
+                       },
+                       "range": null,
+                       "pane-title": "",
+                       "children": [
+                        {
+                         "class": "android.widget.LinearLayout",
+                         "visible": false,
+                         "rect": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1080,
+                          "height": 0
+                         },
+                         "range": null,
+                         "pane-title": ""
+                        },
+                        {
+                         "class": "android.view.ViewGroup",
+                         "rect": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1080,
+                          "height": 2424
+                         },
+                         "range": null,
+                         "pane-title": "",
+                         "children": [
+                          {
+                           "class": "android.view.ViewGroup",
+                           "visible": false,
+                           "rect": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 1080,
+                            "height": 0
+                           },
+                           "range": null,
+                           "pane-title": ""
+                          },
+                          {
+                           "class": "android.view.ViewGroup",
+                           "rect": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 1080,
+                            "height": 2424
+                           },
+                           "range": null,
+                           "pane-title": "",
+                           "children": [
+                            {
+                             "class": "android.view.ViewGroup",
+                             "rect": {
+                              "x": 0,
+                              "y": 0,
+                              "width": 1080,
+                              "height": 2177
+                             },
+                             "range": null,
+                             "pane-title": "",
+                             "children": [
+                              {
+                               "class": "android.widget.FrameLayout",
+                               "rect": {
+                                "x": 0,
+                                "y": 0,
+                                "width": 1080,
+                                "height": 2177
+                               },
+                               "range": null,
+                               "pane-title": "",
+                               "children": [
+                                {
+                                 "class": "android.view.ViewGroup",
+                                 "rect": {
+                                  "x": 0,
+                                  "y": 0,
+                                  "width": 1080,
+                                  "height": 2177
+                                 },
+                                 "range": null,
+                                 "pane-title": "",
+                                 "children": [
+                                  {
+                                   "class": "android.view.ViewGroup",
+                                   "rect": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 1080,
+                                    "height": 2177
+                                   },
+                                   "range": null,
+                                   "pane-title": "",
+                                   "children": [
+                                    {
+                                     "class": "android.widget.ScrollView",
+                                     "content-desc": "Login-screen",
+                                     "focusable": true,
+                                     "scrollable": true,
+                                     "rect": {
+                                      "x": 0,
+                                      "y": 142,
+                                      "width": 1080,
+                                      "height": 2035
+                                     },
+                                     "range": null,
+                                     "pane-title": "",
+                                     "children": [
+                                      {
+                                       "class": "android.view.ViewGroup",
+                                       "rect": {
+                                        "x": 0,
+                                        "y": 142,
+                                        "width": 1080,
+                                        "height": 1536
+                                       },
+                                       "range": null,
+                                       "pane-title": "",
+                                       "children": [
+                                        {
+                                         "class": "android.widget.TextView",
+                                         "text": "Login / Sign up Form",
+                                         "rect": {
+                                          "x": 184,
+                                          "y": 285,
+                                          "width": 712,
+                                          "height": 106
+                                         },
+                                         "range": null,
+                                         "pane-title": ""
+                                        },
+                                        {
+                                         "class": "android.view.ViewGroup",
+                                         "content-desc": "button-login-container",
+                                         "clickable": true,
+                                         "rect": {
+                                          "x": 279,
+                                          "y": 536,
+                                          "width": 234,
+                                          "height": 105
+                                         },
+                                         "range": null,
+                                         "pane-title": "",
+                                         "children": [
+                                          {
+                                           "class": "android.widget.TextView",
+                                           "text": "Login",
+                                           "rect": {
+                                            "x": 318,
+                                            "y": 546,
+                                            "width": 155,
+                                            "height": 85
+                                           },
+                                           "range": null,
+                                           "pane-title": ""
+                                          }
+                                         ]
+                                        },
+                                        {
+                                         "class": "android.view.ViewGroup",
+                                         "content-desc": "button-sign-up-container",
+                                         "clickable": true,
+                                         "rect": {
+                                          "x": 513,
+                                          "y": 536,
+                                          "width": 286,
+                                          "height": 105
+                                         },
+                                         "range": null,
+                                         "pane-title": "",
+                                         "children": [
+                                          {
+                                           "class": "android.widget.TextView",
+                                           "text": "Sign up",
+                                           "rect": {
+                                            "x": 552,
+                                            "y": 546,
+                                            "width": 208,
+                                            "height": 85
+                                           },
+                                           "range": null,
+                                           "pane-title": ""
+                                          }
+                                         ]
+                                        },
+                                        {
+                                         "class": "android.view.ViewGroup",
+                                         "rect": {
+                                          "x": 39,
+                                          "y": 693,
+                                          "width": 1002,
+                                          "height": 985
+                                         },
+                                         "range": null,
+                                         "pane-title": ""
+                                        },
+                                        {
+                                         "class": "android.view.ViewGroup",
+                                         "rect": {
+                                          "x": 78,
+                                          "y": 790,
+                                          "width": 922,
+                                          "height": 129
+                                         },
+                                         "range": null,
+                                         "pane-title": "",
+                                         "children": [
+                                          {
+                                           "class": "android.widget.TextView",
+                                           "text": "󰇰",
+                                           "rect": {
+                                            "x": 78,
+                                            "y": 819,
+                                            "width": 66,
+                                            "height": 68
+                                           },
+                                           "range": null,
+                                           "pane-title": ""
+                                          },
+                                          {
+                                           "class": "android.widget.EditText",
+                                           "hint": "Email",
+                                           "content-desc": "input-email",
+                                           "resource-id": "RNE__Input__text-input",
+                                           "clickable": true,
+                                           "focusable": true,
+                                           "long-clickable": true,
+                                           "rect": {
+                                            "x": 180,
+                                            "y": 793,
+                                            "width": 820,
+                                            "height": 120
+                                           },
+                                           "range": null,
+                                           "editable": true,
+                                           "pane-title": ""
+                                          }
+                                         ]
+                                        },
+                                        {
+                                         "class": "android.view.ViewGroup",
+                                         "rect": {
+                                          "x": 197,
+                                          "y": 654,
+                                          "width": 184,
+                                          "height": 184
+                                         },
+                                         "range": null,
+                                         "pane-title": ""
+                                        },
+                                        {
+                                         "class": "android.widget.TextView",
+                                         "rect": {
+                                          "x": 91,
+                                          "y": 931,
+                                          "width": 898,
+                                          "height": 43
+                                         },
+                                         "range": null,
+                                         "pane-title": ""
+                                        },
+                                        {
+                                         "class": "android.view.ViewGroup",
+                                         "rect": {
+                                          "x": 78,
+                                          "y": 1030,
+                                          "width": 922,
+                                          "height": 129
+                                         },
+                                         "range": null,
+                                         "pane-title": "",
+                                         "children": [
+                                          {
+                                           "class": "android.widget.TextView",
+                                           "text": "󰍁",
+                                           "rect": {
+                                            "x": 78,
+                                            "y": 1059,
+                                            "width": 66,
+                                            "height": 68
+                                           },
+                                           "range": null,
+                                           "pane-title": ""
+                                          },
+                                          {
+                                           "class": "android.widget.EditText",
+                                           "hint": "Password",
+                                           "content-desc": "input-password",
+                                           "resource-id": "RNE__Input__text-input",
+                                           "clickable": true,
+                                           "focusable": true,
+                                           "long-clickable": true,
+                                           "password": true,
+                                           "rect": {
+                                            "x": 180,
+                                            "y": 1033,
+                                            "width": 820,
+                                            "height": 120
+                                           },
+                                           "range": null,
+                                           "editable": true,
+                                           "pane-title": ""
+                                          }
+                                         ]
+                                        },
+                                        {
+                                         "class": "android.widget.TextView",
+                                         "rect": {
+                                          "x": 91,
+                                          "y": 1171,
+                                          "width": 898,
+                                          "height": 43
+                                         },
+                                         "range": null,
+                                         "pane-title": ""
+                                        },
+                                        {
+                                         "class": "android.widget.TextView",
+                                         "text": "When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.",
+                                         "rect": {
+                                          "x": 52,
+                                          "y": 1227,
+                                          "width": 976,
+                                          "height": 137
+                                         },
+                                         "range": null,
+                                         "pane-title": ""
+                                        },
+                                        {
+                                         "class": "android.view.ViewGroup",
+                                         "content-desc": "button-biometric",
+                                         "clickable": true,
+                                         "focusable": true,
+                                         "rect": {
+                                          "x": 238,
+                                          "y": 1449,
+                                          "width": 171,
+                                          "height": 131
+                                         },
+                                         "range": null,
+                                         "pane-title": "",
+                                         "children": [
+                                          {
+                                           "class": "android.widget.TextView",
+                                           "text": "󰈷",
+                                           "rect": {
+                                            "x": 290,
+                                            "y": 1479,
+                                            "width": 65,
+                                            "height": 71
+                                           },
+                                           "range": null,
+                                           "pane-title": ""
+                                          }
+                                         ]
+                                        },
+                                        {
+                                         "class": "android.view.ViewGroup",
+                                         "content-desc": "button-LOGIN",
+                                         "clickable": true,
+                                         "focusable": true,
+                                         "rect": {
+                                          "x": 448,
+                                          "y": 1449,
+                                          "width": 394,
+                                          "height": 131
+                                         },
+                                         "range": null,
+                                         "pane-title": "",
+                                         "children": [
+                                          {
+                                           "class": "android.widget.TextView",
+                                           "text": "LOGIN",
+                                           "rect": {
+                                            "x": 584,
+                                            "y": 1486,
+                                            "width": 121,
+                                            "height": 57
+                                           },
+                                           "range": null,
+                                           "pane-title": ""
+                                          }
+                                         ]
+                                        }
+                                       ]
+                                      }
+                                     ]
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            },
+                            {
+                             "class": "android.view.ViewGroup",
+                             "rect": {
+                              "x": 0,
+                              "y": 2177,
+                              "width": 1080,
+                              "height": 247
+                             },
+                             "range": null,
+                             "pane-title": ""
+                            },
+                            {
+                             "class": "android.widget.Button",
+                             "content-desc": "Home",
+                             "clickable": true,
+                             "focusable": true,
+                             "rect": {
+                              "x": 0,
+                              "y": 2207,
+                              "width": 154,
+                              "height": 150
+                             },
+                             "range": null,
+                             "pane-title": "",
+                             "children": [
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "󰚡",
+                               "rect": {
+                                "x": 42,
+                                "y": 2217,
+                                "width": 69,
+                                "height": 71
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              },
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "Home",
+                               "rect": {
+                                "x": 41,
+                                "y": 2293,
+                                "width": 72,
+                                "height": 53
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              }
+                             ]
+                            },
+                            {
+                             "class": "android.widget.Button",
+                             "content-desc": "Webview",
+                             "clickable": true,
+                             "focusable": true,
+                             "rect": {
+                              "x": 154,
+                              "y": 2207,
+                              "width": 155,
+                              "height": 150
+                             },
+                             "range": null,
+                             "pane-title": "",
+                             "children": [
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "󰖟",
+                               "rect": {
+                                "x": 196,
+                                "y": 2217,
+                                "width": 69,
+                                "height": 71
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              },
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "Web",
+                               "rect": {
+                                "x": 204,
+                                "y": 2293,
+                                "width": 53,
+                                "height": 53
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              }
+                             ]
+                            },
+                            {
+                             "class": "android.widget.Button",
+                             "content-desc": "Login",
+                             "clickable": true,
+                             "selected": true,
+                             "focusable": true,
+                             "rect": {
+                              "x": 309,
+                              "y": 2207,
+                              "width": 154,
+                              "height": 150
+                             },
+                             "range": null,
+                             "pane-title": "",
+                             "children": [
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "󰍂",
+                               "selected": true,
+                               "rect": {
+                                "x": 351,
+                                "y": 2217,
+                                "width": 69,
+                                "height": 71
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              },
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "Login",
+                               "selected": true,
+                               "rect": {
+                                "x": 353,
+                                "y": 2293,
+                                "width": 65,
+                                "height": 53
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              }
+                             ]
+                            },
+                            {
+                             "class": "android.widget.Button",
+                             "content-desc": "Forms",
+                             "clickable": true,
+                             "focusable": true,
+                             "rect": {
+                              "x": 463,
+                              "y": 2207,
+                              "width": 154,
+                              "height": 150
+                             },
+                             "range": null,
+                             "pane-title": "",
+                             "children": [
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "󰏫",
+                               "rect": {
+                                "x": 505,
+                                "y": 2217,
+                                "width": 69,
+                                "height": 71
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              },
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "Forms",
+                               "rect": {
+                                "x": 502,
+                                "y": 2293,
+                                "width": 76,
+                                "height": 53
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              }
+                             ]
+                            },
+                            {
+                             "class": "android.widget.Button",
+                             "content-desc": "Swipe",
+                             "clickable": true,
+                             "focusable": true,
+                             "rect": {
+                              "x": 617,
+                              "y": 2207,
+                              "width": 154,
+                              "height": 150
+                             },
+                             "range": null,
+                             "pane-title": "",
+                             "children": [
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "󰤼",
+                               "rect": {
+                                "x": 659,
+                                "y": 2217,
+                                "width": 69,
+                                "height": 71
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              },
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "Swipe",
+                               "rect": {
+                                "x": 658,
+                                "y": 2293,
+                                "width": 71,
+                                "height": 53
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              }
+                             ]
+                            },
+                            {
+                             "class": "android.widget.Button",
+                             "content-desc": "Drag",
+                             "clickable": true,
+                             "focusable": true,
+                             "rect": {
+                              "x": 771,
+                              "y": 2207,
+                              "width": 155,
+                              "height": 150
+                             },
+                             "range": null,
+                             "pane-title": "",
+                             "children": [
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "󰇛",
+                               "rect": {
+                                "x": 813,
+                                "y": 2217,
+                                "width": 69,
+                                "height": 71
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              },
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "Drag",
+                               "rect": {
+                                "x": 820,
+                                "y": 2293,
+                                "width": 56,
+                                "height": 53
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              }
+                             ]
+                            },
+                            {
+                             "class": "android.widget.Button",
+                             "content-desc": "Menu",
+                             "clickable": true,
+                             "focusable": true,
+                             "rect": {
+                              "x": 926,
+                              "y": 2207,
+                              "width": 154,
+                              "height": 150
+                             },
+                             "range": null,
+                             "pane-title": "",
+                             "children": [
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "󰍜",
+                               "rect": {
+                                "x": 968,
+                                "y": 2217,
+                                "width": 69,
+                                "height": 71
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              },
+                              {
+                               "class": "android.widget.TextView",
+                               "text": "Menu",
+                               "rect": {
+                                "x": 969,
+                                "y": 2293,
+                                "width": 67,
+                                "height": 53
+                               },
+                               "range": null,
+                               "pane-title": ""
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "class": "android.view.ViewGroup",
+                     "visible": false,
+                     "rect": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 1080,
+                      "height": 142
+                     },
+                     "range": null,
+                     "pane-title": ""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "expected": [
+  [
+   "new UiSelector().clickable(true)",
+   "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+   13,
+   [
+    "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+    "android.view.ViewGroup||button-sign-up-container|[513,536][799,641]",
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]",
+    "android.view.ViewGroup||button-biometric|[238,1449][409,1580]",
+    "android.view.ViewGroup||button-LOGIN|[448,1449][842,1580]"
+   ]
+  ],
+  [
+   "new UiSelector().clickable(false)",
+   "android.widget.FrameLayout|||[0,0][1080,2424]",
+   48,
+   [
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().clickable(true); new UiSelector().clickable(false);",
+   "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+   61,
+   [
+    "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+    "android.view.ViewGroup||button-sign-up-container|[513,536][799,641]",
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]",
+    "android.view.ViewGroup||button-biometric|[238,1449][409,1580]",
+    "android.view.ViewGroup||button-LOGIN|[448,1449][842,1580]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.widget.TextView\")",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   24,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Sign up||[552,546][760,631]",
+    "android.widget.TextView|󰇰||[78,819][144,887]",
+    "android.widget.TextView|||[91,931][989,974]",
+    "android.widget.TextView|󰍁||[78,1059][144,1127]"
+   ]
+  ],
+  [
+   "new UiSelector().className(android.widget.TextView)",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   24,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Sign up||[552,546][760,631]",
+    "android.widget.TextView|󰇰||[78,819][144,887]",
+    "android.widget.TextView|||[91,931][989,974]",
+    "android.widget.TextView|󰍁||[78,1059][144,1127]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.widget.TextView\").instance(0)",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   1,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.widget.TextView\").instance(3)",
+   "android.widget.TextView|󰇰||[78,819][144,887]",
+   1,
+   [
+    "android.widget.TextView|󰇰||[78,819][144,887]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.widget.TextView\").index(0)",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   14,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Sign up||[552,546][760,631]",
+    "android.widget.TextView|󰇰||[78,819][144,887]",
+    "android.widget.TextView|󰍁||[78,1059][144,1127]",
+    "android.widget.TextView|󰈷||[290,1479][355,1550]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.widget.TextView\").index(1)",
+   "android.widget.TextView|Home||[41,2293][113,2346]",
+   7,
+   [
+    "android.widget.TextView|Home||[41,2293][113,2346]",
+    "android.widget.TextView|Web||[204,2293][257,2346]",
+    "android.widget.TextView|Login||[353,2293][418,2346]",
+    "android.widget.TextView|Forms||[502,2293][578,2346]",
+    "android.widget.TextView|Swipe||[658,2293][729,2346]",
+    "android.widget.TextView|Drag||[820,2293][876,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.view.ViewGroup\").index(0).instance(1)",
+   "android.view.ViewGroup|||[0,0][1080,2424]",
+   1,
+   [
+    "android.view.ViewGroup|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.view.ViewGroup\").index(2).instance(5)",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().clickable(true).className(android.widget.TextView).index(1)",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().classNameMatches(\".*\")",
+   "android.widget.FrameLayout|||[0,0][1080,2424]",
+   61,
+   [
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().classNameMatches(\".*TextView\")",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   24,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Sign up||[552,546][760,631]",
+    "android.widget.TextView|󰇰||[78,819][144,887]",
+    "android.widget.TextView|||[91,931][989,974]",
+    "android.widget.TextView|󰍁||[78,1059][144,1127]"
+   ]
+  ],
+  [
+   "new UiSelector().classNameMatches(\"android.view.ViewGroup\")",
+   "android.view.ViewGroup|||[0,0][1080,2424]",
+   19,
+   [
+    "android.view.ViewGroup|||[0,0][1080,2424]",
+    "android.view.ViewGroup|||[0,0][1080,2424]",
+    "android.view.ViewGroup|||[0,0][1080,2424]",
+    "android.view.ViewGroup|||[0,0][1080,2424]",
+    "android.view.ViewGroup|||[0,0][1080,2424]",
+    "android.view.ViewGroup|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().classNameMatches(\".*EditText\").instance(1)",
+   "android.widget.EditText|Password|input-password|[180,1033][1000,1153]",
+   1,
+   [
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]"
+   ]
+  ],
+  [
+   "new UiSelector().classNameMatches(\".*ViewGroup\").clickable(true)",
+   "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+   4,
+   [
+    "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+    "android.view.ViewGroup||button-sign-up-container|[513,536][799,641]",
+    "android.view.ViewGroup||button-biometric|[238,1449][409,1580]",
+    "android.view.ViewGroup||button-LOGIN|[448,1449][842,1580]"
+   ]
+  ],
+  [
+   "new UiSelector().text(\"LOGIN\")",
+   "android.widget.TextView|LOGIN||[584,1486][705,1543]",
+   1,
+   [
+    "android.widget.TextView|LOGIN||[584,1486][705,1543]"
+   ]
+  ],
+  [
+   "new UiSelector().text(\"Login\")",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   2,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   "UiSelector().text(\"Login\")",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   2,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   "text(\"Login\")",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   2,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   ".text(\"Login\")",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   2,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().textContains(\"login\")",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   5,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.||[52,1227][1028,1364]",
+    "android.widget.TextView|LOGIN||[584,1486][705,1543]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().textContains(\"LOG\").instance(1)",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   1,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]"
+   ]
+  ],
+  [
+   "new UiSelector().textStartsWith(\"log\")",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   4,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|LOGIN||[584,1486][705,1543]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().textMatches(\"(?i).*login.*\")",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   5,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.||[52,1227][1028,1364]",
+    "android.widget.TextView|LOGIN||[584,1486][705,1543]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().textMatches(\"(?is).*SIGN.*\")",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   2,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Sign up||[552,546][760,631]"
+   ]
+  ],
+  [
+   "new UiSelector().textMatches(\"^(?i)(?=.*\\bform\\b).*$\")",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   1,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]"
+   ]
+  ],
+  [
+   "new UiSelector().textMatches(\"Login\")",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   2,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().textMatches(\"Busy|Login|Forms\")",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   3,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Login||[353,2293][418,2346]",
+    "android.widget.TextView|Forms||[502,2293][578,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().textMatches(\".*\")",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   24,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Sign up||[552,546][760,631]",
+    "android.widget.TextView|󰇰||[78,819][144,887]",
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.TextView|󰍁||[78,1059][144,1127]"
+   ]
+  ],
+  [
+   "new UiSelector().textMatches(\"\")",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().text(\"\")",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().textContains(\"\")",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   24,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Sign up||[552,546][760,631]",
+    "android.widget.TextView|󰇰||[78,819][144,887]",
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.TextView|󰍁||[78,1059][144,1127]"
+   ]
+  ],
+  [
+   "new UiSelector().description(\"Home\")",
+   "android.widget.Button||Home|[0,2207][154,2357]",
+   1,
+   [
+    "android.widget.Button||Home|[0,2207][154,2357]"
+   ]
+  ],
+  [
+   "new UiSelector().descriptionContains(\"input\")",
+   "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+   2,
+   [
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]"
+   ]
+  ],
+  [
+   "new UiSelector().descriptionStartsWith(\"BUTTON\")",
+   "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+   4,
+   [
+    "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+    "android.view.ViewGroup||button-sign-up-container|[513,536][799,641]",
+    "android.view.ViewGroup||button-biometric|[238,1449][409,1580]",
+    "android.view.ViewGroup||button-LOGIN|[448,1449][842,1580]"
+   ]
+  ],
+  [
+   "new UiSelector().descriptionMatches(\"input-.*\")",
+   "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+   2,
+   [
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]"
+   ]
+  ],
+  [
+   "new UiSelector().descriptionMatches(\".*\")",
+   "android.widget.ScrollView||Login-screen|[0,142][1080,2177]",
+   14,
+   [
+    "android.widget.ScrollView||Login-screen|[0,142][1080,2177]",
+    "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+    "android.view.ViewGroup||button-sign-up-container|[513,536][799,641]",
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]",
+    "android.view.ViewGroup||button-biometric|[238,1449][409,1580]"
+   ]
+  ],
+  [
+   "new UiSelector().descriptionContains(\"\")",
+   "android.widget.ScrollView||Login-screen|[0,142][1080,2177]",
+   14,
+   [
+    "android.widget.ScrollView||Login-screen|[0,142][1080,2177]",
+    "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+    "android.view.ViewGroup||button-sign-up-container|[513,536][799,641]",
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]",
+    "android.view.ViewGroup||button-biometric|[238,1449][409,1580]"
+   ]
+  ],
+  [
+   "new UiSelector().descriptionMatches(\"button-.*\").clickable(true)",
+   "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+   4,
+   [
+    "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+    "android.view.ViewGroup||button-sign-up-container|[513,536][799,641]",
+    "android.view.ViewGroup||button-biometric|[238,1449][409,1580]",
+    "android.view.ViewGroup||button-LOGIN|[448,1449][842,1580]"
+   ]
+  ],
+  [
+   "new UiSelector().resourceId(\"android:id/content\")",
+   "android.widget.FrameLayout|||[0,0][1080,2424]",
+   1,
+   [
+    "android.widget.FrameLayout|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().resourceIdMatches(\".*id/content\")",
+   "android.widget.FrameLayout|||[0,0][1080,2424]",
+   1,
+   [
+    "android.widget.FrameLayout|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().resourceIdMatches(\".*\")",
+   "android.widget.LinearLayout|||[0,0][1080,2424]",
+   4,
+   [
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]"
+   ]
+  ],
+  [
+   "new UiSelector().packageName(\"com.wdiodemoapp\")",
+   "android.widget.FrameLayout|||[0,0][1080,2424]",
+   61,
+   [
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().packageName(\"com.android.systemui\")",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().packageNameMatches(\"com\\..*\").className(\"android.widget.EditText\")",
+   "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+   2,
+   [
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]"
+   ]
+  ],
+  [
+   "new UiSelector().scrollable(true)",
+   "android.widget.ScrollView||Login-screen|[0,142][1080,2177]",
+   1,
+   [
+    "android.widget.ScrollView||Login-screen|[0,142][1080,2177]"
+   ]
+  ],
+  [
+   "new UiSelector().scrollable(true).instance(0)",
+   "android.widget.ScrollView||Login-screen|[0,142][1080,2177]",
+   1,
+   [
+    "android.widget.ScrollView||Login-screen|[0,142][1080,2177]"
+   ]
+  ],
+  [
+   "new UiSelector().focusable(true)",
+   "android.widget.ScrollView||Login-screen|[0,142][1080,2177]",
+   12,
+   [
+    "android.widget.ScrollView||Login-screen|[0,142][1080,2177]",
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]",
+    "android.view.ViewGroup||button-biometric|[238,1449][409,1580]",
+    "android.view.ViewGroup||button-LOGIN|[448,1449][842,1580]",
+    "android.widget.Button||Home|[0,2207][154,2357]"
+   ]
+  ],
+  [
+   "new UiSelector().focused(true)",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().enabled(false)",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().enabled(true).className(\"android.widget.EditText\")",
+   "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+   2,
+   [
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]"
+   ]
+  ],
+  [
+   "new UiSelector().checkable(true)",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().checked(true)",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().checked(false).checkable(true)",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().selected(true)",
+   "android.widget.Button||Login|[309,2207][463,2357]",
+   3,
+   [
+    "android.widget.Button||Login|[309,2207][463,2357]",
+    "android.widget.TextView|󰍂||[351,2217][420,2288]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().longClickable(true)",
+   "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+   2,
+   [
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]"
+   ]
+  ],
+  [
+   "new UiSelector().index(0)",
+   "android.widget.FrameLayout|||[0,0][1080,2424]",
+   31,
+   [
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().index(3)",
+   "android.view.ViewGroup|||[39,693][1041,1678]",
+   2,
+   [
+    "android.view.ViewGroup|||[39,693][1041,1678]",
+    "android.widget.Button||Webview|[154,2207][309,2357]"
+   ]
+  ],
+  [
+   "new UiSelector().instance(0)",
+   "android.widget.FrameLayout|||[0,0][1080,2424]",
+   1,
+   [
+    "android.widget.FrameLayout|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().instance(7)",
+   "android.view.ViewGroup|||[0,0][1080,2424]",
+   1,
+   [
+    "android.view.ViewGroup|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector()",
+   "android.widget.FrameLayout|||[0,0][1080,2424]",
+   61,
+   [
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.LinearLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]",
+    "android.widget.FrameLayout|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.widget.ScrollView\").childSelector(new UiSelector().className(\"android.widget.TextView\"))",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   1,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.widget.ScrollView\").childSelector(new UiSelector().className(\"android.widget.TextView\").instance(2))",
+   "android.widget.TextView|Sign up||[552,546][760,631]",
+   1,
+   [
+    "android.widget.TextView|Sign up||[552,546][760,631]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.view.ViewGroup\").childSelector(new UiSelector().className(\"android.widget.EditText\"))",
+   "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+   2,
+   [
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+    "android.widget.EditText|Password|input-password|[180,1033][1000,1153]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.view.ViewGroup\").instance(3).childSelector(new UiSelector().className(\"android.widget.TextView\"))",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   1,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]"
+   ]
+  ],
+  [
+   "new UiSelector().descriptionContains(\"button\").childSelector(new UiSelector().className(\"android.widget.TextView\"))",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   4,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Sign up||[552,546][760,631]",
+    "android.widget.TextView|󰈷||[290,1479][355,1550]",
+    "android.widget.TextView|LOGIN||[584,1486][705,1543]"
+   ]
+  ],
+  [
+   "new UiSelector().description(\"button-LOGIN\").childSelector(new UiSelector().text(\"LOGIN\"))",
+   "android.widget.TextView|LOGIN||[584,1486][705,1543]",
+   1,
+   [
+    "android.widget.TextView|LOGIN||[584,1486][705,1543]"
+   ]
+  ],
+  [
+   "new UiSelector().childSelector(new UiSelector().description(\"Home\"))",
+   "android.widget.Button||Home|[0,2207][154,2357]",
+   1,
+   [
+    "android.widget.Button||Home|[0,2207][154,2357]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.widget.ScrollView\").childSelector(new UiSelector().className(\"android.view.ViewGroup\").childSelector(new UiSelector().childSelector(new UiSelector().className(\"android.widget.TextView\").textContains(\"o\"))))",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   2,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.view.ViewGroup\").index(0).childSelector(new UiSelector().className(\"android.view.ViewGroup\").index(1)).childSelector(new UiSelector().className(\"android.widget.TextView\").index(0))",
+   "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+   2,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]"
+   ]
+  ],
+  [
+   "new UiSelector().className(\"android.view.ViewGroup\").index(0).instance(1).childSelector(new UiSelector().className(\"android.view.ViewGroup\").index(1))",
+   "android.view.ViewGroup|||[0,0][1080,2424]",
+   1,
+   [
+    "android.view.ViewGroup|||[0,0][1080,2424]"
+   ]
+  ],
+  [
+   "new UiSelector().description(\"input-email\").fromParent(new UiSelector().className(\"android.widget.EditText\"))",
+   "android.widget.EditText|Email|input-email|[180,793][1000,913]",
+   1,
+   [
+    "android.widget.EditText|Email|input-email|[180,793][1000,913]"
+   ]
+  ],
+  [
+   "new UiSelector().description(\"input-email\").fromParent(new UiSelector().className(\"android.widget.EditText\").instance(1))",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().description(\"Home\").fromParent(new UiSelector().description(\"Drag\"))",
+   "android.widget.Button||Drag|[771,2207][926,2357]",
+   1,
+   [
+    "android.widget.Button||Drag|[771,2207][926,2357]"
+   ]
+  ],
+  [
+   "new UiSelector().description(\"Home\").fromParent(new UiSelector().clickable(true))",
+   "android.view.ViewGroup||button-login-container|[279,536][513,641]",
+   1,
+   [
+    "android.view.ViewGroup||button-login-container|[279,536][513,641]"
+   ]
+  ],
+  [
+   "new UiSelector().text(\"Login\").fromParent(new UiSelector())",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   2,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|󰍂||[351,2217][420,2288]"
+   ]
+  ],
+  [
+   "new UiSelector().fromParent(new UiSelector().className(\"android.view.ViewGroup\"))",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().text(\"Home\").instance(0).fromParent(new UiSelector().instance(0).fromParent(new UiSelector().description(\"Login\").instance(0)))",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().className(\"android.widget.TextView\").text(\"Home\").fromParent(new UiSelector().className(\"android.widget.TextView\").instance(1))",
+   "android.widget.TextView|Home||[41,2293][113,2346]",
+   1,
+   [
+    "android.widget.TextView|Home||[41,2293][113,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().description(\"Home\").childSelector(new UiSelector().className(\"android.widget.TextView\")).fromParent(new UiSelector().className(\"android.view.View\"))",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().childSelector(new UiSelector().text(\"Home\")).text(\"x\")",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().descriptionContains(\"switch\").childSelector(new UiSelector().resourceIdMatches(\".*\"))",
+   null,
+   0,
+   []
+  ],
+  [
+   "new UiSelector().className(\"android.widget.Switch\").checked(false).fromParent(new UiSelector().className(android.widget.TextView))",
+   null,
+   0,
+   []
+  ],
+  [
+   "  new UiSelector() . text ( \"Login\" ) . clickable ( false )",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   2,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().text(\"Login\");",
+   "android.widget.TextView|Login||[318,546][473,631]",
+   2,
+   [
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Login||[353,2293][418,2346]"
+   ]
+  ],
+  [
+   "new UiSelector().text('Login')",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().classname(\"a\")",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new    UiSelector().text(\"Login\")",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "newUiSelector().text(\"Login\")",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UISelector().text(\"Login\")",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().text(\"Login\"",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().text(Login)",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().index(\"1\")",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().clickable(1)",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().text(\"a\", \"b\")",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().text()",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector()text(\"a\")",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().className(android.widget.TextView.class)",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().xpath(\"//a\")",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().className(\"android.widget.ListView\").flingToBeginning(10);",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().scrollable(true).setAsHorizontalList().instance(0)",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiSelector().className(\"not.a.class\"); new UiSelector().className(\"android.widget.TextView\")",
+   null,
+   24,
+   [
+    "android.widget.TextView|Login / Sign up Form||[184,285][896,391]",
+    "android.widget.TextView|Login||[318,546][473,631]",
+    "android.widget.TextView|Sign up||[552,546][760,631]",
+    "android.widget.TextView|󰇰||[78,819][144,887]",
+    "android.widget.TextView|||[91,931][989,974]",
+    "android.widget.TextView|󰍁||[78,1059][144,1127]"
+   ]
+  ],
+  [
+   "new UiSelector().text(\"te;st\"); new UiSelector().description(\"Home\")",
+   null,
+   1,
+   [
+    "android.widget.Button||Home|[0,2207][154,2357]"
+   ]
+  ],
+  [
+   "new UiSelector().description(\"Home\"); new UiSelector().description(\"Home\"); new UiSelector().description(\"Drag\")",
+   "android.widget.Button||Home|[0,2207][154,2357]",
+   2,
+   [
+    "android.widget.Button||Home|[0,2207][154,2357]",
+    "android.widget.Button||Drag|[771,2207][926,2357]"
+   ]
+  ],
+  [
+   "new UiScrollable()",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "UiScrollable().flingBackward()",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiScrollable(\"new UiSelector()\").scrollToEnd(5)",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiScrollable(new UiSelector()).scrollIntoview(text(\"a\"))",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiScrollable(new UiSelector()).exists(new UiSelector())",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "new UiScrollable(new UiSelector()).click()",
+   "invalid",
+   0,
+   []
+  ],
+  [
+   "",
+   "invalid",
+   0,
+   []
+  ]
+ ]
+}

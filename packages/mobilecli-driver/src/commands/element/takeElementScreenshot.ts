@@ -1,9 +1,9 @@
 import { swipeOntoScreen } from './reachable.js'
-import { findCutOff } from '../mobile/scrollScripts.js'
+import { findCutOff } from '../mobile/scrollScripts/index.js'
 import {
     captureScreen, getInViewInLastLook, getInViewRect, isScrolledAway, isScrollIntoViewScreenshot, isStillScreenshot, waitForOnScreen,
     waitForStillScreen, waitForStillScreenIfNeeded, waitForVisible
-} from '../../screen.js'
+} from '../../screen/index.js'
 import type { TreeNode } from '../../tree.js'
 import type { Session } from '../../types.js'
 

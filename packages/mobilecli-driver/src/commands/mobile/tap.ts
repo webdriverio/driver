@@ -1,7 +1,8 @@
+import { ANDROID, IOS } from '../../constants.js'
 import { waitForReachableInView } from '../element/reachable.js'
-import { act, getCenter, getScreenSize, isScrolledAway, readNode } from '../../screen.js'
+import { act, getCenter, getScreenSize, isScrolledAway, readNode } from '../../screen/index.js'
 import type { Session } from '../../types.js'
-import type { ScrollIntoViewOptions } from './scrollIntoView.js'
+import type { ScrollIntoViewOptions } from './scrollIntoView/index.js'
 
 /**
  * the options of `tap()` of WebdriverIO
@@ -110,7 +111,7 @@ export async function tapElement (session: Session, element: TapElement, options
  * left to the tap, after which WebdriverIO finds it again.
  */
 async function isElementScrolledAway (session: Session, elementId: string) {
-    if (session.device.platform !== 'ios') {
+    if (session.device.platform !== IOS) {
         return false
     }
     try {
@@ -242,7 +243,7 @@ async function getTapPoint (session: Session, name: TapScript, params: ScriptPar
     if (offset) {
         return offset
     }
-    if (session.device.platform === 'android') {
+    if (session.device.platform === ANDROID) {
         throw new Error(`"mobile: ${name}" needs an elementId, or x and y`)
     }
     const { width, height } = await getScreenSize(session)

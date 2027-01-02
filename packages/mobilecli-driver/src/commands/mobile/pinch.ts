@@ -1,6 +1,6 @@
 import type { GestureAction } from '../../gestures.js'
 import { waitForReachableInView } from '../element/reachable.js'
-import { act, getScreenSize } from '../../screen.js'
+import { act, getScreenSize } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 import { type GestureArea, withGestureMargins } from './swipe.js'
 

@@ -1,5 +1,5 @@
 import { toGesture, type ActionSource } from '../../gestures.js'
-import { act, sleep } from '../../screen.js'
+import { act, sleep } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**

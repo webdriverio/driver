@@ -1,5 +1,6 @@
 import logger from '@wdio/logger'
 
+import { IOS } from './constants.js'
 import type { RpcClient } from './rpc.js'
 import type { ResolvedDevice } from './types.js'
 
@@ -22,7 +23,7 @@ export async function applyDeviceSettings (rpc: RpcClient, device: ResolvedDevic
     if (typeof autoFillPasswords !== 'boolean') {
         throw new Error(`The capability "mobilecli:autoFillPasswords" has to be true or false, got: ${JSON.stringify(autoFillPasswords)}`)
     }
-    if (device.platform !== 'ios' || device.type !== 'simulator') {
+    if (device.platform !== IOS || device.type !== 'simulator') {
         log.info(`"mobilecli:autoFillPasswords" is only for an iOS simulator, ${device.id} is ${device.platform} (${device.type}): nothing changed`)
         return
     }

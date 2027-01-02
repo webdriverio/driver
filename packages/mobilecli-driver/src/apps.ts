@@ -1,6 +1,6 @@
 import logger from '@wdio/logger'
 
-import { DEFAULT_SETTINGS, DEFAULT_WAIT_INTERVAL } from './constants.js'
+import { DEFAULT_SETTINGS, DEFAULT_WAIT_INTERVAL, IOS } from './constants.js'
 import { RpcError, type RpcClient } from './rpc.js'
 import type { ForegroundApp, InstalledApp, InstallResult, Settings } from './types.js'
 
@@ -68,7 +68,7 @@ function getForegroundId (app: ForegroundApp | undefined) {
  */
 export async function launchApp (rpc: RpcClient, device: AppDevice, packageName: string, timeout = DEFAULT_SETTINGS.appLaunchTimeout) {
     const deviceId = device.id
-    if (device.platform === 'ios') {
+    if (device.platform === IOS) {
         await rpc.call('device.apps.foreground', { deviceId }).catch(() => undefined)
     }
 

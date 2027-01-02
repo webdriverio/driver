@@ -3,7 +3,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 
 import { withScreenshotOptions } from '../../../src/commands/saveScreenshot.js'
 import { takeElementScreenshot } from '../../../src/commands/element/takeElementScreenshot.js'
-import { STILL_SCREEN_WINDOW } from '../../../src/screen.js'
+import { STILL_SCREEN_WINDOW } from '../../../src/screen/index.js'
 import type { TreeNode } from '../../../src/tree.js'
 import type { Session } from '../../../src/types.js'
 import { ANDROID_DEVICE, IOS_DEVICE, getRequests, mockServer } from '../../__fixtures__/server.js'

@@ -1,4 +1,4 @@
-import { act } from '../../screen.js'
+import { act } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**

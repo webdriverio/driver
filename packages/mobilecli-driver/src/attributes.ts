@@ -1,4 +1,4 @@
-import { PACKAGE_NAME } from './constants.js'
+import { ANDROID, PACKAGE_NAME } from './constants.js'
 import { isNodeOnScreen, type TreeNode } from './tree.js'
 import type { Session } from './types.js'
 
@@ -174,7 +174,7 @@ const IOS_NOT_IN_TREE = [
 
 /**
  * The attributes of an element in the XML of Appium, which is what an XPath
- * selector reads (`xpath.ts`): the values of `getAttribute()`, so that
+ * selector reads (`strategies/xpath.ts`): the values of `getAttribute()`, so that
  * `//*[@text="Email"]` finds the element whose `getAttribute('text')` is
  * `Email`. Measured on 2027-01-01 against the page source of UiAutomator2
  * and XCUITest for three screens of the demo app:
@@ -200,7 +200,7 @@ export function getXmlAttributes (
 ): Record<string, string | undefined> {
     const session = { device: { screenSize: screen } } as Session
     const read = (attributes: Record<string, Attribute>, name: string) => attributes[name].read(node, session) ?? undefined
-    if (platform === 'android') {
+    if (platform === ANDROID) {
         const android = (name: string) => read(ANDROID_ATTRIBUTES, name)
         return {
             index: String(index),
@@ -254,7 +254,7 @@ function iosName (name: string) {
 }
 
 function platformName (session: Session) {
-    return session.device.platform === 'android' ? 'Android' : 'iOS'
+    return session.device.platform === ANDROID ? 'Android' : 'iOS'
 }
 
 /**
@@ -263,7 +263,7 @@ function platformName (session: Session) {
  *         looks at the screen, as Appium fails before it reads the element
  */
 export function getAttributeDefinition (session: Session, name: string): Attribute {
-    const android = session.device.platform === 'android'
+    const android = session.device.platform === ANDROID
     const key = android ? ANDROID_ALIASES[name] ?? name : iosName(name)
     const attributes = android ? ANDROID_ATTRIBUTES : IOS_ATTRIBUTES
     if (Object.hasOwn(attributes, key)) {

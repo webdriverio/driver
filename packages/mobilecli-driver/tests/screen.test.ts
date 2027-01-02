@@ -1,7 +1,7 @@
 import path from 'node:path'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
-import { NOT_IN_TREE_HINT, STILL_SCREEN_TIMEOUT, STILL_SCREEN_WINDOW, getCenter, waitForActionable, waitForInView, waitForStillScreen, waitForVisible } from '../src/screen.js'
+import { NOT_IN_TREE_HINT, STILL_SCREEN_TIMEOUT, STILL_SCREEN_WINDOW, getCenter, waitForActionable, waitForInView, waitForStillScreen, waitForVisible } from '../src/screen/index.js'
 import { ANDROID_DEVICE, IOS_DEVICE, mockServer } from './__fixtures__/server.js'
 import { ANDROID_TREE, IOS_TREE } from './__fixtures__/trees.js'
 import { NO_WAIT, createSession, findElementId, getMethods, mockScreen } from './__fixtures__/session.js'

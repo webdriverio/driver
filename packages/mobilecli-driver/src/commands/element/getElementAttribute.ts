@@ -1,5 +1,5 @@
 import { checkAttributeSupport, getAttributeDefinition } from '../../attributes.js'
-import { readNode } from '../../screen.js'
+import { readNode } from '../../screen/index.js'
 import type { Session } from '../../types.js'
 
 /**
