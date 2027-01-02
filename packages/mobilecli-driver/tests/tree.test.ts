@@ -14,7 +14,9 @@ describe('isSupportedStrategy', () => {
         expect(isSupportedStrategy('class name')).toBe(true)
         expect(isSupportedStrategy('xpath')).toBe(true)
         expect(isSupportedStrategy('css selector')).toBe(false)
-        expect(isSupportedStrategy('-ios predicate string')).toBe(false)
+        expect(isSupportedStrategy('-android uiautomator')).toBe(true)
+        expect(isSupportedStrategy('-ios predicate string')).toBe(true)
+        expect(isSupportedStrategy('-ios class chain')).toBe(false)
     })
 })
 
@@ -58,7 +60,13 @@ describe('toTreeSelector', () => {
     })
 
     it('does not take other strategies', () => {
-        expect(toTreeSelector('-ios predicate string', 'label == "Login"', 'ios')).toBeUndefined()
+        expect(toTreeSelector('-ios class chain', '**/XCUIElementTypeButton', 'ios')).toBeUndefined()
+    })
+
+    it('takes a strategy of one platform only on that platform', () => {
+        expect(toTreeSelector('-ios predicate string', 'label == "Login"', 'ios')).toEqual({ using: '-ios predicate string', value: 'label == "Login"' })
+        expect(toTreeSelector('-ios predicate string', 'label == "Login"', 'android')).toBeUndefined()
+        expect(toTreeSelector('-android uiautomator', 'new UiSelector().text("Login")', 'ios')).toBeUndefined()
     })
 })
 

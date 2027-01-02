@@ -1,0 +1,8458 @@
+{
+ "raw": {
+  "elementType": 0,
+  "frame": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "children": [
+   {
+    "elementType": 2,
+    "frame": [
+     0,
+     0,
+     402,
+     874
+    ],
+    "label": "wdiodemoapp",
+    "children": [
+     {
+      "elementType": 4,
+      "frame": [
+       0,
+       0,
+       402,
+       874
+      ],
+      "children": [
+       {
+        "elementType": 1,
+        "frame": [
+         0,
+         0,
+         402,
+         874
+        ],
+        "children": [
+         {
+          "elementType": 1,
+          "frame": [
+           0,
+           0,
+           402,
+           874
+          ],
+          "children": [
+           {
+            "elementType": 1,
+            "frame": [
+             0,
+             0,
+             402,
+             874
+            ],
+            "children": [
+             {
+              "elementType": 1,
+              "frame": [
+               0,
+               0,
+               402,
+               874
+              ],
+              "children": [
+               {
+                "elementType": 1,
+                "frame": [
+                 0,
+                 0,
+                 402,
+                 874
+                ],
+                "children": [
+                 {
+                  "elementType": 1,
+                  "frame": [
+                   0,
+                   0,
+                   402,
+                   874
+                  ],
+                  "children": [
+                   {
+                    "elementType": 1,
+                    "frame": [
+                     0,
+                     0,
+                     402,
+                     874
+                    ],
+                    "children": [
+                     {
+                      "elementType": 1,
+                      "frame": [
+                       0,
+                       0,
+                       402,
+                       874
+                      ],
+                      "children": [
+                       {
+                        "elementType": 1,
+                        "frame": [
+                         0,
+                         0,
+                         402,
+                         874
+                        ],
+                        "children": [
+                         {
+                          "elementType": 1,
+                          "frame": [
+                           0,
+                           0,
+                           402,
+                           874
+                          ],
+                          "children": [
+                           {
+                            "elementType": 1,
+                            "frame": [
+                             0,
+                             0,
+                             402,
+                             874
+                            ],
+                            "children": [
+                             {
+                              "elementType": 1,
+                              "frame": [
+                               0,
+                               0,
+                               402,
+                               874
+                              ],
+                              "children": [
+                               {
+                                "elementType": 1,
+                                "frame": [
+                                 0,
+                                 0,
+                                 402,
+                                 874
+                                ],
+                                "children": [
+                                 {
+                                  "elementType": 1,
+                                  "frame": [
+                                   0,
+                                   0,
+                                   402,
+                                   874
+                                  ],
+                                  "children": [
+                                   {
+                                    "elementType": 1,
+                                    "frame": [
+                                     0,
+                                     0,
+                                     402,
+                                     784
+                                    ],
+                                    "children": [
+                                     {
+                                      "elementType": 1,
+                                      "frame": [
+                                       0,
+                                       0,
+                                       402,
+                                       784
+                                      ],
+                                      "children": [
+                                       {
+                                        "elementType": 1,
+                                        "frame": [
+                                         0,
+                                         0,
+                                         402,
+                                         784
+                                        ],
+                                        "children": [
+                                         {
+                                          "elementType": 1,
+                                          "frame": [
+                                           0,
+                                           0,
+                                           402,
+                                           784
+                                          ],
+                                          "children": [
+                                           {
+                                            "elementType": 1,
+                                            "frame": [
+                                             0,
+                                             0,
+                                             402,
+                                             784
+                                            ],
+                                            "children": [
+                                             {
+                                              "elementType": 1,
+                                              "frame": [
+                                               0,
+                                               0,
+                                               402,
+                                               784
+                                              ],
+                                              "children": [
+                                               {
+                                                "elementType": 1,
+                                                "frame": [
+                                                 0,
+                                                 0,
+                                                 402,
+                                                 784
+                                                ],
+                                                "identifier": "Login-screen",
+                                                "children": [
+                                                 {
+                                                  "elementType": 46,
+                                                  "frame": [
+                                                   0,
+                                                   0,
+                                                   402,
+                                                   784
+                                                  ],
+                                                  "children": [
+                                                   {
+                                                    "elementType": 1,
+                                                    "frame": [
+                                                     0,
+                                                     0,
+                                                     402,
+                                                     579
+                                                    ],
+                                                    "children": [
+                                                     {
+                                                      "elementType": 1,
+                                                      "frame": [
+                                                       0,
+                                                       0,
+                                                       402,
+                                                       579
+                                                      ],
+                                                      "children": [
+                                                       {
+                                                        "elementType": 48,
+                                                        "frame": [
+                                                         77.66666793823242,
+                                                         57,
+                                                         247,
+                                                         36
+                                                        ],
+                                                        "label": "Login / Sign up Form",
+                                                        "children": [
+                                                         {
+                                                          "elementType": 48,
+                                                          "frame": [
+                                                           77.66666793823242,
+                                                           57,
+                                                           247,
+                                                           36
+                                                          ],
+                                                          "label": "Login / Sign up Form"
+                                                         }
+                                                        ]
+                                                       },
+                                                       {
+                                                        "elementType": 1,
+                                                        "frame": [
+                                                         103.33333587646484,
+                                                         150,
+                                                         87.33333587646484,
+                                                         40
+                                                        ],
+                                                        "identifier": "button-login-container",
+                                                        "children": [
+                                                         {
+                                                          "elementType": 48,
+                                                          "frame": [
+                                                           118.33333587646484,
+                                                           155.66666650772095,
+                                                           57.333335876464844,
+                                                           28.666656494140625
+                                                          ],
+                                                          "label": "Login",
+                                                          "children": [
+                                                           {
+                                                            "elementType": 48,
+                                                            "frame": [
+                                                             118.33333587646484,
+                                                             155.66666650772095,
+                                                             57.333335876464844,
+                                                             28.666656494140625
+                                                            ],
+                                                            "label": "Login"
+                                                           }
+                                                          ]
+                                                         }
+                                                        ]
+                                                       },
+                                                       {
+                                                        "elementType": 1,
+                                                        "frame": [
+                                                         190.6666717529297,
+                                                         150,
+                                                         107.99998474121094,
+                                                         40
+                                                        ],
+                                                        "identifier": "button-sign-up-container",
+                                                        "children": [
+                                                         {
+                                                          "elementType": 48,
+                                                          "frame": [
+                                                           205.6666717529297,
+                                                           155.66666650772095,
+                                                           77.99998474121094,
+                                                           28.666656494140625
+                                                          ],
+                                                          "label": "Sign up",
+                                                          "children": [
+                                                           {
+                                                            "elementType": 48,
+                                                            "frame": [
+                                                             205.6666717529297,
+                                                             155.66666650772095,
+                                                             77.99998474121094,
+                                                             28.666656494140625
+                                                            ],
+                                                            "label": "Sign up"
+                                                           }
+                                                          ]
+                                                         }
+                                                        ]
+                                                       },
+                                                       {
+                                                        "elementType": 1,
+                                                        "frame": [
+                                                         73,
+                                                         195,
+                                                         70,
+                                                         70
+                                                        ]
+                                                       },
+                                                       {
+                                                        "elementType": 1,
+                                                        "frame": [
+                                                         15,
+                                                         210,
+                                                         372,
+                                                         369
+                                                        ]
+                                                       },
+                                                       {
+                                                        "elementType": 1,
+                                                        "frame": [
+                                                         30,
+                                                         247,
+                                                         342,
+                                                         49
+                                                        ],
+                                                        "children": [
+                                                         {
+                                                          "elementType": 48,
+                                                          "frame": [
+                                                           30,
+                                                           258.33333349227905,
+                                                           25,
+                                                           25
+                                                          ],
+                                                          "label": "󰇰",
+                                                          "children": [
+                                                           {
+                                                            "elementType": 48,
+                                                            "frame": [
+                                                             30,
+                                                             258.33333349227905,
+                                                             25,
+                                                             25
+                                                            ],
+                                                            "label": "󰇰"
+                                                           }
+                                                          ]
+                                                         },
+                                                         {
+                                                          "elementType": 1,
+                                                          "frame": [
+                                                           69,
+                                                           251,
+                                                           303,
+                                                           40
+                                                          ],
+                                                          "children": [
+                                                           {
+                                                            "elementType": 49,
+                                                            "frame": [
+                                                             69,
+                                                             251,
+                                                             303,
+                                                             40
+                                                            ],
+                                                            "identifier": "input-email",
+                                                            "placeholderValue": "Email"
+                                                           }
+                                                          ]
+                                                         }
+                                                        ]
+                                                       },
+                                                       {
+                                                        "elementType": 48,
+                                                        "frame": [
+                                                         35,
+                                                         301,
+                                                         332,
+                                                         14.333343505859375
+                                                        ],
+                                                        "children": [
+                                                         {
+                                                          "elementType": 48,
+                                                          "frame": [
+                                                           35,
+                                                           301,
+                                                           332,
+                                                           14.333343505859375
+                                                          ]
+                                                         }
+                                                        ]
+                                                       },
+                                                       {
+                                                        "elementType": 1,
+                                                        "frame": [
+                                                         30,
+                                                         336.33333587646484,
+                                                         342,
+                                                         49
+                                                        ],
+                                                        "children": [
+                                                         {
+                                                          "elementType": 48,
+                                                          "frame": [
+                                                           30,
+                                                           347.6666693687439,
+                                                           25,
+                                                           25
+                                                          ],
+                                                          "label": "󰍁",
+                                                          "children": [
+                                                           {
+                                                            "elementType": 48,
+                                                            "frame": [
+                                                             30,
+                                                             347.6666693687439,
+                                                             25,
+                                                             25
+                                                            ],
+                                                            "label": "󰍁"
+                                                           }
+                                                          ]
+                                                         },
+                                                         {
+                                                          "elementType": 1,
+                                                          "frame": [
+                                                           69,
+                                                           340.33333587646484,
+                                                           303,
+                                                           40
+                                                          ],
+                                                          "children": [
+                                                           {
+                                                            "elementType": 50,
+                                                            "frame": [
+                                                             69,
+                                                             340.33333587646484,
+                                                             303,
+                                                             40
+                                                            ],
+                                                            "identifier": "input-password",
+                                                            "placeholderValue": "Password"
+                                                           }
+                                                          ]
+                                                         }
+                                                        ]
+                                                       },
+                                                       {
+                                                        "elementType": 48,
+                                                        "frame": [
+                                                         35,
+                                                         390.33333587646484,
+                                                         332,
+                                                         14.33331298828125
+                                                        ],
+                                                        "children": [
+                                                         {
+                                                          "elementType": 48,
+                                                          "frame": [
+                                                           35,
+                                                           390.33333587646484,
+                                                           332,
+                                                           14.33331298828125
+                                                          ]
+                                                         }
+                                                        ]
+                                                       },
+                                                       {
+                                                        "elementType": 48,
+                                                        "frame": [
+                                                         20,
+                                                         409.6666717529297,
+                                                         362,
+                                                         50.333343505859375
+                                                        ],
+                                                        "label": "When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.",
+                                                        "children": [
+                                                         {
+                                                          "elementType": 48,
+                                                          "frame": [
+                                                           20,
+                                                           409.6666717529297,
+                                                           362,
+                                                           50.333343505859375
+                                                          ],
+                                                          "label": "When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login."
+                                                         }
+                                                        ]
+                                                       },
+                                                       {
+                                                        "elementType": 1,
+                                                        "frame": [
+                                                         101,
+                                                         492,
+                                                         200,
+                                                         50
+                                                        ],
+                                                        "identifier": "button-LOGIN",
+                                                        "children": [
+                                                         {
+                                                          "elementType": 48,
+                                                          "frame": [
+                                                           177,
+                                                           507.3333330154419,
+                                                           47.66667175292969,
+                                                           19.333343505859375
+                                                          ],
+                                                          "label": "LOGIN",
+                                                          "children": [
+                                                           {
+                                                            "elementType": 48,
+                                                            "frame": [
+                                                             177,
+                                                             507.3333330154419,
+                                                             47.66667175292969,
+                                                             19.333343505859375
+                                                            ],
+                                                            "label": "LOGIN"
+                                                           }
+                                                          ]
+                                                         }
+                                                        ]
+                                                       }
+                                                      ]
+                                                     }
+                                                    ]
+                                                   },
+                                                   {
+                                                    "elementType": 1,
+                                                    "frame": [
+                                                     369,
+                                                     62,
+                                                     30,
+                                                     722
+                                                    ],
+                                                    "label": "Vertical scroll bar, 1 page",
+                                                    "value": "0%",
+                                                    "children": [
+                                                     {
+                                                      "elementType": 1,
+                                                      "frame": [
+                                                       396,
+                                                       270,
+                                                       3,
+                                                       511
+                                                      ]
+                                                     }
+                                                    ]
+                                                   },
+                                                   {
+                                                    "elementType": 1,
+                                                    "frame": [
+                                                     0,
+                                                     751,
+                                                     402,
+                                                     30
+                                                    ],
+                                                    "label": "Horizontal scroll bar, 1 page",
+                                                    "value": "0%",
+                                                    "children": [
+                                                     {
+                                                      "elementType": 1,
+                                                      "frame": [
+                                                       3,
+                                                       778,
+                                                       396,
+                                                       3
+                                                      ]
+                                                     }
+                                                    ]
+                                                   },
+                                                   {
+                                                    "elementType": 1,
+                                                    "frame": [
+                                                     369,
+                                                     62,
+                                                     30,
+                                                     722
+                                                    ],
+                                                    "label": "Vertical scroll bar, 1 page",
+                                                    "value": "0%",
+                                                    "children": [
+                                                     {
+                                                      "elementType": 1,
+                                                      "frame": [
+                                                       396,
+                                                       270,
+                                                       3,
+                                                       511
+                                                      ]
+                                                     }
+                                                    ]
+                                                   },
+                                                   {
+                                                    "elementType": 1,
+                                                    "frame": [
+                                                     0,
+                                                     751,
+                                                     402,
+                                                     30
+                                                    ],
+                                                    "label": "Horizontal scroll bar, 1 page",
+                                                    "value": "0%",
+                                                    "children": [
+                                                     {
+                                                      "elementType": 1,
+                                                      "frame": [
+                                                       3,
+                                                       778,
+                                                       396,
+                                                       3
+                                                      ]
+                                                     }
+                                                    ]
+                                                   }
+                                                  ]
+                                                 }
+                                                ]
+                                               }
+                                              ]
+                                             }
+                                            ]
+                                           }
+                                          ]
+                                         }
+                                        ]
+                                       },
+                                       {
+                                        "elementType": 24,
+                                        "frame": [
+                                         0,
+                                         0,
+                                         402,
+                                         784
+                                        ],
+                                        "identifier": "Toolbar",
+                                        "label": "Toolbar",
+                                        "children": [
+                                         {
+                                          "elementType": 1,
+                                          "frame": [
+                                           0,
+                                           0,
+                                           402,
+                                           784
+                                          ]
+                                         }
+                                        ]
+                                       }
+                                      ]
+                                     }
+                                    ]
+                                   },
+                                   {
+                                    "elementType": 1,
+                                    "frame": [
+                                     0,
+                                     784,
+                                     402,
+                                     90
+                                    ]
+                                   },
+                                   {
+                                    "elementType": 9,
+                                    "frame": [
+                                     0,
+                                     796,
+                                     57.33333206176758,
+                                     42
+                                    ],
+                                    "label": "Home"
+                                   },
+                                   {
+                                    "elementType": 9,
+                                    "frame": [
+                                     57.33333206176758,
+                                     796,
+                                     57.66666793823242,
+                                     42
+                                    ],
+                                    "label": "Webview"
+                                   },
+                                   {
+                                    "elementType": 9,
+                                    "frame": [
+                                     115,
+                                     796,
+                                     57.33332824707031,
+                                     42
+                                    ],
+                                    "label": "Login",
+                                    "selected": true
+                                   },
+                                   {
+                                    "elementType": 9,
+                                    "frame": [
+                                     172.3333282470703,
+                                     796,
+                                     57.333343505859375,
+                                     42
+                                    ],
+                                    "label": "Forms"
+                                   },
+                                   {
+                                    "elementType": 9,
+                                    "frame": [
+                                     229.6666717529297,
+                                     796,
+                                     57.33332824707031,
+                                     42
+                                    ],
+                                    "label": "Swipe"
+                                   },
+                                   {
+                                    "elementType": 9,
+                                    "frame": [
+                                     287,
+                                     796,
+                                     57.666656494140625,
+                                     42
+                                    ],
+                                    "label": "Drag"
+                                   },
+                                   {
+                                    "elementType": 9,
+                                    "frame": [
+                                     344.6666564941406,
+                                     796,
+                                     57.333343505859375,
+                                     42
+                                    ],
+                                    "label": "Menu"
+                                   }
+                                  ]
+                                 }
+                                ]
+                               }
+                              ]
+                             }
+                            ]
+                           }
+                          ]
+                         },
+                         {
+                          "elementType": 24,
+                          "frame": [
+                           0,
+                           0,
+                           402,
+                           874
+                          ],
+                          "identifier": "Toolbar",
+                          "label": "Toolbar",
+                          "children": [
+                           {
+                            "elementType": 1,
+                            "frame": [
+                             0,
+                             0,
+                             402,
+                             874
+                            ]
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "expected": [
+  [
+   "name == \"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name <> \"Login\"",
+   68,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name ==[c] \"LOGIN\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name ==[cd] \"LOGIN\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name BEGINSWITH \"Log\"",
+   6,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "name BEGINSWITH[c] \"LOG\"",
+   8,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "name ENDSWITH \"gin\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name CONTAINS \"ogi\"",
+   9,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "Other|button-login-container|103,150,88,40"
+   ]
+  ],
+  [
+   "name CONTAINS[d] \"ogi\"",
+   9,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "Other|button-login-container|103,150,88,40"
+   ]
+  ],
+  [
+   "name Contains[C] \"OGI\"",
+   12,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "Other|button-login-container|103,150,88,40"
+   ]
+  ],
+  [
+   "name LIKE \"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name LIKE \"?ogin\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name LIKE[c] \"*OGI*\"",
+   12,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "Other|button-login-container|103,150,88,40"
+   ]
+  ],
+  [
+   "name like[cd] \"LOG*\"",
+   8,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "name MATCHES \"ogi\"",
+   0,
+   []
+  ],
+  [
+   "name MATCHES \"[A-Za-z]+\"",
+   14,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "name matches \"\\\\w+\"",
+   14,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "name < \"Login\"",
+   6,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Drag|287,796,58,42",
+    "Other|Horizontal scroll bar, 1 page|0,751,402,30"
+   ]
+  ],
+  [
+   "name >= \"Login\"",
+   26,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "name =< \"Login\"",
+   9,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Drag|287,796,58,42"
+   ]
+  ],
+  [
+   "name IN {\"Login\", \"nope\"}",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name IN[c] {\"LOGIN\"}",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "\"LoginLogin\" CONTAINS name",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "wdName == \"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "NOT name == \"Login\"",
+   68,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name==\"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "  name   ==   \"Login\"  ",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "((name == \"Login\"))",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name != \"input-email\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name ==[c] \"INPUT-EMAIL\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "name == \"INPUT-EMAIL\"",
+   0,
+   []
+  ],
+  [
+   "name !=[c] \"INPUT-EMAIL\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name beginswith \"inp\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "name ENDSWITH \"ail\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "name endswith[c] \"AIL\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "name CONTAINS[cd] \"NPU\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "name Contains[C] \"NPU\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "name LIKE \"*npu*\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "name LIKE \"inp*\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "name like[cd] \"INP*\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "name MATCHES \".*npu.*\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "name MATCHES[c] \".*NPU.*\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "name <= \"input-email\"",
+   26,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "name =< \"input-email\"",
+   26,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "name => \"input-email\"",
+   7,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "StaticText|󰇰|30,258,25,26",
+    "StaticText|󰍁|30,347,25,26",
+    "StaticText|󰇰|30,258,25,26"
+   ]
+  ],
+  [
+   "name in {\"INPUT-EMAIL\", \"input-email\"}",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "name IN[c] {\"INPUT-EMAIL\"}",
+   0,
+   []
+  ],
+  [
+   "\"input-emailinput-email\" CONTAINS name",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "NOT name == \"input-email\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name==\"input-email\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "(name == \"input-email\")",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "((name == \"input-email\"))",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "name != \"button-LOGIN\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name <> \"button-LOGIN\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name ==[c] \"BUTTON-LOGIN\"",
+   1,
+   [
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name !=[c] \"BUTTON-LOGIN\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name beginswith \"but\"",
+   3,
+   [
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name CONTAINS \"utt\"",
+   5,
+   [
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name CONTAINS[c] \"UTT\"",
+   5,
+   [
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name contains \"utt\"",
+   5,
+   [
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name Contains[C] \"UTT\"",
+   5,
+   [
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name LIKE \"*utt*\"",
+   5,
+   [
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name LIKE[c] \"*UTT*\"",
+   5,
+   [
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name MATCHES \"button-LOGIN\"",
+   1,
+   [
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name MATCHES \"utt\"",
+   0,
+   []
+  ],
+  [
+   "name MATCHES \"^but.*$\"",
+   3,
+   [
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name > \"button-LOGIN\"",
+   9,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "StaticText|󰇰|30,258,25,26"
+   ]
+  ],
+  [
+   "name <= \"button-LOGIN\"",
+   23,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "name =< \"button-LOGIN\"",
+   23,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "name IN {'button-LOGIN'}",
+   1,
+   [
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "\"button-LOGIN\" == name",
+   1,
+   [
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "\"button-LOGIN\" IN {name, \"x\"}",
+   0,
+   []
+  ],
+  [
+   "wdName == \"button-LOGIN\"",
+   1,
+   [
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "NOT (name CONTAINS \"utt\")",
+   66,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name==\"button-LOGIN\"",
+   1,
+   [
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "(name == \"button-LOGIN\")",
+   1,
+   [
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name = \"Home\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name == 'Home'",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name ==[cd] \"HOME\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name BEGINSWITH[c] \"HOM\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name beginswith \"Hom\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name ENDSWITH[cd] \"OME\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name CONTAINS[c] \"OME\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "name contains \"ome\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "name LIKE \"Home\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name LIKE \"*ome*\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "name LIKE[c] \"*OME*\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "name LIKE \"ome\"",
+   0,
+   []
+  ],
+  [
+   "name MATCHES \"Home\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name MATCHES \"^Hom.*$\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name > \"Home\"",
+   29,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "name >= \"Home\"",
+   30,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "name =< \"Home\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Drag|287,796,58,42"
+   ]
+  ],
+  [
+   "name IN {'Home'}",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name in {\"HOME\", \"Home\"}",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "\"Home\" == name",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "wdName == \"Home\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "NOT (name CONTAINS \"ome\")",
+   68,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "  name   ==   \"Home\"  ",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "(name == \"Home\")",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "name != nil",
+   32,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "name == NULL",
+   39,
+   [
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name != null",
+   32,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "name == \"\"",
+   0,
+   []
+  ],
+  [
+   "name LIKE \"*\"",
+   32,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "name LIKE nil",
+   0,
+   []
+  ],
+  [
+   "name.length >= 5 AND name.length < 8",
+   12,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "name.lowercaseString == \"login\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name.capitalizedString == \"Login\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name.foo == 1",
+   0,
+   []
+  ],
+  [
+   "name == true",
+   0,
+   []
+  ],
+  [
+   "name == label",
+   65,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name CONTAINS name",
+   32,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "name BEGINSWITH label",
+   26,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "name == uppercase(\"login\")",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "name MATCHES \"(?i)login\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name MATCHES \"(?s).*\"",
+   32,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "name MATCHES \".*\\\\bLogin\\\\b.*\"",
+   6,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "ALL name == \"Login\"",
+   0,
+   []
+  ],
+  [
+   "name[FIRST] == \"L\"",
+   0,
+   []
+  ],
+  [
+   "label == \"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label != \"Login\"",
+   68,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label <> \"Login\"",
+   68,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label ==[cd] \"LOGIN\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label == \"LOGIN\"",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "label BEGINSWITH \"Log\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label ENDSWITH \"gin\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label CONTAINS \"ogi\"",
+   7,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "label CONTAINS[cd] \"OGI\"",
+   9,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "label CONTAINS[d] \"ogi\"",
+   7,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "label LIKE \"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label LIKE \"*ogi*\"",
+   7,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "label LIKE \"?ogin\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label like[cd] \"LOG*\"",
+   7,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label MATCHES[c] \".*OGI.*\"",
+   9,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "label MATCHES \"[A-Za-z]+\"",
+   14,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "label < \"Login\"",
+   8,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Drag|287,796,58,42",
+    "Other|Horizontal scroll bar, 1 page|0,751,402,30"
+   ]
+  ],
+  [
+   "label > \"Login\"",
+   17,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Webview|57,796,58,42",
+    "Button|Swipe|229,796,58,42"
+   ]
+  ],
+  [
+   "label >= \"Login\"",
+   20,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "label IN {\"Login\", \"nope\"}",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label IN[c] {\"LOGIN\"}",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "\"Login\" == label",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "\"LoginLogin\" CONTAINS label",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "NOT label == \"Login\"",
+   68,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "!(label == \"Login\")",
+   68,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label==\"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "((label == \"Login\"))",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label <> \"LOGIN\"",
+   69,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label BEGINSWITH \"LOG\"",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "label beginswith \"LOG\"",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "label CONTAINS[d] \"OGI\"",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "label contains \"OGI\"",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "label LIKE \"*OGI*\"",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "label LIKE \"OGI\"",
+   0,
+   []
+  ],
+  [
+   "label < \"LOGIN\"",
+   6,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Drag|287,796,58,42",
+    "Other|Horizontal scroll bar, 1 page|0,751,402,30"
+   ]
+  ],
+  [
+   "label > \"LOGIN\"",
+   20,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "label =< \"LOGIN\"",
+   8,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Drag|287,796,58,42",
+    "Other|Horizontal scroll bar, 1 page|0,751,402,30"
+   ]
+  ],
+  [
+   "label => \"LOGIN\"",
+   22,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "label IN {'LOGIN'}",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "\"LOGINLOGIN\" CONTAINS label",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "NOT label == \"LOGIN\"",
+   69,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "NOT (label CONTAINS \"OGI\")",
+   69,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label==\"LOGIN\"",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "((label == \"LOGIN\"))",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "label == \"Email\"",
+   0,
+   []
+  ],
+  [
+   "label != \"Email\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label ==[c] \"EMAIL\"",
+   0,
+   []
+  ],
+  [
+   "label !=[c] \"EMAIL\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label BEGINSWITH[c] \"EMA\"",
+   0,
+   []
+  ],
+  [
+   "label CONTAINS \"mai\"",
+   0,
+   []
+  ],
+  [
+   "label Contains[C] \"MAI\"",
+   0,
+   []
+  ],
+  [
+   "label LIKE[c] \"*MAI*\"",
+   0,
+   []
+  ],
+  [
+   "label MATCHES \"mai\"",
+   0,
+   []
+  ],
+  [
+   "label <= \"Email\"",
+   3,
+   [
+    "Button|Drag|287,796,58,42",
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "label => \"Email\"",
+   25,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "label IN {'Email'}",
+   0,
+   []
+  ],
+  [
+   "\"Email\" IN {label, \"x\"}",
+   0,
+   []
+  ],
+  [
+   "NOT label == \"Email\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label==\"Email\"",
+   0,
+   []
+  ],
+  [
+   "label = \"Home\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "label != \"Home\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label ==[c] \"HOME\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "label ==[cd] \"HOME\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "label !=[c] \"HOME\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label beginswith \"Hom\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "label endswith[c] \"OME\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "label CONTAINS[c] \"OME\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "label CONTAINS[cd] \"OME\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "label Contains[C] \"OME\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "label LIKE \"Home\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "label LIKE \"Hom*\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "label LIKE \"ome\"",
+   0,
+   []
+  ],
+  [
+   "label MATCHES \".*ome.*\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "label MATCHES \"^Hom.*$\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "label MATCHES[c] \".*OME.*\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "label <= \"Home\"",
+   5,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Drag|287,796,58,42",
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "label >= \"Home\"",
+   24,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "label => \"Home\"",
+   24,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "label in {\"HOME\", \"Home\"}",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "\"HomeHome\" CONTAINS label",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "wdLabel == \"Home\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "NOT label == \"Home\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label==\"Home\"",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "  label   ==   \"Home\"  ",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "((label == \"Home\"))",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "label == NULL",
+   43,
+   [
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label == Nil",
+   43,
+   [
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label == \"\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "label != \"\"",
+   69,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label LIKE \"*\"",
+   28,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "label MATCHES \".*\"",
+   28,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "label LIKE nil",
+   0,
+   []
+  ],
+  [
+   "label.length > 5",
+   12,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Webview|57,796,58,42",
+    "Toolbar|Toolbar|0,0,402,784"
+   ]
+  ],
+  [
+   "label.length >= 5 AND label.length < 8",
+   12,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "label.length == nil",
+   43,
+   [
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "label.uppercaseString == \"LOGIN\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label.capitalizedString == \"Login\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label.integerValue == 0",
+   28,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "label.foo == 1",
+   0,
+   []
+  ],
+  [
+   "label == true",
+   0,
+   []
+  ],
+  [
+   "label != value",
+   14,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "label CONTAINS name",
+   26,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "lowercase(label) == \"login\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label == uppercase(\"login\")",
+   2,
+   [
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "label MATCHES \"(?i)login\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label MATCHES \"\\\\p{Lu}.*\"",
+   21,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "label MATCHES \"(?s).*\"",
+   28,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42"
+   ]
+  ],
+  [
+   "SELF.label == \"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "ALL label == \"Login\"",
+   0,
+   []
+  ],
+  [
+   "label[FIRST] == \"L\"",
+   0,
+   []
+  ],
+  [
+   "value = \"Email\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value != \"Email\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "value == 'Email'",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value == \"EMAIL\"",
+   0,
+   []
+  ],
+  [
+   "value BEGINSWITH[c] \"EMA\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value ENDSWITH \"ail\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value ENDSWITH[cd] \"AIL\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value CONTAINS[c] \"MAI\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value CONTAINS[cd] \"MAI\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value contains \"mai\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value LIKE \"*mai*\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value LIKE[c] \"*MAI*\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value like[cd] \"EMA*\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value MATCHES \"Email\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value MATCHES \"^Ema.*$\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value MATCHES[c] \".*MAI.*\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value MATCHES \".{5}\"",
+   5,
+   [
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30",
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value > \"Email\"",
+   15,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "value =< \"Email\"",
+   4,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Vertical scroll bar, 1 page|369,62,30,722",
+    "Other|Horizontal scroll bar, 1 page|0,751,402,30",
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value IN {\"Email\", \"nope\"}",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value IN {'Email'}",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value BETWEEN {\"A\", \"M\"}",
+   7,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "\"Email\" == value",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "!(value == \"Email\")",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "  value   ==   \"Email\"  ",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "((value == \"Email\"))",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value == \"Password\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value <> \"Password\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "value == 'Password'",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value ==[cd] \"PASSWORD\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value BEGINSWITH \"Pas\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value ENDSWITH \"ord\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value endswith[c] \"ORD\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value CONTAINS \"ass\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value CONTAINS[d] \"ass\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value contains \"ass\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value LIKE \"Password\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value LIKE \"?assword\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value like[cd] \"PAS*\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value MATCHES \".*ass.*\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value < \"Password\"",
+   10,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Vertical scroll bar, 1 page|369,62,30,722",
+    "Other|Horizontal scroll bar, 1 page|0,751,402,30",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "value > \"Password\"",
+   8,
+   [
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Sign up|205,155,79,30",
+    "StaticText|󰇰|30,258,25,26",
+    "StaticText|󰍁|30,347,25,26"
+   ]
+  ],
+  [
+   "value >= \"Password\"",
+   9,
+   [
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Sign up|205,155,79,30",
+    "StaticText|󰇰|30,258,25,26",
+    "StaticText|󰍁|30,347,25,26"
+   ]
+  ],
+  [
+   "value IN {\"Password\", \"nope\"}",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "\"PasswordPassword\" CONTAINS value",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "!(value == \"Password\")",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "NOT (value CONTAINS \"ass\")",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "  value   ==   \"Password\"  ",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "value == nil",
+   52,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "value == NIL",
+   52,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "value == Nil",
+   52,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "nil == value",
+   52,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "value CONTAINS \"\"",
+   0,
+   []
+  ],
+  [
+   "value LIKE \"*\"",
+   19,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Vertical scroll bar, 1 page|369,62,30,722",
+    "Other|Horizontal scroll bar, 1 page|0,751,402,30",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "value MATCHES \"\"",
+   0,
+   []
+  ],
+  [
+   "value.length > 5",
+   7,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Sign up|205,155,79,30"
+   ]
+  ],
+  [
+   "value.length BETWEEN {3, 6}",
+   5,
+   [
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30",
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value.lowercaseString == \"login\"",
+   4,
+   [
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "value.capitalizedString == \"Login\"",
+   4,
+   [
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20"
+   ]
+  ],
+  [
+   "value.boolValue == 1",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "value.description == \"Login\"",
+   2,
+   [
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "value == 0",
+   0,
+   []
+  ],
+  [
+   "value == name",
+   53,
+   [
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "value == label",
+   57,
+   [
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "value CONTAINS name",
+   14,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "uppercase(value) == \"LOGIN\"",
+   0,
+   []
+  ],
+  [
+   "value CONTAINS[c] uppercase(\"ogi\")",
+   8,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "value MATCHES \"[a-\"",
+   0,
+   []
+  ],
+  [
+   "value MATCHES \"Login|Home\"",
+   2,
+   [
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "value MATCHES \"\\\\d+\"",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "value MATCHES \"(?s).*\"",
+   19,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Vertical scroll bar, 1 page|369,62,30,722",
+    "Other|Horizontal scroll bar, 1 page|0,751,402,30",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "self.value == \"Login\"",
+   2,
+   [
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "NONE value == \"Login\"",
+   52,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "value.@count > 0",
+   0,
+   []
+  ],
+  [
+   "type == \"XCUIElementTypeButton\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "type != \"XCUIElementTypeButton\"",
+   64,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type ==[c] \"XCUIELEMENTTYPEBUTTON\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "type !=[c] \"XCUIELEMENTTYPEBUTTON\"",
+   64,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type BEGINSWITH[c] \"XCU\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type beginswith \"XCU\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type endswith[c] \"TON\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "type CONTAINS \"CUI\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type CONTAINS[cd] \"CUI\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type Contains[C] \"CUI\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type LIKE \"XCU*\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type LIKE[c] \"*CUI*\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type MATCHES \".*CUI.*\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type MATCHES \"CUI\"",
+   0,
+   []
+  ],
+  [
+   "type MATCHES[c] \".*CUI.*\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type matches \"\\\\w+\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type <= \"XCUIElementTypeButton\"",
+   8,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "type =< \"XCUIElementTypeButton\"",
+   8,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "type => \"XCUIElementTypeButton\"",
+   70,
+   [
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type in {\"XCUIELEMENTTYPEBUTTON\", \"XCUIElementTypeButton\"}",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "type IN[c] {\"XCUIELEMENTTYPEBUTTON\"}",
+   0,
+   []
+  ],
+  [
+   "\"XCUIElementTypeButton\" == type",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "wdType == \"XCUIElementTypeButton\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "  type   ==   \"XCUIElementTypeButton\"  ",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "(type == \"XCUIElementTypeButton\")",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "type = \"XCUIElementTypeStaticText\"",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "type != \"XCUIElementTypeStaticText\"",
+   53,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type == 'XCUIElementTypeStaticText'",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "type == \"XCUIELEMENTTYPESTATICTEXT\"",
+   0,
+   []
+  ],
+  [
+   "type ENDSWITH[cd] \"EXT\"",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "type LIKE \"XCUIElementTypeStaticText\"",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "type LIKE \"?CUIElementTypeStaticText\"",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "type > \"XCUIElementTypeStaticText\"",
+   4,
+   [
+    "Window||0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,784",
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "type <= \"XCUIElementTypeStaticText\"",
+   67,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type =< \"XCUIElementTypeStaticText\"",
+   67,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type IN {'XCUIElementTypeStaticText'}",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "\"XCUIElementTypeStaticText\" == type",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "\"XCUIElementTypeStaticText\" IN {type, \"x\"}",
+   0,
+   []
+  ],
+  [
+   "wdType == \"XCUIElementTypeStaticText\"",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "type==\"XCUIElementTypeStaticText\"",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "  type   ==   \"XCUIElementTypeStaticText\"  ",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "((type == \"XCUIElementTypeStaticText\"))",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "type == NULL",
+   0,
+   []
+  ],
+  [
+   "type == \"\"",
+   0,
+   []
+  ],
+  [
+   "type != \"\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type LIKE \"*\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type MATCHES \".*\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type LIKE nil",
+   0,
+   []
+  ],
+  [
+   "type.length > 5",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type.length >= 5 AND type.length < 8",
+   0,
+   []
+  ],
+  [
+   "type.capitalizedString == \"Login\"",
+   0,
+   []
+  ],
+  [
+   "type.integerValue == 0",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type.foo == 1",
+   0,
+   []
+  ],
+  [
+   "type == true",
+   0,
+   []
+  ],
+  [
+   "type != value",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type CONTAINS name",
+   2,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Toolbar|Toolbar|0,0,402,784"
+   ]
+  ],
+  [
+   "type == uppercase(\"login\")",
+   0,
+   []
+  ],
+  [
+   "type MATCHES \"(?i)login\"",
+   0,
+   []
+  ],
+  [
+   "type MATCHES \"\\\\p{Lu}.*\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type MATCHES \"(?s).*\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "ALL type == \"Login\"",
+   0,
+   []
+  ],
+  [
+   "type[FIRST] == \"L\"",
+   0,
+   []
+  ],
+  [
+   "placeholderValue = \"Email\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue != \"Email\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "placeholderValue == 'Email'",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue == \"EMAIL\"",
+   0,
+   []
+  ],
+  [
+   "placeholderValue BEGINSWITH[c] \"EMA\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue ENDSWITH \"ail\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue ENDSWITH[cd] \"AIL\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue CONTAINS[c] \"MAI\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue CONTAINS[cd] \"MAI\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue contains \"mai\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue LIKE \"*mai*\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue LIKE[c] \"*MAI*\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue like[cd] \"EMA*\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue MATCHES \"Email\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue MATCHES \"^Ema.*$\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue MATCHES[c] \".*MAI.*\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue MATCHES \".{5}\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue > \"Email\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue =< \"Email\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue IN {\"Email\", \"nope\"}",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue IN {'Email'}",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue BETWEEN {\"A\", \"M\"}",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "\"Email\" == placeholderValue",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "\"Email\" IN {placeholderValue, \"x\"}",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "!(placeholderValue == \"Email\")",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "  placeholderValue   ==   \"Email\"  ",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "((placeholderValue == \"Email\"))",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue == \"Password\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue <> \"Password\"",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "placeholderValue == 'Password'",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue ==[cd] \"PASSWORD\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue BEGINSWITH \"Pas\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue ENDSWITH \"ord\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue endswith[c] \"ORD\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue CONTAINS \"ass\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue CONTAINS[d] \"ass\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue contains \"ass\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue LIKE \"Password\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue LIKE \"?assword\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue like[cd] \"PAS*\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue MATCHES \".*ass.*\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue < \"Password\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue > \"Password\"",
+   0,
+   []
+  ],
+  [
+   "placeholderValue >= \"Password\"",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue IN {\"Password\", \"nope\"}",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "\"PasswordPassword\" CONTAINS placeholderValue",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "\"Password\" IN {placeholderValue, \"x\"}",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "!(placeholderValue == \"Password\")",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "NOT (placeholderValue CONTAINS \"ass\")",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "  placeholderValue   ==   \"Password\"  ",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue == nil",
+   69,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "placeholderValue == NIL",
+   69,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "placeholderValue == Nil",
+   69,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "nil == placeholderValue",
+   69,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "placeholderValue CONTAINS \"\"",
+   0,
+   []
+  ],
+  [
+   "placeholderValue LIKE \"*\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue MATCHES \"\"",
+   0,
+   []
+  ],
+  [
+   "placeholderValue.length > 5",
+   1,
+   [
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "placeholderValue.length BETWEEN {3, 6}",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "placeholderValue.lowercaseString == \"login\"",
+   0,
+   []
+  ],
+  [
+   "placeholderValue.boolValue == 1",
+   0,
+   []
+  ],
+  [
+   "placeholderValue == 0",
+   0,
+   []
+  ],
+  [
+   "placeholderValue == name",
+   39,
+   [
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "placeholderValue == label",
+   43,
+   [
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "uppercase(placeholderValue) == \"LOGIN\"",
+   0,
+   []
+  ],
+  [
+   "placeholderValue MATCHES \"[a-\"",
+   0,
+   []
+  ],
+  [
+   "placeholderValue MATCHES \"\\\\d+\"",
+   0,
+   []
+  ],
+  [
+   "placeholderValue MATCHES \"(?s).*\"",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "self.placeholderValue == \"Login\"",
+   0,
+   []
+  ],
+  [
+   "NONE placeholderValue == \"Login\"",
+   69,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "placeholderValue.@count > 0",
+   0,
+   []
+  ],
+  [
+   "enabled == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "enabled == true",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "enabled == FALSE",
+   0,
+   []
+  ],
+  [
+   "enabled == yes",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "enabled = 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "enabled == \"1\"",
+   0,
+   []
+  ],
+  [
+   "enabled > 0",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "enabled == 2",
+   0,
+   []
+  ],
+  [
+   "enabled != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "NOT enabled",
+   0,
+   []
+  ],
+  [
+   "enabled IN {1}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "enabled IN {true, false}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "1 == enabled",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "enabled CONTAINS \"1\"",
+   0,
+   []
+  ],
+  [
+   "enabled.boolValue == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "enabled.length == 1",
+   0,
+   []
+  ],
+  [
+   "wdEnabled == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "enabled == +1",
+   0,
+   []
+  ],
+  [
+   "visible == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "visible == false",
+   0,
+   []
+  ],
+  [
+   "visible == YES",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "visible == yes",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "visible == True",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "visible <> 0",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "visible == \"true\"",
+   0,
+   []
+  ],
+  [
+   "visible >= 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "visible == 1.0",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "visible != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "!visible == 1",
+   0,
+   []
+  ],
+  [
+   "visible IN {true, false}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "true == visible",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "visible.boolValue == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "visible.intValue == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "visible ==[c] 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "selected == 0",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "selected == TRUE",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "selected == YES",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "selected == NO",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "selected = 1",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "selected != 1",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "selected == \"YES\"",
+   0,
+   []
+  ],
+  [
+   "selected < 1",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "selected == 1.0",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "!selected",
+   0,
+   []
+  ],
+  [
+   "!selected == 1",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "selected BETWEEN {0, 1}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "selected == enabled",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "selected LIKE \"1\"",
+   0,
+   []
+  ],
+  [
+   "wdSelected == 1",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "selected ==[c] 1",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "selected == 01",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "focused == TRUE",
+   0,
+   []
+  ],
+  [
+   "focused == FALSE",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "focused == True",
+   0,
+   []
+  ],
+  [
+   "focused != 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "focused == 'false'",
+   0,
+   []
+  ],
+  [
+   "focused < 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "focused != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "focused",
+   0,
+   []
+  ],
+  [
+   "focused IN {1}",
+   0,
+   []
+  ],
+  [
+   "focused == enabled",
+   0,
+   []
+  ],
+  [
+   "focused.intValue == 1",
+   0,
+   []
+  ],
+  [
+   "focused == -1",
+   0,
+   []
+  ],
+  [
+   "accessible == 1",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "accessible == true",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "accessible == false",
+   53,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "accessible == YES",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "accessible == NO",
+   53,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "accessible == True",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "accessible <> 0",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "accessible > 0",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "accessible >= 1",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "accessible == 1.0",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "accessible == nil",
+   0,
+   []
+  ],
+  [
+   "NOT accessible == 1",
+   53,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "accessible IN {true, false}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "1 == accessible",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "true == accessible",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "accessible MATCHES \"1\"",
+   0,
+   []
+  ],
+  [
+   "accessible.intValue == 1",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "isWDAccessible == 1",
+   0,
+   []
+  ],
+  [
+   "hittable == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "hittable == TRUE",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "hittable == FALSE",
+   0,
+   []
+  ],
+  [
+   "hittable = 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "hittable == \"1\"",
+   0,
+   []
+  ],
+  [
+   "hittable == 2",
+   0,
+   []
+  ],
+  [
+   "NOT hittable",
+   0,
+   []
+  ],
+  [
+   "hittable IN {true, false}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "hittable BETWEEN {0, 1}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "hittable == enabled",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "hittable CONTAINS \"1\"",
+   0,
+   []
+  ],
+  [
+   "hittable.length == 1",
+   0,
+   []
+  ],
+  [
+   "hittable ==[c] 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "hittable == +1",
+   0,
+   []
+  ],
+  [
+   "hittable == 01",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "accessibilityContainer == true",
+   42,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "accessibilityContainer == false",
+   29,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "accessibilityContainer == FALSE",
+   29,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "accessibilityContainer == yes",
+   42,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "accessibilityContainer != 1",
+   29,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "accessibilityContainer == \"true\"",
+   0,
+   []
+  ],
+  [
+   "accessibilityContainer > 0",
+   42,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "accessibilityContainer >= 1",
+   42,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "accessibilityContainer != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "!accessibilityContainer == 1",
+   29,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42"
+   ]
+  ],
+  [
+   "accessibilityContainer IN {1}",
+   42,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "1 == accessibilityContainer",
+   42,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "true == accessibilityContainer",
+   42,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "accessibilityContainer.boolValue == 1",
+   42,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "wdAccessibilityContainer == 1",
+   42,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "accessibilityContainer ==[c] 1",
+   42,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement == 1",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement == 0",
+   53,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement == false",
+   53,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement == YES",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement == True",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement != 1",
+   53,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement <> 0",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement == \"YES\"",
+   0,
+   []
+  ],
+  [
+   "nativeAccessibilityElement >= 1",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement == 1.0",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "!nativeAccessibilityElement",
+   0,
+   []
+  ],
+  [
+   "NOT nativeAccessibilityElement == 1",
+   53,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement IN {true, false}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement BETWEEN {0, 1}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "true == nativeAccessibilityElement",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement LIKE \"1\"",
+   0,
+   []
+  ],
+  [
+   "nativeAccessibilityElement.intValue == 1",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "wdNativeAccessibilityElement == 1",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "nativeAccessibilityElement == 01",
+   18,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "index == 1",
+   7,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Other||0,784,402,90",
+    "Toolbar|Toolbar|0,0,402,784",
+    "Other|Vertical scroll bar, 1 page|369,62,30,722"
+   ]
+  ],
+  [
+   "index >= 100",
+   0,
+   []
+  ],
+  [
+   "index =< 100",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "index BETWEEN {0, 100}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "index BETWEEN {100, 0}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "index IN {0, 1, 2}",
+   57,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "index == 0.0",
+   47,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "index > 2 * 60",
+   0,
+   []
+  ],
+  [
+   "index < 500 - 100",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "index * 2 > 200",
+   0,
+   []
+  ],
+  [
+   "index > -1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "index != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "index == index",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "index > rect.x",
+   5,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42",
+    "Toolbar|Toolbar|0,0,402,784"
+   ]
+  ],
+  [
+   "index == YES",
+   7,
+   [
+    "Toolbar|Toolbar|0,0,402,874",
+    "Other||0,784,402,90",
+    "Toolbar|Toolbar|0,0,402,784",
+    "Other|Vertical scroll bar, 1 page|369,62,30,722"
+   ]
+  ],
+  [
+   "index.intValue > 100",
+   0,
+   []
+  ],
+  [
+   "index > 100 AND index < 300",
+   0,
+   []
+  ],
+  [
+   "rect.x == 0",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.x >= 100",
+   16,
+   [
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Swipe|229,796,58,42",
+    "Button|Drag|287,796,58,42"
+   ]
+  ],
+  [
+   "rect.x < 100",
+   55,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.x =< 100",
+   55,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.x BETWEEN {100, 0}",
+   55,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.x between {50, 400}",
+   24,
+   [
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Swipe|229,796,58,42"
+   ]
+  ],
+  [
+   "rect.x IN {0}",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.x == 0.0",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.x > 1e2",
+   16,
+   [
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Swipe|229,796,58,42",
+    "Button|Drag|287,796,58,42"
+   ]
+  ],
+  [
+   "rect.x < 500 - 100",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.x - 1 == 0",
+   0,
+   []
+  ],
+  [
+   "rect.x > -1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.x != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.x > \"100\"",
+   0,
+   []
+  ],
+  [
+   "rect.x > rect.x",
+   0,
+   []
+  ],
+  [
+   "rect.x.stringValue == \"0\"",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.x > 100 AND rect.x < 300",
+   13,
+   [
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Swipe|229,796,58,42",
+    "Button|Drag|287,796,58,42"
+   ]
+  ],
+  [
+   "NOT rect.x > 100",
+   55,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.y == 1",
+   0,
+   []
+  ],
+  [
+   "rect.y >= 100",
+   38,
+   [
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "rect.y <= 100",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.y =< 100",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.y BETWEEN {100, 0}",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.y BETWEEN {0}",
+   0,
+   []
+  ],
+  [
+   "rect.y between {50, 400}",
+   26,
+   [
+    "Other|Vertical scroll bar, 1 page|369,62,30,722",
+    "Other||396,270,3,511",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "Other|button-login-container|103,150,88,40"
+   ]
+  ],
+  [
+   "rect.y == \"0\"",
+   0,
+   []
+  ],
+  [
+   "rect.y == 0.0",
+   30,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.y == 0x1",
+   0,
+   []
+  ],
+  [
+   "rect.y < 500 - 100",
+   56,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.y > 240 / 2",
+   38,
+   [
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "rect.y > -1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.y != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.y CONTAINS \"1\"",
+   0,
+   []
+  ],
+  [
+   "rect.y > rect.x",
+   34,
+   [
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "rect.y < rect.width",
+   39,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "abs(rect.y) > 100",
+   0,
+   []
+  ],
+  [
+   "rect.y > 100 AND rect.y < 300",
+   14,
+   [
+    "Other||396,270,3,511",
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "Other||73,195,70,70"
+   ]
+  ],
+  [
+   "rect.y == 100.",
+   0,
+   []
+  ],
+  [
+   "rect.width != 0",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.width >= 100",
+   50,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.width =< 100",
+   21,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "rect.width BETWEEN {100, 0}",
+   21,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "rect.width BETWEEN {0, 50, 100}",
+   0,
+   []
+  ],
+  [
+   "rect.width between {50, 400}",
+   31,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "rect.width == '1'",
+   0,
+   []
+  ],
+  [
+   "rect.width == 1.5",
+   0,
+   []
+  ],
+  [
+   "rect.width < 500 - 100",
+   39,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "rect.width > 2 ** 7",
+   49,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.width > -1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.width >= -0.5",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.width != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.width LIKE \"1*\"",
+   0,
+   []
+  ],
+  [
+   "rect.width > rect.x",
+   51,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.width == true",
+   0,
+   []
+  ],
+  [
+   "sqrt(rect.width) > 10",
+   0,
+   []
+  ],
+  [
+   "rect.width > 100 AND rect.width < 300",
+   4,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "Other|button-sign-up-container|190,150,109,40",
+    "Other|button-LOGIN|101,492,200,50",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "rect.width == .5",
+   0,
+   []
+  ],
+  [
+   "rect.height > 100",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.height >= 100",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.height =< 100",
+   38,
+   [
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "rect.height => 100",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.height BETWEEN {100, 0}",
+   38,
+   [
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "rect.height between {50, 400}",
+   7,
+   [
+    "Other||0,784,402,90",
+    "Other||73,195,70,70",
+    "Other||15,210,372,369",
+    "Other||30,336,342,50"
+   ]
+  ],
+  [
+   "rect.height == 1.0",
+   0,
+   []
+  ],
+  [
+   "rect.height > 100 + 20",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.height < 500 - 100",
+   39,
+   [
+    "Other||0,784,402,90",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "rect.height + 10 > 50",
+   0,
+   []
+  ],
+  [
+   "rect.height > -1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.height == nil",
+   0,
+   []
+  ],
+  [
+   "rect.height != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.height MATCHES \"\\\\d+\"",
+   0,
+   []
+  ],
+  [
+   "rect.height > rect.x",
+   40,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.height == YES",
+   0,
+   []
+  ],
+  [
+   "100 < rect.height",
+   33,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect.height > 1,000",
+   0,
+   []
+  ],
+  [
+   "minValue >= 100",
+   0,
+   []
+  ],
+  [
+   "minValue =< 100",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "minValue BETWEEN {0, 100}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "minValue BETWEEN {100, 0}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "minValue IN {0, 1, 2}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "minValue == 0.0",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "minValue > 2 * 60",
+   0,
+   []
+  ],
+  [
+   "minValue < 500 - 100",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "minValue * 2 > 200",
+   0,
+   []
+  ],
+  [
+   "minValue > -1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "minValue != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "minValue == index",
+   47,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "minValue.intValue > 100",
+   0,
+   []
+  ],
+  [
+   "minValue > 100 AND minValue < 300",
+   0,
+   []
+  ],
+  [
+   "maxValue == 0",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "maxValue < 100",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "maxValue =< 100",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "maxValue BETWEEN {100, 0}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "maxValue IN {0}",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "maxValue == 0.0",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "maxValue > 1e2",
+   0,
+   []
+  ],
+  [
+   "maxValue < 500 - 100",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "maxValue - 1 == 0",
+   0,
+   []
+  ],
+  [
+   "maxValue > -1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "maxValue != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "maxValue > \"100\"",
+   0,
+   []
+  ],
+  [
+   "maxValue > rect.x",
+   0,
+   []
+  ],
+  [
+   "maxValue.stringValue == \"0\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "NOT maxValue > 100",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "rect == {0, 0}",
+   0,
+   []
+  ],
+  [
+   "frame.origin.x == 0",
+   0,
+   []
+  ],
+  [
+   "wdFrame != nil",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "uid != nil",
+   0,
+   []
+  ],
+  [
+   "traits == \"\"",
+   44,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "traits CONTAINS \"Button\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "traits CONTAINS \"StaticText\"",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ]
+  ],
+  [
+   "wdTraits CONTAINS \"Button\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "text == \"Login\"",
+   0,
+   []
+  ],
+  [
+   "wdValue == \"1\"",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "wdIndex == 0",
+   47,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "isEnabled == 1",
+   0,
+   []
+  ],
+  [
+   "children == nil",
+   0,
+   []
+  ],
+  [
+   "elementType == 48",
+   0,
+   []
+  ],
+  [
+   "self == nil",
+   0,
+   []
+  ],
+  [
+   "self.visible == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "type == \"XCUIElementTypeButton\" and name == \"Login\"",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "name == \"Login\" OR name == \"Home\"",
+   4,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name == \"Login\" || name == \"Home\"",
+   4,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "(name == \"Login\" OR name == \"Home\") AND type == \"XCUIElementTypeButton\"",
+   2,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "name == \"Login\" AND type == \"XCUIElementTypeStaticText\" OR name == \"Home\"",
+   3,
+   [
+    "Button|Home|0,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "NOT (name == \"Login\" AND type == \"XCUIElementTypeButton\")",
+   70,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "!!(name == \"Login\")",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "NOT(name == \"Login\" OR name == \"Home\") AND type == \"XCUIElementTypeButton\"",
+   5,
+   [
+    "Button|Webview|57,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Swipe|229,796,58,42",
+    "Button|Drag|287,796,58,42"
+   ]
+  ],
+  [
+   "type == \"XCUIElementTypeButton\" AND NOT (name IN {\"Login\", \"Home\"})",
+   5,
+   [
+    "Button|Webview|57,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Swipe|229,796,58,42",
+    "Button|Drag|287,796,58,42"
+   ]
+  ],
+  [
+   "type CONTAINS \"TextField\" AND visible == 1",
+   2,
+   [
+    "TextField|input-email|69,251,303,40",
+    "SecureTextField|input-password|69,340,303,41"
+   ]
+  ],
+  [
+   "type ENDSWITH \"TextField\" OR type ENDSWITH \"Button\"",
+   9,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "label CONTAINS[cd] \"form\" AND visible == true",
+   3,
+   [
+    "Button|Forms|172,796,58,42",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "name MATCHES \"^(input|button)-.*$\"",
+   5,
+   [
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "Other|button-LOGIN|101,492,200,50",
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value == nil OR value == \"\"",
+   52,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name != label",
+   6,
+   [
+    "Other|Login-screen|0,0,402,784",
+    "Other|button-login-container|103,150,88,40",
+    "Other|button-sign-up-container|190,150,109,40",
+    "Other|button-LOGIN|101,492,200,50"
+   ]
+  ],
+  [
+   "name == value",
+   53,
+   [
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "index > 2 AND type == \"XCUIElementTypeButton\"",
+   6,
+   [
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42",
+    "Button|Swipe|229,796,58,42"
+   ]
+  ],
+  [
+   "rect.y > 700 AND type == \"XCUIElementTypeButton\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "rect.width == rect.height",
+   1,
+   [
+    "Other||73,195,70,70"
+   ]
+  ],
+  [
+   "selected == 1 AND type == \"XCUIElementTypeButton\"",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "TRUEPREDICATE AND name == \"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "FALSEPREDICATE OR name == \"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "TRUEPREDICATE AND type == \"XCUIElementTypeButton\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "1 == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "\"a\" == \"a\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "true == true",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "\"a\" < \"b\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "2 > 1 AND type == \"XCUIElementTypeButton\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "name == \"\\u004cogin\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name == \"Log\" \"in\"",
+   0,
+   []
+  ],
+  [
+   "name ==",
+   0,
+   []
+  ],
+  [
+   " ",
+   0,
+   []
+  ],
+  [
+   "name === \"Login\"",
+   0,
+   []
+  ],
+  [
+   "name IS \"Login\"",
+   0,
+   []
+  ],
+  [
+   "name == \"Login\" | type == \"x\"",
+   0,
+   []
+  ],
+  [
+   "name == $VALUE",
+   0,
+   []
+  ],
+  [
+   "name CONTAINS[] \"Login\"",
+   0,
+   []
+  ],
+  [
+   "name CONTAINS[l] \"Login\"",
+   6,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "name CONTAINS [c] \"LOGIN\"",
+   12,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "Other|button-login-container|103,150,88,40"
+   ]
+  ],
+  [
+   "name CONTAINS[ c ] \"LOGIN\"",
+   12,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "Other|button-login-container|103,150,88,40"
+   ]
+  ],
+  [
+   "name ==[cd] \"LÖGIN\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name BEGINSWITH[cd] \"lóg\"",
+   8,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "name !CONTAINS \"Login\"",
+   0,
+   []
+  ],
+  [
+   "\"Log\" IN name",
+   6,
+   [
+    "Button|Login|115,796,58,42",
+    "Other|Login-screen|0,0,402,784",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ],
+  [
+   "name IN {\"Login\", 1, nil}",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name IN [\"Login\"]",
+   0,
+   []
+  ],
+  [
+   "{\"Login\"}.@count == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "CAST(value, \"NSNumber\") > 0",
+   0,
+   []
+  ],
+  [
+   "lowercase(\"LOGIN\") == \"login\"",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "abs(-1) == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "min({1, 2}) == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "sqrt(4) == 2",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "2 * 3 == 6",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "5 - 3 == 2",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "-1 < 0",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "1 + 2 * 3 == 7",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "TERNARY(1 == 1, 1, 0) == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ]
+  ],
+  [
+   "name == \"Login\" AND (label == \"Login\" OR (value == nil AND (enabled == 1 AND (visible == 1))))",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name\n==\n\"Login\"",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "name == \"Login\"\n",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ]
+  ],
+  [
+   "label CONTAINS \"'\"",
+   0,
+   []
+  ],
+  [
+   "name == \"Login\\0\"",
+   0,
+   []
+  ],
+  [
+   "name.self == \"Login\"",
+   0,
+   []
+  ],
+  [
+   "type == 9",
+   0,
+   []
+  ],
+  [
+   "type.length == 21",
+   8,
+   [
+    "Window||0,0,402,874",
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42"
+   ]
+  ],
+  [
+   "type LIKE[c] \"*button\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "type ENDSWITH \"Button\"",
+   7,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "type MATCHES \"XCUIElementType(Button|StaticText)\"",
+   25,
+   [
+    "Button|Home|0,796,58,42",
+    "Button|Webview|57,796,58,42",
+    "Button|Login|115,796,58,42",
+    "Button|Forms|172,796,58,42"
+   ]
+  ],
+  [
+   "value BEGINSWITH[c] \"e\" AND type == \"XCUIElementTypeTextField\"",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ]
+  ],
+  [
+   "value.boolValue == 1 AND type == \"XCUIElementTypeSwitch\"",
+   0,
+   []
+  ],
+  [
+   "value >= \"1\"",
+   17,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ]
+  ]
+ ],
+ "forum": [
+  [
+   "enabled == true",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "label CONTAINS 'yolo'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "enabled == true AND label CONTAINS 'yolo'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "1 BETWEEN { 0 , 33 }",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "value LIKE '*bar'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "value LIKE[c] '*bar'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "value LIKE[d] '*bar'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "value LIKE[cd] '*bar'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "name BEGINSWITH '_XCUI:'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "label CONTAINS 'opera'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "label ENDSWITH 'opera'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "label LIKE '*Total: $*'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "value MATCHES '.*of [1-9]'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "name IN { 'Ben', 'Melissa', 'Matthew' }",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-predicate/"
+  ],
+  [
+   "name == 'done'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/reference/locator-strategies/"
+  ],
+  [
+   "name == 'done' OR value == 'done'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/reference/locator-strategies/"
+  ],
+  [
+   "name == 'a$b'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-class-chain/"
+  ],
+  [
+   "name CONTAINS[cd] 'blabla'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-class-chain/"
+  ],
+  [
+   "value == 'bla1' OR label == 'bla2'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-class-chain/"
+  ],
+  [
+   "name == \"you're the winner\"",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-class-chain/"
+  ],
+  [
+   "type == 'XCUIElementTypeImage' AND name == 'bla'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-class-chain/"
+  ],
+  [
+   "value == 'OK' AND label CONTAINS 'done'",
+   0,
+   [],
+   "https://appium.github.io/appium-xcuitest-driver/latest/guides/ios-class-chain/"
+  ],
+  [
+   "type == 'XCUIElementTypeButton' AND value BEGINSWITH[c] 'bla' AND visible == 1",
+   0,
+   [],
+   "https://github.com/facebookarchive/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules"
+  ],
+  [
+   "type IN {'XCUIElementTypeIcon','XCUIElementTypeImage'} AND visible == 1",
+   0,
+   [],
+   "https://github.com/facebookarchive/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules"
+  ],
+  [
+   "type == 'XCUIElementTypeCell' AND rect.width > 100",
+   0,
+   [],
+   "https://github.com/facebookarchive/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules"
+  ],
+  [
+   "type == 'XCUIElementTypeCheckBox' AND (visible == 1 OR enabled == 1)",
+   0,
+   [],
+   "https://github.com/facebookarchive/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules"
+  ],
+  [
+   "wdName == 'blabla'",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/UnitTests/NSPredicateFBFormatTests.m"
+  ],
+  [
+   "0 == wdAccessible",
+   53,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/UnitTests/NSPredicateFBFormatTests.m"
+  ],
+  [
+   "visible == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/UnitTests/NSPredicateFBFormatTests.m"
+  ],
+  [
+   "visible == 1 AND NOT (type == 'blabla' OR NOT (label IN {'3', '4'}))",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/UnitTests/NSPredicateFBFormatTests.m"
+  ],
+  [
+   "1 = 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/UnitTests/NSPredicateFBFormatTests.m"
+  ],
+  [
+   "wdRect.x == '0'",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/UnitTests/NSPredicateFBFormatTests.m"
+  ],
+  [
+   "rect.x == '0'",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/UnitTests/NSPredicateFBFormatTests.m"
+  ],
+  [
+   "title == 'blabla'",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/UnitTests/NSPredicateFBFormatTests.m"
+  ],
+  [
+   "label = 'Alerts'",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/IntegrationTests/XCUIElementFBFindTests.m"
+  ],
+  [
+   "type == 'XCUIElementTypeButton' AND index == 2",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/IntegrationTests/XCUIElementFBFindTests.m"
+  ],
+  [
+   "type == 'XCUIElementTypeApplication'",
+   1,
+   [
+    "Application|wdiodemoapp|0,0,402,874"
+   ],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/IntegrationTests/XCUIElementFBFindTests.m"
+  ],
+  [
+   "bla != 'bla'",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/IntegrationTests/XCUIElementFBFindTests.m"
+  ],
+  [
+   "type == 'XCUIElementTypeButton' AND label BEGINSWITH 'A'",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/IntegrationTests/XCUIElementFBFindTests.m"
+  ],
+  [
+   "name == \"к``ири````'лиця\"",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/UnitTests/FBClassChainTests.m"
+  ],
+  [
+   "name = \"bla$$$bla\"",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/blob/master/WebDriverAgentTests/UnitTests/FBClassChainTests.m"
+  ],
+  [
+   "visible = 0",
+   0,
+   [],
+   "https://github.com/appium/appium-xcuitest-driver/blob/master/test/functional/basic/find-e2e.spec.ts"
+  ],
+  [
+   "wdName LIKE '* View'",
+   0,
+   [],
+   "https://github.com/appium/appium-xcuitest-driver/blob/master/test/functional/basic/find-e2e.spec.ts"
+  ],
+  [
+   "name BEGINSWITH 'Profile'",
+   0,
+   [],
+   "https://github.com/appium/appium-xcuitest-driver/blob/master/lib/commands/certificate.ts"
+  ],
+  [
+   "type == \"XCUIElementTypeButton\" AND name == \"BackButton\"",
+   0,
+   [],
+   "https://github.com/appium/appium-xcuitest-driver/blob/master/lib/commands/navigation.ts"
+  ],
+  [
+   "wdValue == \"Buttons\" AND visible == 1",
+   0,
+   [],
+   "https://github.com/appium/python-client/blob/v2.0.0/test/functional/ios/search_context/find_by_ios_predicate_tests.py"
+  ],
+  [
+   "wdValue == \"Buttons\" AND enabled == 0",
+   0,
+   [],
+   "https://github.com/appium/python-client/blob/v2.0.0/test/functional/ios/search_context/find_by_ios_predicate_tests.py"
+  ],
+  [
+   "wdType == \"XCUIElementTypeStaticText\"",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ],
+   "https://github.com/appium/python-client/blob/v2.0.0/test/functional/ios/search_context/find_by_ios_predicate_tests.py"
+  ],
+  [
+   "label contains 'Compute'",
+   0,
+   [],
+   "https://github.com/appium/java-client/blob/v7.0.0/src/test/java/io/appium/java_client/pagefactory_tests/XCUITModeTest.java"
+  ],
+  [
+   "name like 'Answer'",
+   0,
+   [],
+   "https://github.com/appium/java-client/blob/v7.0.0/src/test/java/io/appium/java_client/pagefactory_tests/XCUITModeTest.java"
+  ],
+  [
+   "name ENDSWITH 'Gesture'",
+   0,
+   [],
+   "https://github.com/appium/java-client/blob/v7.0.0/src/test/java/io/appium/java_client/pagefactory_tests/XCUITModeTest.java"
+  ],
+  [
+   "isWDVisible == 1",
+   0,
+   [],
+   "https://unpkg.com/appium@1.7.2/docs/en/writing-running-appium/ios/ios-predicate.md"
+  ],
+  [
+   "name contains[c] 'Various uses' || label contains[c] 'Various uses' || value contains[c] 'Various uses'",
+   0,
+   [],
+   "https://unpkg.com/appium@1.7.2/docs/en/writing-running-appium/ios/ios-predicate.md"
+  ],
+  [
+   "ANY staticTexts.isVisible == TRUE",
+   0,
+   [],
+   "https://unpkg.com/appium@1.7.2/docs/en/writing-running-appium/ios/ios-predicate.md"
+  ],
+  [
+   "ANY collectionViews[0].buttons.name CONTAINS 'opera'",
+   0,
+   [],
+   "https://unpkg.com/appium@1.7.2/docs/en/writing-running-appium/ios/ios-predicate.md"
+  ],
+  [
+   "SOME staticTexts.name = 'red'",
+   0,
+   [],
+   "https://unpkg.com/appium@1.7.2/docs/en/writing-running-appium/ios/ios-predicate.md"
+  ],
+  [
+   "staticTexts[SIZE] > 2",
+   0,
+   [],
+   "https://unpkg.com/appium@1.7.2/docs/en/writing-running-appium/ios/ios-predicate.md"
+  ],
+  [
+   "name LIKE '*Total: $*' ",
+   0,
+   [],
+   "https://unpkg.com/appium@1.7.2/docs/en/writing-running-appium/ios/ios-predicate.md"
+  ],
+  [
+   "value MATCHES '.*of 7' ",
+   0,
+   [],
+   "https://unpkg.com/appium@1.7.2/docs/en/writing-running-appium/ios/ios-predicate.md"
+  ],
+  [
+   "wdVisible == 1",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ],
+   "https://discuss.appium.io/t/14307"
+  ],
+  [
+   "name MATCHES 'button_id'",
+   0,
+   [],
+   "https://discuss.appium.io/t/14145"
+  ],
+  [
+   "label BEGINSWITH[cd] 'connection.'",
+   0,
+   [],
+   "https://discuss.appium.io/t/14145"
+  ],
+  [
+   "name MATCHES  'Mobile'",
+   0,
+   [],
+   "https://discuss.appium.io/t/16738"
+  ],
+  [
+   "name='Mobile'",
+   0,
+   [],
+   "https://discuss.appium.io/t/16738"
+  ],
+  [
+   "type == 'XCUIElementTypeStaticText' AND name == 'something' AND visible == 1",
+   0,
+   [],
+   "https://discuss.appium.io/t/15307"
+  ],
+  [
+   "type=='XCUIElementTypeStaticText' AND name=='Update available' AND visible==1",
+   0,
+   [],
+   "https://discuss.appium.io/t/15948"
+  ],
+  [
+   "type == 'XCUIElementTypeButton' AND visible == 1 AND (name == 'Allow Once' OR name == 'Allow' OR name == 'OK')",
+   0,
+   [],
+   "https://discuss.appium.io/t/16798"
+  ],
+  [
+   "(type == ‘XCUIElementTypeButton’ OR type == ‘ XCUIElementTypeOther’ ) AND visible == 1 AND (name == ‘Allow Once’ OR name == ‘Allow’ OR name == ‘OK’)",
+   0,
+   [],
+   "https://discuss.appium.io/t/16798"
+  ],
+  [
+   "(type == ‘XCUIElementTypeButton’ OR ‘ XCUIElementTypeOther’ ) AND visible == 1 AND (name == ‘Allow Once’ OR name == ‘Allow’ OR name == ‘OK’)",
+   0,
+   [],
+   "https://discuss.appium.io/t/16798"
+  ],
+  [
+   "type == 'XCUIElementTypeStaticText' AND name BEGINSWITH 'pre '",
+   0,
+   [],
+   "https://discuss.appium.io/t/16798"
+  ],
+  [
+   "type == 'XCUIElementTypeCell[1]' AND visible==1",
+   0,
+   [],
+   "https://discuss.appium.io/t/22845"
+  ],
+  [
+   "name == 'Continue' and label == 'Continue'",
+   0,
+   [],
+   "https://discuss.appium.io/t/22920"
+  ],
+  [
+   "type==\"XCUIElementTypeButton\" and name==\"more\"",
+   0,
+   [],
+   "https://discuss.appium.io/t/22734"
+  ],
+  [
+   "type == 'XCUIElementTypeSlider' AND visible == true",
+   0,
+   [],
+   "https://discuss.appium.io/t/23923"
+  ],
+  [
+   "name == 'Login' OR name == 'SignIn'",
+   3,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|Login|118,155,58,30"
+   ],
+   "https://discuss.appium.io/t/24983"
+  ],
+  [
+   "type == 'XCUIElementTypeStaticText' and visible == 1",
+   18,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText||35,301,332,15",
+    "StaticText||35,390,332,15",
+    "StaticText|When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.|20,409,362,52"
+   ],
+   "https://discuss.appium.io/t/25052"
+  ],
+  [
+   "type == 'XCUIElementTypeStaticText' AND value CONTAINS 'What'",
+   0,
+   [],
+   "https://discuss.appium.io/t/25985"
+  ],
+  [
+   "wdName =\"Wi-Fi\" and wdType=\"XCUIElementTypeSwitch\"",
+   0,
+   [],
+   "https://discuss.appium.io/t/28105"
+  ],
+  [
+   "type = 'XCUIElementTypeSwitch' AND name = 'mainScreenVIPER'",
+   0,
+   [],
+   "https://discuss.appium.io/t/28105"
+  ],
+  [
+   "type=='XCUIElementTypeStaticText' AND name BEGINSWITH[c] 'Result'",
+   0,
+   [],
+   "https://discuss.appium.io/t/30495"
+  ],
+  [
+   "type='XCUIElementTypeImage' AND name ='back_arrow' AND enabled = 1",
+   0,
+   [],
+   "https://discuss.appium.io/t/30691"
+  ],
+  [
+   "name == \"swipe_opt_more_container\" AND visible == \"true\"",
+   0,
+   [],
+   "https://discuss.appium.io/t/31162"
+  ],
+  [
+   "type == 'XCUIElementTypeLink' && enabled==1 && visible==0 && rect.width==20",
+   0,
+   [],
+   "https://discuss.appium.io/t/33180"
+  ],
+  [
+   "label == \"Word & This\" AND name == \"abcdef0123\"",
+   0,
+   [],
+   "https://discuss.appium.io/t/34142"
+  ],
+  [
+   "value==('123 Main Street')",
+   0,
+   [],
+   "https://discuss.appium.io/t/34153"
+  ],
+  [
+   "label CONTAINS[cd] 'search_text'",
+   0,
+   [],
+   "https://discuss.appium.io/t/34153"
+  ],
+  [
+   "type=='XCUIElementTypePickerWheel' AND value=='Espagne'",
+   0,
+   [],
+   "https://discuss.appium.io/t/34567"
+  ],
+  [
+   "name == 'OK' OR name == 'אשר'",
+   0,
+   [],
+   "https://discuss.appium.io/t/35048"
+  ],
+  [
+   "type == 'XCUIElementTypeButton' AND name CONTAINS[cd] 'Call' AND visible == 1",
+   0,
+   [],
+   "https://discuss.appium.io/t/35332"
+  ],
+  [
+   "type == 'XCUIElementTypeButton' AND label == 'next' OR label == 'Next' OR label == 'done' AND visible == 1",
+   0,
+   [],
+   "https://discuss.appium.io/t/35923"
+  ],
+  [
+   "type == 'XCUIElementTypeButton' AND (label == 'next' OR label == 'Next' OR label == 'done') AND visible == 1",
+   0,
+   [],
+   "https://discuss.appium.io/t/35923"
+  ],
+  [
+   "name == 'Send Message' OR label ==  'Send Message'  AND visible == 1",
+   0,
+   [],
+   "https://discuss.appium.io/t/36086"
+  ],
+  [
+   "label='Cancel' OR value='Cancel'",
+   0,
+   [],
+   "https://discuss.appium.io/t/36597"
+  ],
+  [
+   "label == \"Далее\" AND name == \"Далее\" AND type == \"XCUIElementTypeButton\"",
+   0,
+   [],
+   "https://discuss.appium.io/t/38151"
+  ],
+  [
+   "label == \"Lina Test Enrollment, Due in 331 days\" AND name == \"Lina Test Enrollment, Due in 331 days\" AND type == \"XCUIElementTypeButton\"",
+   0,
+   [],
+   "https://discuss.appium.io/t/38450"
+  ],
+  [
+   "type == 'XCUIElementTypeButton' AND label BEGINSWITH 'Lina Test Enrollment, Due in '",
+   0,
+   [],
+   "https://discuss.appium.io/t/38450"
+  ],
+  [
+   "(name == 'Back' OR value == 'Back') AND visible == 1",
+   0,
+   [],
+   "https://discuss.appium.io/t/39251"
+  ],
+  [
+   "name MATCHES \"Home|Find|back\" AND focused==1",
+   0,
+   [],
+   "https://discuss.appium.io/t/40162"
+  ],
+  [
+   "type IN {'XCUIElementTypeButton', 'XCUIElementTypeStaticText'} AND name IN {'Home', 'Find', 'back', 'switch profile'}",
+   1,
+   [
+    "Button|Home|0,796,58,42"
+   ],
+   "https://discuss.appium.io/t/40162"
+  ],
+  [
+   "name == 'Back' OR label == 'Back' AND visible == 1",
+   0,
+   [],
+   "https://discuss.appium.io/t/40162"
+  ],
+  [
+   "name == \"test_ids.components.navigation.close\"",
+   0,
+   [],
+   "https://discuss.appium.io/t/42539"
+  ],
+  [
+   "name == 'Avançar'",
+   0,
+   [],
+   "https://discuss.appium.io/t/43101"
+  ],
+  [
+   "name == 'PlayerID: *'",
+   0,
+   [],
+   "https://discuss.appium.io/t/43958"
+  ],
+  [
+   "label == '_84B3' AND name == '_84B3",
+   0,
+   [],
+   "https://discuss.appium.io/t/34737"
+  ],
+  [
+   "wdUID IN {\"1A000000-0000-0000-8D62-000000000000\", \"1B000000-0000-0000-8D62-000000000000\"}",
+   0,
+   [],
+   "https://discuss.appium.io/t/168"
+  ],
+  [
+   "elementType IN {7, 5, 46}",
+   0,
+   [],
+   "https://discuss.appium.io/t/35668"
+  ],
+  [
+   "identifier == \"NotificationShortLookView\" OR elementType == 7",
+   0,
+   [],
+   "https://discuss.appium.io/t/32842"
+  ],
+  [
+   "SUBQUERY(*, $el, $el.type == 'XCUIElementTypeTextField')[0]",
+   0,
+   [],
+   "https://stackoverflow.com/questions/47548835"
+  ],
+  [
+   "type =='XCUIElementTypeTextField'",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ],
+   "https://stackoverflow.com/questions/47548835"
+  ],
+  [
+   "type == 'XCUIElementTypeButton' AND (name CONTAINS[cd] 'Done' OR name CONTAINS[cd] 'return' OR name CONTAINS[cd] 'Next' OR name CONTAINS[cd] 'Go')",
+   0,
+   [],
+   "https://stackoverflow.com/questions/44001412"
+  ],
+  [
+   "type == 'XCUIElementTypeStaticText' && name == 'Acc_label_Header' && visible ==1",
+   0,
+   [],
+   "https://stackoverflow.com/questions/56574350"
+  ],
+  [
+   "name MATCHES 'You already have product . in your list'",
+   0,
+   [],
+   "https://stackoverflow.com/questions/58802947"
+  ],
+  [
+   "type =='XCUIElementTypeOther' AND name ENDSWITH[c] 'locatorValue' AND enabled==1",
+   0,
+   [],
+   "https://stackoverflow.com/questions/59764031"
+  ],
+  [
+   "type=='XCUIElementTypeStaticText' AND rect.x==101 AND rect.y==150 AND(visible == 0 OR enabled == 1)",
+   0,
+   [],
+   "https://stackoverflow.com/questions/60311208"
+  ],
+  [
+   "type == \"XCUIElementTypeStaticText\" AND (name == \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" OR name == \"abcdefghijklmnopqrstuvwxyz\")",
+   0,
+   [],
+   "https://stackoverflow.com/questions/58334108"
+  ],
+  [
+   "type == 'UIAButton' AND label CONTAINS 'Next'",
+   0,
+   [],
+   "https://stackoverflow.com/questions/64389154"
+  ],
+  [
+   "label == \"Next\" OR label == \"OK\" OR label == \"Cancel\"",
+   0,
+   [],
+   "https://stackoverflow.com/questions/64389154"
+  ],
+  [
+   "label == 'Submit' AND enabled == true",
+   0,
+   [],
+   "https://stackoverflow.com/questions/79362893"
+  ],
+  [
+   "type == \"XCUIElementTypeButton\" AND label == \"Allow Access to All Photos\" AND name == \"Allow Access to All Photos\"",
+   0,
+   [],
+   "https://stackoverflow.com/questions/76077410"
+  ],
+  [
+   "wdlabel=\"Address\" and wdname=\"URL\"",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/14167"
+  ],
+  [
+   "\"hello\" IN identifiers",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/pull/416"
+  ],
+  [
+   "wdValue == \"hello\"",
+   0,
+   [],
+   "https://github.com/appium/WebDriverAgent/pull/416"
+  ],
+  [
+   "name == \"Cancel\" AND visible == true",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/13745"
+  ],
+  [
+   "visible == 'true'",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/13745"
+  ],
+  [
+   "name CONTAINS 'TableViewCell' AND value MATCHES 'Medical Inquiries'",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/13546"
+  ],
+  [
+   "type == 'XCUIElementTypeButton' AND name MATCHES[c] 'Get Started'",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/8064"
+  ],
+  [
+   "label == 'line break\\nline break'",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/17554"
+  ],
+  [
+   "label =[c] \"allow\" OR label =[c] \"accept\"",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/20867"
+  ],
+  [
+   "index IN {0, 1}",
+   54,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ],
+   "https://github.com/appium/appium/issues/20867"
+  ],
+  [
+   "isWDVisible=1",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/6823"
+  ],
+  [
+   "wdType == 'XCUIElementTypeCell' AND wdName == 'General'",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/11608"
+  ],
+  [
+   "wdName = \"item.title\" AND wdValue = \"Some item\"",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/8093"
+  ],
+  [
+   "name BEGINSWITH \"D\"",
+   1,
+   [
+    "Button|Drag|287,796,58,42"
+   ],
+   "https://github.com/appium/appium/issues/8093"
+  ],
+  [
+   "label == \"ต่อไป\" AND enabled == true",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/20940"
+  ],
+  [
+   "label == \"Say \\\"hi\\\"\"",
+   0,
+   [],
+   "https://github.com/appium/appium-inspector/pull/3446"
+  ],
+  [
+   "label == \"C:\\\\bin\\\\\\\"x\\\"\"",
+   0,
+   [],
+   "https://github.com/appium/appium-inspector/pull/3446"
+  ],
+  [
+   "label like 'element*'",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/2639"
+  ],
+  [
+   "ANY staticTexts.value like 'name'",
+   0,
+   [],
+   "https://github.com/appium/appium/issues/2639"
+  ],
+  [
+   "NOT ANY  staticTexts.value in {'Text1', 'Text2'}",
+   0,
+   [],
+   "https://discuss.appium.io/t/13821"
+  ],
+  [
+   "type == 'XCUIElementTypeSwitch' && name CONTAINS 'Allow'",
+   0,
+   [],
+   "https://webdriver.io/docs/selectors/"
+  ],
+  [
+   "label ==[c] \"login\"",
+   5,
+   [
+    "Button|Login|115,796,58,42",
+    "StaticText|Login|118,155,58,30",
+    "StaticText|LOGIN|177,507,48,20",
+    "StaticText|Login|118,155,58,30"
+   ],
+   "https://github.com/webdriverio/webdriverio/blob/8ba794e9024638f4876c28da90c0e5dc86da83b1/website/docs/mcp/selectors.md"
+  ],
+  [
+   "(type == \"XCUIElementTypeKey\" OR type == \"XCUIElementTypeButton\") AND (name ==[c] \"Next keyboard\" OR name ==[c] \"次のキーボード\")",
+   0,
+   [],
+   "https://github.com/portabletext/thumbjar/blob/bab68b15d51e4bacdafd3dbda10d4ac60c56cf37/src/ios/typing.ts"
+  ],
+  [
+   "(label BEGINSWITH \"🎉️\" OR label == \"🎉\") AND visible == 1 AND NOT (label CONTAINS \", \")",
+   0,
+   [],
+   "https://github.com/keybase/client/blob/5004df86d5404ce62a51b4ebcad56d828842ba63/shared/tests/e2e/ios-appium/flows/chat-composer.test.ts"
+  ],
+  [
+   "type == \"XCUIElementTypeNavigationBar\" OR type == \"XCUIElementTypeTabBar\" OR (type == \"XCUIElementTypeButton\" AND name IN {\"People\", \"Chat\", \"Files\", \"Teams\", \"More\"})",
+   0,
+   [],
+   "https://github.com/keybase/client/blob/5004df86d5404ce62a51b4ebcad56d828842ba63/shared/tests/e2e/ios-appium/helpers/menus.ts"
+  ],
+  [
+   "type == \"XCUIElementTypeStaticText\" AND label BEGINSWITH \"Report \" AND label ENDSWITH \" to Keybase admins\"",
+   0,
+   [],
+   "https://github.com/keybase/client/blob/5004df86d5404ce62a51b4ebcad56d828842ba63/shared/tests/e2e/ios-appium/flows/chat-blocks.test.ts"
+  ],
+  [
+   "type == \"XCUIElementTypeStaticText\" AND rect.y < 60",
+   2,
+   [
+    "StaticText|Login / Sign up Form|77,57,248,36",
+    "StaticText|Login / Sign up Form|77,57,248,36"
+   ],
+   "https://github.com/keybase/client/blob/5004df86d5404ce62a51b4ebcad56d828842ba63/shared/tests/e2e/ios-appium/flows/app-deep-links.test.ts"
+  ],
+  [
+   "label == \"Add channels\" OR label ENDSWITH \", Add channels\"",
+   0,
+   [],
+   "https://github.com/keybase/client/blob/5004df86d5404ce62a51b4ebcad56d828842ba63/shared/tests/e2e/ios-appium/flows/teams-settings.test.ts"
+  ],
+  [
+   "(type == \"XCUIElementTypeMenuItem\" OR type == \"XCUIElementTypeButton\") AND label IN {\"Copy\", \"Look Up\", \"Translate\", \"Select All\", \"Share…\", \"Open Link\"}",
+   0,
+   [],
+   "https://github.com/quwisky/trinity-matrix-client/blob/441c2035f3e557e0d6d35bcbab9116933be540a6/e2e/mobile/specs/long-press-sheet.e2e.ts"
+  ],
+  [
+   "type == 'XCUIElementTypeImage' && rect.width > 25 && rect.width < 35 && NOT (name CONTAINS 'check')",
+   0,
+   [],
+   "https://github.com/gustaite/mobile-e2e-tests-master/blob/b280df173c9d7cd88b448feb21bd7f7daf53f72b/app/src/test/java/robot/item/BundleRobot.kt"
+  ],
+  [
+   "name == 'filter_show_results' || name == 'selection_action'",
+   0,
+   [],
+   "https://github.com/gustaite/mobile-e2e-tests-master/blob/b280df173c9d7cd88b448feb21bd7f7daf53f72b/app/src/test/java/robot/browse/FiltersRobot.kt"
+  ],
+  [
+   "type == \"XCUIElementTypeButton\" AND (label == nil OR label == \"\") AND (name == nil OR name == \"\")",
+   0,
+   [],
+   "https://github.com/qa607/Mazad/blob/dbc7e4e94d58a37d6ff10dc6c52825b37c43f8ed/src/mobile/ios/screens/ios.screen.ts"
+  ],
+  [
+   "type == \"XCUIElementTypeButton\" AND name == nil AND rect.width == 44 AND rect.height == 44 ",
+   0,
+   [],
+   "https://github.com/NetherlandsForensicInstitute/puma/blob/4e5d818855db36646968f74863080b99ab0e3419/puma/apps/ios/telegram/locators.py"
+  ],
+  [
+   "name == \"CapsuleTabGroup\" AND NOT (label BEGINSWITH \"Private\") AND value == \"1\"",
+   0,
+   [],
+   "https://github.com/NetherlandsForensicInstitute/puma/blob/4e5d818855db36646968f74863080b99ab0e3419/puma/apps/ios/safari/locators.py"
+  ],
+  [
+   "type == \"XCUIElementTypeStaticText\" AND (label ENDSWITH \"Ringing...\" OR label ENDSWITH \"Calling...\" OR label ENDSWITH \"Connecting...\")",
+   0,
+   [],
+   "https://github.com/NetherlandsForensicInstitute/puma/blob/4e5d818855db36646968f74863080b99ab0e3419/puma/apps/ios/whatsapp/locators.py"
+  ],
+  [
+   "type == \"XCUIElementTypeButton\" AND label == \"Allow Full Access\" AND accessible == 1",
+   0,
+   [],
+   "https://github.com/IsraelHikingMap/Site/blob/74663ecd893ea2e16aea563dc93864f351d0bf1a/IsraelHiking.Web/e2e/mobile/ios-helper.ts"
+  ],
+  [
+   "type == \"XCUIElementTypeButton\" AND name == \"acceptCall\" AND hittable == 1",
+   0,
+   [],
+   "https://github.com/twilio/twilio-voice-react-native/blob/271e3905e0020d7d7a1c258debce4d85a47b4ed0/test/appium-orchestrator/utilities.ts"
+  ],
+  [
+   "type == \"XCUIElementTypeButton\" AND label CONTAINS[c] \"plus tard\" AND hittable == 1",
+   0,
+   [],
+   "https://github.com/numerique-gouv/ami-system-tests/blob/e9371c0db6a0af458e6fe51aa9bd636f80265cfc/src/pages/locators/onboarding-notifications.ts"
+  ],
+  [
+   "label == \"General\" AND type != \"XCUIElementTypeStaticText\"",
+   0,
+   [],
+   "https://github.com/osdlabel/osdlabel/blob/50c80fddb9404a51d091cc89957561bfe28536b8/apps/ios-sim/spike/q4-scenario.mjs"
+  ],
+  [
+   "label MATCHES \"^(Rank [0-9]+|Unranked), .*, [0-9]+ points$\"",
+   0,
+   [],
+   "https://github.com/sbouhussein/RandezVousUITesting/blob/595fcb9e052df9605a59482406da24a0d9ae78ff/RandezVousUITests/helpers/ios/leaderboard_helper.py"
+  ],
+  [
+   "label MATCHES \"^[A-Z0-9]{4}-[A-Z0-9]{4}$\"",
+   0,
+   [],
+   "https://github.com/bcgov/bc-wallet-mobile/blob/8b3bfde9d83382b05bb2b9b66afd5aa203af214a/e2e/src/flows/onboarding-v3.ts"
+  ],
+  [
+   "type == 'XCUIElementTypeStaticText' AND value MATCHES '\\\\d{2}:\\\\d{2}'",
+   0,
+   [],
+   "https://github.com/hakantetik44/atoumod/blob/42d572cb50093e06efb3303740f907e5ba8d26c3/src/test/java/pages/BasePageIos.java"
+  ],
+  [
+   "name MATCHES '[0-9]{1,3}(\\.[0-9]{1,3}){3}'",
+   0,
+   [],
+   "https://github.com/Farnas-Utsho/ENOVA_VPN/blob/4e4fbcefa1db0ad56ddd329c7ed712d63437dd37/src/main/java/farnasutsho/AppiumFramework/iOS/IOSHomePage.java"
+  ],
+  [
+   "label MATCHES '[0-9]{1,2}:[0-9]{2}.*[AP]M'",
+   0,
+   [],
+   "https://github.com/ttohamy/IOS-Automation/blob/bc4748769ad2de5edd44bbf8130a7c0a3c61be50/src/main/java/pages/DatePickerPage.java"
+  ],
+  [
+   "label MATCHES '^4.+群$'",
+   0,
+   [],
+   "https://github.com/lucas234/learning-notes/blob/9a8459261d0cd589e02986e402cef6d9985e6caa/自动化测试/Appium/notes/Appium元素定位总结.md"
+  ],
+  [
+   "label == 'Cancel' AND visible = false",
+   0,
+   [],
+   "https://github.com/lucas234/learning-notes/blob/9a8459261d0cd589e02986e402cef6d9985e6caa/自动化测试/Appium/notes/Appium元素定位总结.md"
+  ],
+  [
+   "label MATCHES[c] \"(?s)Open\" OR value MATCHES[c] \"(?s)Open\"",
+   0,
+   [],
+   "https://github.com/devicelab-dev/maestro-runner/blob/e71fb2bfac31d92e5152202deef97db6766f54d3/pkg/driver/appium/native_miss_test.go"
+  ],
+  [
+   "name CONTAINS \"$\"",
+   0,
+   [],
+   "https://github.com/uujohnnyuu/huskium/blob/73bfe73615aad440425011c5b5709ed9b0aeb844/README.md"
+  ],
+  [
+   "label BEGINSWITH \"📷 Photo,\"",
+   0,
+   [],
+   "https://github.com/berkmancenter/keyring-wallet/blob/ccbea28866ec6c7d7bba84226f75d50e97afb035/e2e/run-pair-ios.mjs"
+  ],
+  [
+   "name IN {'chained VieW','Chained View'}",
+   0,
+   [],
+   "https://github.com/saikrishna321/VodQaAdvancedAppium/blob/81d1dbc78e2c8226d99205378f6db45d40358fe4/src/test/java/com/appium/element/iOSLocatorTest.java"
+  ],
+  [
+   "placeholderValue CONTAINS \"10.20.30.40\" OR value CONTAINS \"10.20.30.40\"",
+   0,
+   [],
+   "https://github.com/BlueWallet/BlueWallet/blob/8d0ba1e6c6804dd8c72f19e787606f7b8515369b/tests/e2e-appium/bluewallet.spec.ts"
+  ],
+  [
+   "type == 'XCUIElementTypeTextField' AND placeholderValue == 'Email'",
+   1,
+   [
+    "TextField|input-email|69,251,303,40"
+   ],
+   "https://github.com/55db55/My-portfolio/blob/d56b58580689139bc90182e67437e22540f7564e/AppiumIOS/appium-ios-project/src/main/java/pages/POM/EditContactPOM.java"
+  ],
+  [
+   "selected == 1",
+   1,
+   [
+    "Button|Login|115,796,58,42"
+   ],
+   "https://github.com/crystal-inc/crystal/blob/87ab2ffe67abbb3d07240e3a6d7052c7cfaabc99/testing/e2e/harness/core/accessibility/element.ts"
+  ],
+  [
+   "TRUEPREDICATE",
+   71,
+   [
+    "Application|wdiodemoapp|0,0,402,874",
+    "Window||0,0,402,874",
+    "Other||0,0,402,874",
+    "Other||0,0,402,874"
+   ],
+   "https://github.com/App-Analysis/scala-appanalyzer/blob/9ecc6e2da451e68ce70518b11cecb94b3f692223/src/main/scala/de/halcony/appanalyzer/platform/appium/iOSAppium.scala"
+  ],
+  [
+   "elementType == 49 OR (elementType == 41 AND value != nil)",
+   0,
+   [],
+   "https://github.com/boarlabsxyz/awesome-mcp/blob/111fbc2028ef148229cbcc35567e462c0e40573e/e2e/drivers/claude-desktop.ts"
+  ],
+  [
+   "elementType == 9 AND (title == \"Print\" OR label == \"Print\")",
+   0,
+   [],
+   "https://github.com/mikhailsubachev/tegg/blob/866f9e95ea90f41681ea75c6aea1613e0367e493/app/e2e/export.ac.test.ts"
+  ],
+  [
+   "(label CONTAINS \"1 file\" OR (elementType IN {48, 49, 52} AND value CONTAINS \"1 file\")) AND NOT (label CONTAINS \"files\")",
+   0,
+   [],
+   "https://github.com/mikhailsubachev/tegg/blob/866f9e95ea90f41681ea75c6aea1613e0367e493/app/e2e/ms3_shell.ac.test.ts"
+  ],
+  [
+   "wdValue == \"SearchBar\" AND isWDDivisible == 1",
+   0,
+   [],
+   "https://github.com/DLR-SC/repository-synergy/blob/115e48c37e659b144b2c3b89695483fd1d6dc788/data/readme_files/appium.python-client.md"
+  ],
+  [
+   "name ==",
+   0,
+   [],
+   "https://github.com/appium/appium-xcuitest-driver/pull/3231"
+  ],
+  [
+   "nme == \"x\"",
+   0,
+   [],
+   "https://github.com/appium/appium-xcuitest-driver/pull/3231"
+  ],
+  [
+   "identifier == \"x\"",
+   0,
+   [],
+   "https://github.com/appium/appium-xcuitest-driver/pull/3075"
+  ],
+  [
+   "not (identifier contains 'xxx' or identifier contains 'xxxx') ",
+   0,
+   [],
+   "https://github.com/facebookarchive/WebDriverAgent/issues/422"
+  ],
+  [
+   "label ==[C] 'General'",
+   0,
+   [],
+   "https://github.com/appium/java-client/issues/1799"
+  ],
+  [
+   "name MATCHES \".*${permission}.*\"",
+   0,
+   [],
+   "https://github.com/webdriverio/webdriverio/issues/14620"
+  ]
+ ]
+}

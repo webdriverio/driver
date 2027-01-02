@@ -228,10 +228,10 @@ describe('findElementFromElement', () => {
         const parentId = await findElementId(session, 'accessibility id', GENERAL)
         fetchMock.mockClear()
 
-        await expect(findElementFromElement(session, parentId, '-ios predicate string', 'label == "General"')).rejects.toThrow(expect.objectContaining({
+        await expect(findElementFromElement(session, parentId, '-ios class chain', '**/XCUIElementTypeCell')).rejects.toThrow(expect.objectContaining({
             name: 'invalid selector',
-            message: 'The selector "label == "General"" uses the strategy "-ios predicate string", which @wdio/mobilecli-driver does not support. ' +
-                'Supported are: accessibility id, id, class name, xpath, and a css selector that is only a class, such as "android.webkit.WebView".'
+            message: 'The selector "**/XCUIElementTypeCell" uses the strategy "-ios class chain", which @wdio/mobilecli-driver does not support. ' +
+                'Supported are: accessibility id, id, class name, xpath, -ios predicate string, and a css selector that is only a class, such as "XCUIElementTypeButton".'
         }))
         expect(fetchMock).not.toHaveBeenCalled()
     })

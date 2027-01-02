@@ -1,4 +1,4 @@
-import { ANDROID, ANDROID_UIAUTOMATOR, CLASS_NAME, CSS_SELECTOR, SUPPORTED_STRATEGIES } from '../constants.js'
+import { ANDROID, CLASS_NAME, CSS_SELECTOR, PLATFORM_STRATEGIES, SUPPORTED_STRATEGIES } from '../constants.js'
 
 /**
  * The selector strategies of the driver. mobilecli has no element search
@@ -8,6 +8,7 @@ import { ANDROID, ANDROID_UIAUTOMATOR, CLASS_NAME, CSS_SELECTOR, SUPPORTED_STRAT
  *   UI tree of mobilecli, see `byAttribute.ts`
  * - `xpath`: in the full tree, see `xpath.ts`
  * - `-android uiautomator`: in the full tree, see `uiautomator/`
+ * - `-ios predicate string`: in the full tree, see `predicate/`
  * The names of the strategies are in `constants.ts`.
  */
 
@@ -41,7 +42,8 @@ const CSS_CLASS_SELECTOR = /^[A-Za-z_][\w-]*(\.[A-Za-z_][\w-]*)*$/
  */
 export function toTreeSelector (using: string, value: string, platform: string): { using: Strategy, value: string } | undefined {
     if (isSupportedStrategy(using)) {
-        return using === ANDROID_UIAUTOMATOR && platform !== ANDROID ? undefined : { using, value }
+        // a strategy of the other platform is not supported
+        return (PLATFORM_STRATEGIES[using] ?? platform) !== platform ? undefined : { using, value }
     }
     const css = value.trim()
     if (using !== CSS_SELECTOR || !CSS_CLASS_SELECTOR.test(css)) {

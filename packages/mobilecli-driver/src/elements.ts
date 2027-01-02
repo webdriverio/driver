@@ -1,10 +1,11 @@
 import { randomUUID } from 'node:crypto'
 
-import { ANDROID_UIAUTOMATOR, XPATH, isFullTreeStrategy } from './constants.js'
+import { ANDROID_UIAUTOMATOR, IOS_PREDICATE_STRING, XPATH, isFullTreeStrategy } from './constants.js'
 import { getFullTree } from './fullTree.js'
 import { findNodes } from './strategies/byAttribute.js'
 import type { Strategy } from './strategies/index.js'
 import type { TreeNode } from './tree.js'
+import { findByPredicate } from './strategies/predicate/index.js'
 import { findBySelectors, parseUiAutomator, type UiSelector } from './strategies/uiautomator/index.js'
 import { findByXPath, isInFullTree } from './strategies/xpath.js'
 
@@ -314,7 +315,7 @@ export class ElementRegistry {
             }
             return findBySelectors(full, selectors, multiple, parent)
         }
-        if (search.using !== XPATH) {
+        if (search.using !== XPATH && search.using !== IOS_PREDICATE_STRING) {
             if (!search.parent && !search.full && getFullTree(tree)?.full === tree) {
                 throw new ElementError(
                     'stale element reference',
@@ -327,8 +328,9 @@ export class ElementRegistry {
             return findNodes(roots, platform, search.using, search.value)
         }
         const { full, screen } = this.#getFullTree(tree, search)
+        const isPredicate = search.using === IOS_PREDICATE_STRING
         if (!search.parent) {
-            return findByXPath(full, platform, search.value, undefined, screen)
+            return isPredicate ? findByPredicate(full, search.value, undefined, screen) : findByXPath(full, platform, search.value, undefined, screen)
         }
         const parent = toFullNode(this.resolve(search.parent, tree, platform), full)
         if (!parent) {
@@ -337,7 +339,7 @@ export class ElementRegistry {
                 `The element that the selector "${search.value}" (${search.using}) is searched in is not on the screen anymore`
             )
         }
-        return findByXPath(full, platform, search.value, parent, screen)
+        return isPredicate ? findByPredicate(full, search.value, parent, screen) : findByXPath(full, platform, search.value, parent, screen)
     }
 
     #getFullTree (tree: TreeNode[], { using, value }: ElementSearch) {

@@ -171,11 +171,15 @@ describe('mobile: scroll of XCUITest', () => {
         await expect(mobileScroll(session, { name: 'logo' })).rejects.toThrow('"mobile: scroll" did not bring the element "logo" onto the screen in 10 swipes')
     })
 
-    it('does not support predicateString, and needs a strategy', async () => {
+    it('needs a predicateString that can be read, and a strategy', async () => {
         const session = createSession()
         const fetchMock = mockScreen(IOS_DEVICE, () => iosScreen())
 
-        await expect(mobileScroll(session, { predicateString: 'label == "logo"' })).rejects.toThrow('The \'predicateString\' of "mobile: scroll" is not supported by @wdio/mobilecli-driver')
+        await expect(mobileScroll(session, { predicateString: 'label == ' })).rejects.toThrow(expect.objectContaining({
+            name: 'invalid selector',
+            message: expect.stringContaining('The predicate string "label == " is not valid at the end: expected a value after ==')
+        }))
+        await expect(mobileScroll(session, { predicateString: 5 })).rejects.toThrow('The \'predicateString\' of "mobile: scroll" must be a predicate string, got 5')
         await expect(mobileScroll(session, { toVisible: true })).rejects.toThrow('"mobile: scroll" with \'toVisible\' needs an elementId')
         await expect(mobileScroll(session, {})).rejects.toThrow('"mobile: scroll" needs a name, direction, predicateString or toVisible')
         await expect(mobileScroll(session, { direction: 'down', distance: 0 })).rejects.toThrow('The \'distance\' of "mobile: scroll" must be a number above 0, got 0')

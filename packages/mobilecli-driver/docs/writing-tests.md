@@ -37,6 +37,7 @@ Mobilecli has no element search of its own. The engine reads the UI tree of the 
 | `android.webkit.WebView`, `button` (css selector that is only a class) | `XCUIElementType` and the tag: `button` is `XCUIElementTypeButton`. | The whole class. |
 | `//XCUIElementTypeButton[@name="Login"]`, `//*[@text="Login"]` (XPath) | XPath 1.0 with the names of the XML of XCUITest, see [XPath](#xpath). | XPath 2.0 with the names of the XML of UiAutomator2, see [XPath](#xpath). |
 | `android=new UiSelector().text("Login")` (`-android uiautomator`) | Not there: an `invalid selector` error. | `UiSelector` and `UiScrollable` of UiAutomator, see [UiSelector](#uiselector). |
+| `-ios predicate string:label == "Login"` (`-ios predicate string`) | A predicate of `NSPredicate` on the attributes of an element, see [Predicate string](#predicate-string). | Not there: an `invalid selector` error. |
 
 They match the same attributes as in Appium, so a selector that works with Appium finds the same element here. Prefer `~` with an accessibility id: it works on both platforms and survives changes to the layout.
 
@@ -47,23 +48,24 @@ await $('android.widget.Button').click()               // class name
 await $('android.webkit.WebView').waitForDisplayed()   // class name, sent as a css selector
 await $('//*[@text="Login"]').click()                  // XPath
 await $('android=new UiSelector().text("Login")').click()   // UiSelector, Android only
+await $('-ios predicate string:label == "Login"').click()   // predicate string, iOS only
 ```
 
 WebdriverIO sends a class as a class name only if it starts with `android.widget`, `android.view` or `XCUIElementType`. Any other class, such as `android.webkit.WebView`, goes out as a css selector. Appium finds that css selector as a class, and so does the engine. See [Class Name](https://webdriver.io/docs/selectors#class-name).
 
-`-ios predicate string` and `-ios class chain` are not supported yet.
+`-ios class chain` is not supported yet.
 
 The engine does not support CSS that is more than a class, such as `#login` or `[text="Login"]`, and there are no plans to add it. WebdriverIO does not support CSS as a selector for native apps.
 
-To find an Android element that only has a text, use XPath (`//*[@text="Login"]`) or a UiSelector (`android=new UiSelector().text("Login")`). Both also work with Appium.
+To find an Android element that only has a text, use XPath (`//*[@text="Login"]`) or a UiSelector (`android=new UiSelector().text("Login")`). Both also work with Appium. On iOS a predicate string finds an element by its label: `-ios predicate string:label == "Login"`.
 
 Any selector that is not supported fails with an `invalid selector` error that lists the supported ones:
 
 ```
-The selector "label == \"Login\"" uses the strategy "-ios predicate string", which @wdio/mobilecli-driver does not support. Supported are: accessibility id, id, class name, xpath, and a css selector that is only a class, such as "android.webkit.WebView".
+The selector "**/XCUIElementTypeButton" uses the strategy "-ios class chain", which @wdio/mobilecli-driver does not support. Supported are: accessibility id, id, class name, xpath, -ios predicate string, and a css selector that is only a class, such as "XCUIElementTypeButton".
 ```
 
-On Android the list also has `-android uiautomator`.
+The list is that of the platform of the device: on Android it has `-android uiautomator` in place of `-ios predicate string`. A selector of the other platform fails with an error that says which platform it is for.
 
 ### XPath
 
@@ -166,6 +168,88 @@ Different from Appium:
 - **An expression that can not be read** is an `invalid selector` error, and an `unknown error` with Appium.
 - `mobile: scroll` with `strategy: '-android uiautomator'` reads the string as a find does, and then scrolls to the element when it is not on the screen.
 
+### Predicate string
+
+On iOS, `$` and `$$` take the `-ios predicate string` strategy of Appium: a predicate of `NSPredicate` on the attributes of an element. A string that works with Appium (XCUITest) finds the same elements here, in the same order. On Android it fails with an `invalid selector` error, as with Appium.
+
+```ts
+await $('-ios predicate string:label == "Login"').click()
+await $('-ios predicate string:type == "XCUIElementTypeButton" AND name BEGINSWITH "button-"').click()
+await $('-ios predicate string:type == "XCUIElementTypeTextField" AND value CONTAINS[c] "email"').setValue('test@webdriver.io')
+await $('-ios predicate string:name MATCHES "row-[0-9]+" AND visible == 1').getText()
+const buttons = await $$('-ios predicate string:type IN {"XCUIElementTypeButton", "XCUIElementTypeSwitch"} AND enabled == true')
+```
+
+Mobilecli has no predicates. The engine reads the string itself and matches it in the full UI tree of the device, the tree that [XPath](#xpath) uses, with one look at the screen. It was compared with Appium on three screens of the demo app of WebdriverIO, with 2114 strings that cover the language and 183 strings from the Appium forum, Stack Overflow, GitHub issues, the docs of the XCUITest driver and the tests of WebDriverAgent. Every string that both can read gave the same elements in the same order, apart from the differences below.
+
+#### Attributes
+
+The attributes are those of WebDriverAgent. Each also works with `wd` before it (`wdName`, `wdLabel`) and after `SELF.` (`SELF.name`). The names are case sensitive, as with Appium.
+
+| Attribute | | What it is, or why it is not there |
+|---|---|---|
+| `name` | Supported | The accessibility identifier, or the label of an element without one. |
+| `label` | Supported | The accessibility label. |
+| `value` | Supported | The value as XCUITest gives it: the text of a field, or its placeholder when it is empty, `"1"` or `"0"` for a switch, the label of a static text. |
+| `type` | Supported | `XCUIElementType` and the type: `XCUIElementTypeButton`. |
+| `placeholderValue` | Supported | The placeholder of a field. |
+| `enabled`, `selected`, `focused` | Supported | `1` or `0`: write `enabled == 1` or `enabled == true`. |
+| `visible` | Supported | Whether a part of the element is on the screen, as `@visible` of XPath. See the differences below. |
+| `index` | Supported | The place of the element in its parent, from 0. |
+| `rect.x`, `rect.y`, `rect.width`, `rect.height` | Supported | The place and the size in points. `rect` alone can not be compared. |
+| `accessible`, `accessibilityContainer`, `nativeAccessibilityElement` | Not yet | Mobilecli does not return them for an element. It can, with its one look at the screen: it is planned as a change of Mobilecli. |
+| `traits` | Not yet | The same. |
+| `minValue`, `maxValue` | Not yet | The same. |
+| `hittable` | Never | XCUITest asks the device for it with a call for every element. That is what makes a find slow with Appium, and Mobilecli does not do it. An element that is `visible` and `enabled` can be tapped. |
+| `customActions` | Never | Also a call to the device for every element. |
+| `UID` | Never | The id that WebDriverAgent gives an element. The engine does not use WebDriverAgent. |
+| `frame`, `nativeFrame` | Never | Not a value that a predicate can compare. Use the parts of `rect`. |
+
+An attribute that is not supported fails with an `invalid selector` error that names the attribute and says why, such as:
+
+```
+The predicate string "hittable == 1" is not valid at position 1 ("hittable == 1"): the attribute "hittable" is not supported: XCUITest asks the device for it with a call for every element, which mobilecli does not do. An element that is "visible" and "enabled" can be tapped
+```
+
+#### The language
+
+| | What works |
+|---|---|
+| Compare | `==` or `=`, `!=` or `<>`, `<`, `>`, `<=` or `=<`, `>=` or `=>`, `BETWEEN {a, b}`, `IN {a, b, ...}`. |
+| Text | `CONTAINS`, `BEGINSWITH`, `ENDSWITH`, `LIKE` (`*` is any text, `?` one character), `MATCHES` (a regular expression on the whole text), and `"text" IN name` for a part of a text. |
+| Options | `[c]` ignores capitals, `[d]` accents, `[cd]` both: `label CONTAINS[c] "login"`. |
+| Combine | `AND` or `&&`, `OR` or <code>&#124;&#124;</code>, `NOT` or `!`, brackets, `TRUEPREDICATE`, `FALSEPREDICATE`. |
+| Values | A text between `"` or `'`, a number (`12`, `1.5`, `0x1F`, `1e3`), `true`, `YES`, `false`, `NO`, `nil` or `NULL`, a list `{a, b}`. |
+| Parts of a value | `name.length`, `lowercaseString`, `uppercaseString`, `capitalizedString`, `intValue`, `integerValue`, `doubleValue`, `floatValue`, `boolValue` of a text; `stringValue` and the number parts of a number. |
+| Sums and functions | `+`, `-`, `*`, `/`, `**`, and `lowercase()`, `uppercase()`, `abs()`, `sqrt()`, `floor()`, `ceiling()`, `trunc()`, `exp()`, `ln()`, `log()`. |
+
+The words (`AND`, `CONTAINS`, `true`) can be in any case.
+
+What to know when you use it, all as with Appium:
+
+- **The elements come level by level from the top of the tree**: the app, then its children, then theirs. That is not the order of the page source, which XPath has. So `$` is the match that is highest in the tree, not the first on the screen, and `$$('-ios predicate string:...')[1]` can be another element than the second match of the same XPath.
+- **`true` and `YES` are the number 1, `false` and `NO` are 0.** `visible == 1` is `visible == true`. A text is never equal to a number: `value == 1` finds nothing, `value == "1"` finds a switch that is on.
+- **An empty text is part of no text.** `label CONTAINS ""`, `BEGINSWITH ""`, `LIKE ""` and `MATCHES ""` find nothing. `label LIKE "*"` finds every element with a label.
+- **An attribute that an element does not have is `nil`.** It only matches `== nil` and `!= "a text"`: `name != "Login"` also finds every element without a name.
+- **`MATCHES` and `LIKE` match the whole text**, so `name MATCHES "row"` does not find `row-1` and `name MATCHES "row.*"` does. `(?i)` at the start ignores capitals. The expression is an ICU one in iOS and a JavaScript one in the engine. The engine translates what ICU writes differently (`\A`, `\z`, `\Q...\E`, `[[:alpha:]]`, `(?x)`, and `\w`, `\d` and `\b` for every letter and digit, not only the ASCII ones). What JavaScript does not have, such as possessive quantifiers (`a*+`), fails with an `invalid selector` error and never finds nothing in silence.
+- **`IN` with a list is exact**: `name IN[c] {"LOGIN"}` does not find `Login`.
+- **Two whole numbers divide without a rest**: `7 / 2` is 3, and `7.0 / 2` is 3.5.
+- **In an element**, `$(a).$('-ios predicate string:...')` searches `a` and the elements below it, and finds `a` itself when it matches. `a` has `index` 0 in that search.
+
+Different from Appium:
+
+- **It is faster.** A find with a predicate string takes as long as a find with another selector, which is about 45 ms on a simulator against 70 ms with Appium. In an element of another selector it takes about 85 ms against 135 ms.
+- **A string that can not be read is an `invalid selector` error** that says what is wrong and where. Appium finds nothing for it, so `$` fails with "no such element" and `$$` gives no elements, also for a typing error in the name of an attribute.
+
+  ```
+  The predicate string "lable == "Login"" is not valid at position 1 ("lable == "Lo"...): "lable" is not an attribute of an element. A text is written between quotes ("lable"). The attributes are "name", "label", "value", "type", "placeholderValue", "enabled", "visible", "selected", "focused", "index" and "rect"
+  ```
+
+- **`visible` is "on the screen".** WebDriverAgent asks iOS whether the element is visible, which is also `false` for an element that is on the screen behind another one. The engine looks at the place of the element: `visible` is `1` when a part of it is on the screen. `isDisplayed()` is stricter for an element that sticks out above or left of the screen. On the three screens of the comparison one of 259 elements differed.
+- **An attribute also works in a sum, a function and a list**: `rect.x + rect.width > 400`, `lowercase(name) == "login"`, `"Login" IN {name, label}`. Appium finds nothing for these: WebDriverAgent only knows an attribute that is alone on a side of a comparison.
+- **Not read**, each with an error that says so: what is for a list (`ANY`, `ALL`, `NONE`, `SOME`, `SUBQUERY()`, `@count`, `name[0]`), what runs code of the app (`FUNCTION()`, `CAST()`), what only code can fill in (`%@`, `$variable`), and `SELF` or `rect` without a part. An element has no lists to compare, and Appium finds nothing for most of these.
+- `mobile: scroll` with `predicateString` reads the string as a find does, and swipes until the first element that matches is on the screen.
+
 ### Chained selectors
 
 `$` and `$$` of an element search in that element, with the same selectors:
@@ -176,7 +260,7 @@ const rows = await $('~list').$$('android.view.ViewGroup')
 await $('~list').$('~row-3').$('android.widget.TextView').getText()
 ```
 
-The element itself is also found when the selector matches it, as with Appium: `$('~list').$('~list')` is the list.
+The element itself is also found when the selector matches it, as with Appium: `$('~list').$('~list')` is the list. The same for a predicate string, see [Predicate string](#predicate-string).
 
 XPath in an element only searches in that element, as with Appium, which makes the XML of that element only:
 
@@ -189,9 +273,9 @@ await $('//android.widget.ScrollView').$('~row-3').click()   // another selector
 - `$(selector).$('..')`, for the parent of an element, finds nothing, with Appium too: nothing is above the element in its XML. Write the parent in one XPath: `$('//*[@content-desc="row-3"]/..')`.
 - `.` is the element itself on iOS. On Android it is the document of the element, so `./*` is the element itself there and not its children. `.//` works the same on both for what is below the element.
 
-`scrollIntoView()` swipes to an element of a chained selector, of XPath or of a UiSelector one swipe at a time, also on Android, where it is one call for other elements: mobilecli does not know the parent, XPath or UiSelector. A screenshot of such an element that is partly on the screen takes that part, and does not scroll the rest into view.
+`scrollIntoView()` swipes to an element of a chained selector, of XPath, of a UiSelector or of a predicate string one swipe at a time, also on Android, where it is one call for other elements: mobilecli does not know the parent, XPath, UiSelector or predicates. A screenshot of such an element that is partly on the screen takes that part, and does not scroll the rest into view.
 
-Mobilecli leaves elements out of the UI tree that have no label, text or id and can not be used. Only XPath and, on Android, a UiSelector find such an element. Give the elements that your tests use an accessibility id.
+Mobilecli leaves elements out of the UI tree that have no label, text or id and can not be used. Only XPath, a UiSelector on Android and a predicate string on iOS find such an element. Give the elements that your tests use an accessibility id.
 
 ## Tap
 
@@ -320,11 +404,11 @@ await browser.execute('mobile: swipeGesture', { elementId: await $('~carousel').
 - `mobile: swipe`: the line of `browser.swipe()` on the element or the whole screen; XCTest does not say how far it swipes. `velocity` is in pixels a second.
 - `mobile: scroll` with `direction` (iOS) and `mobile: scrollGesture` (Android): `down` shows what is further down, so the finger moves up, from the edge of the element without its margin. The finger holds still for 250 ms before it lifts, so that the content stops with it. On iOS `distance` is a part of the screen height (or width), 1 by default, at most the element, and the finger moves 400 points a second: faster, iOS flings the content on despite the hold. Without an element it scrolls the first element that scrolls, else the screen of the app under the middle of the screen.
 - `mobile: scrollGesture` and `mobile: flingGesture` return whether the content can scroll further. UiAutomator2 hears from Android when the end is reached; mobilecli does not tell, so the engine looks at the screen before and after, and returns `false` when the content did not move: one gesture later than UiAutomator2.
-- `mobile: scroll` with `name` or `toVisible`, `mobile: scrollToElement` (iOS), and `mobile: scroll` with a `strategy` and `mobile: scrollBackTo` (Android) swipe as `scrollIntoView()`, toward the element on iOS. On iOS they swipe in the nearest parent of the element that scrolls, else in the screen of the app it is in, at most 10 times. On Android in the element of `elementId`, else the first element that scrolls, at most `maxSwipes` times (30).
+- `mobile: scroll` with `name`, `predicateString` or `toVisible`, `mobile: scrollToElement` (iOS), and `mobile: scroll` with a `strategy` and `mobile: scrollBackTo` (Android) swipe as `scrollIntoView()`, toward the element on iOS. On iOS they swipe in the nearest parent of the element that scrolls, else in the screen of the app it is in, at most 10 times. On Android in the element of `elementId`, else the first element that scrolls, at most `maxSwipes` times (30).
 - `mobile: scrollBackTo` finds the element above and below the screen, as UiAutomator2: it first swipes back to the start of the list until the element is on the screen or the list does not move anymore, at most 30 times, and then forward, at most 30 times past the place where it started. UiAutomator2 flings back to the start; the engine swipes. Both passes stop before the test timeout, as [`scrollIntoView()`](#swipe-and-scroll), and then it fails with `no such element`.
-- Differs from Appium: `name` of the iOS `mobile: scroll` and `selector` of the Android `mobile: scroll` find the first matching element on the whole screen, also outside the element of `elementId`. The engine swipes in that element, but stops as soon as a match is on the screen, also one outside it, and does not swipe at all when there is one already. XCUITest and UiAutomator2 only look inside the element. mobilecli looks for the element on the whole screen, so use a `name` or a `selector` that only the element you want matches.
+- Differs from Appium: `name` and `predicateString` of the iOS `mobile: scroll` and `selector` of the Android `mobile: scroll` find the first matching element on the whole screen, also outside the element of `elementId`. The engine swipes in that element, but stops as soon as a match is on the screen, also one outside it, and does not swipe at all when there is one already. XCUITest and UiAutomator2 only look inside the element. mobilecli looks for the element on the whole screen, so use a `name`, a `predicateString` or a `selector` that only the element you want matches.
 - With an `elementId` the engine waits until the element is on the screen, visible, enabled and still, see [Waiting](./waiting.md). On iOS the tap, touch, pinch and drag scripts first swipe an element that is scrolled away onto the screen, as XCTest does with Appium; the swipe and scroll scripts swipe in their element, not to it.
-- Not supported: `mobile: forcePress` (mobilecli has no pressure), `predicateString` of `mobile: scroll` (no predicate selectors), `fromStart` of the Android `mobile: scroll`, and the strategies of the Android `mobile: scroll` that the engine has no selectors for.
+- Not supported: `mobile: forcePress` (mobilecli has no pressure), `fromStart` of the Android `mobile: scroll`, and the strategies of the Android `mobile: scroll` that the engine has no selectors for.
 - The other `mobile:` scripts are not supported yet. A script of the other platform fails, as it does with Appium, and JavaScript can not run in a native app.
 
 ## Type and clear

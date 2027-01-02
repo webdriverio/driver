@@ -1,6 +1,7 @@
-import { ACCESSIBILITY_ID, PACKAGE_NAME } from '../../../constants.js'
+import { ACCESSIBILITY_ID, IOS_PREDICATE_STRING } from '../../../constants.js'
 import type { GestureAction } from '../../../gestures.js'
 import { act, getScreenSize, waitForStillScreen, waitForVisible } from '../../../screen/index.js'
+import { parsePredicate } from '../../../strategies/predicate/index.js'
 import type { Session } from '../../../types.js'
 import { type ScrollIntoViewOptions } from '../scrollIntoView/index.js'
 import { DEFAULT_PERCENT, getMoveDuration, getScriptDirection, getSwipeLine, getSwipeRectLine, swipe, withGestureMargins } from '../swipe.js'
@@ -146,7 +147,10 @@ export async function scrollLine (session: Session, { from, to }: ReturnType<typ
  *   The finger moves at `IOS_SCROLL_SPEED` and holds still at the end, so
  *   that the content does not fling on. XCTest scrolls a page; mobilecli
  *   can only swipe, at most over the element without its margins.
- * - `predicateString`: not supported, the driver has no predicate selectors.
+ * - `predicateString`: swipe until the first element that matches the
+ *   predicate string is on the screen, as `name`, with the same difference:
+ *   the first match on the whole screen counts. See `strategies/predicate`
+ *   for what a predicate string can be.
  * - `toVisible`: swipe until the element of `elementId` is on the screen,
  *   in its nearest parent that scrolls, as `mobile: scrollToElement`.
  * Mobilewright: `screen.swipe()`, `locator.scrollIntoViewIfNeeded()`.
@@ -184,7 +188,17 @@ export async function mobileScroll (session: Session, params: ScriptParams = {})
         return null
     }
     if (predicateString !== undefined) {
-        throw new Error(`The 'predicateString' of "mobile: ${name}" is not supported by ${PACKAGE_NAME}, which has no predicate selectors: use 'name', or $(selector).scrollIntoView()`)
+        if (typeof predicateString !== 'string') {
+            throw new Error(`The 'predicateString' of "mobile: ${name}" must be a predicate string, got ${JSON.stringify(predicateString)}`)
+        }
+        // a string that can not be read fails here, before a look at the screen
+        parsePredicate(predicateString)
+        const childId = session.elements.register({ using: IOS_PREDICATE_STRING, value: predicateString, index: 0 })
+        const result = await scrollTo(session, childId, MAX_SCROLLS_TO_ELEMENT, 'up', elementId)
+        if (!result.found) {
+            throw new Error(`"mobile: ${name}" did not bring an element of the predicate string "${predicateString}" onto the screen ${getSwipesMessage(session, result, MAX_SCROLLS_TO_ELEMENT)}`)
+        }
+        return null
     }
     if (toVisible) {
         if (!elementId) {
