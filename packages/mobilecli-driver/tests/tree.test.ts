@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
 
-import { findNodes, getNodeText, getNodeValue, isSupportedStrategy, toTreeSelector, type TreeNode } from '../src/tree.js'
+import { findNodes } from '../src/strategies/byAttribute.js'
+import { isSupportedStrategy, toTreeSelector } from '../src/strategies/index.js'
+import { getNodeText, getNodeValue, type TreeNode } from '../src/tree.js'
 import { ANDROID_TREE, IOS_TREE } from './__fixtures__/trees.js'
 
 const refs = (...args: Parameters<typeof findNodes>) => findNodes(...args).map((node) => node.ref)

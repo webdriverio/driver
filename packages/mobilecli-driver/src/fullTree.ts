@@ -1,3 +1,4 @@
+import { ANDROID } from './constants.js'
 import type { TreeNode } from './tree.js'
 
 /**
@@ -211,7 +212,7 @@ function toIOSNode (raw: IOSRawNode): TreeNode {
  *         to when its agent on the device does not answer.
  */
 export function toFullTree (rawData: unknown, platform: string): TreeNode[] {
-    if (platform === 'android') {
+    if (platform === ANDROID) {
         let data = rawData
         if (typeof data === 'string') {
             try {

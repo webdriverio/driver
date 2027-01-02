@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
 
-import { toFullTree } from '../src/fullTree.js'
-import type { TreeNode } from '../src/tree.js'
-import { findByXPath, isInFullTree } from '../src/xpath.js'
-import { ANDROID_RAW, IOS_RAW } from './__fixtures__/rawTrees.js'
+import { toFullTree } from '../../src/fullTree.js'
+import type { TreeNode } from '../../src/tree.js'
+import { findByXPath, isInFullTree } from '../../src/strategies/xpath.js'
+import { ANDROID_RAW, IOS_RAW } from '../__fixtures__/rawTrees.js'
 
 /**
  * What the expressions have to find was measured on 2027-01-01 with Appium

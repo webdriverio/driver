@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest'
 
-import { toFullTree } from '../src/fullTree.js'
-import type { TreeNode } from '../src/tree.js'
+import { toFullTree } from '../../src/fullTree.js'
+import type { TreeNode } from '../../src/tree.js'
 import {
     findBySelectors, findFirst, parseSelector, parseUiAutomator, runScrollable,
     type ScrollableCall, type UiDevice, type UiSelector
-} from '../src/uiautomator.js'
-import { LOGIN_EXPECTED, LOGIN_RAW } from './__fixtures__/uiautomatorScreen.js'
+} from '../../src/strategies/uiautomator/index.js'
+import { LOGIN_EXPECTED, LOGIN_RAW } from '../__fixtures__/uiautomatorScreen.js'
 
 /**
  * The strings come from the Appium forum, Stack Overflow, the docs of

@@ -1,7 +1,7 @@
 import os from 'node:os'
 import { UNICODE_CHARACTERS } from '@wdio/utils'
 
-import { PACKAGE_NAME } from '../../constants.js'
+import { ANDROID, IOS, PACKAGE_NAME } from '../../constants.js'
 import { act, textParams } from '../../screen.js'
 import type { Session } from '../../types.js'
 
@@ -163,8 +163,8 @@ export function toSteps (sequence: string[], platform: Session['device']['platfo
         } else if (MODIFIERS[key]) {
             held.add(MODIFIERS[key])
         } else if (NAMED_KEYS[key]) {
-            if (NAMED_KEYS[key] === 'clear' && (platform !== 'ios' || held.size > 0)) {
-                throw notSupported(key, platform === 'ios' ? ' with a modifier' : ' on Android')
+            if (NAMED_KEYS[key] === 'clear' && (platform !== IOS || held.size > 0)) {
+                throw notSupported(key, platform === IOS ? ' with a modifier' : ' on Android')
             }
             press(NAMED_KEYS[key])
         } else {
@@ -178,7 +178,7 @@ export function toSteps (sequence: string[], platform: Session['device']['platfo
                 continue
             }
             const name = character === ' ' ? 'space' : character.toLowerCase()
-            if (platform === 'android' && !/^[a-z0-9]$/.test(name) && name !== 'space') {
+            if (platform === ANDROID && !/^[a-z0-9]$/.test(name) && name !== 'space') {
                 throw new Error(`The key "${character}" together with ${[...held].join('+')} is not supported by ${PACKAGE_NAME} on Android: only a to z and 0 to 9 can be pressed with a modifier.`)
             }
             press(name)

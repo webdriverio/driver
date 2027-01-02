@@ -157,7 +157,7 @@ export interface Session {
      */
     elements: ElementRegistry
     /**
-     * what `UiScrollable` keeps between two finds, see `uiautomator.ts`
+     * what `UiScrollable` keeps between two finds, see `strategies/uiautomator/scrollable.ts`
      */
     uiAutomator?: { maxSearchSwipes?: number }
     /**

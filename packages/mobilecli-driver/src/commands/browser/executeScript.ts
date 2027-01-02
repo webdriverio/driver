@@ -1,4 +1,4 @@
-import { PACKAGE_NAME } from '../../constants.js'
+import { ANDROID, IOS, PACKAGE_NAME, type Platform } from '../../constants.js'
 import type { Session } from '../../types.js'
 import { mobilePinch, mobilePinchGesture } from '../mobile/pinch.js'
 import { mobileDragFromToForDuration, mobileDragFromToWithVelocity, mobileDragGesture } from '../mobile/drag.js'
@@ -16,7 +16,7 @@ type MobileScript = (session: Session, params?: Record<string, unknown>) => Prom
  * platform: the scripts of XCUITest on iOS and of UiAutomator2 on Android,
  * as Appium only knows the scripts of the driver of the platform.
  */
-export const MOBILE_SCRIPTS: Record<'ios' | 'android', Record<string, MobileScript>> = {
+export const MOBILE_SCRIPTS: Record<Platform, Record<string, MobileScript>> = {
     ios: {
         pinch: mobilePinch,
         tap: (session, params) => mobileTap(session, 'tap', params),
@@ -55,7 +55,7 @@ export const MOBILE_SCRIPTS: Record<'ios' | 'android', Record<string, MobileScri
  * mobilecli: see the script
  */
 export async function executeScript (session: Session, script: string, args: unknown[] = []) {
-    const platform = session.device.platform === 'android' ? 'android' : 'ios'
+    const platform = session.device.platform === ANDROID ? ANDROID : IOS
     const scripts = MOBILE_SCRIPTS[platform]
     const name = /^mobile:\s*(\S+)\s*$/.exec(script)?.[1]
     const run = name !== undefined && Object.hasOwn(scripts, name) ? scripts[name] : undefined
@@ -63,7 +63,7 @@ export async function executeScript (session: Session, script: string, args: unk
     if (!run) {
         const supported = Object.keys(scripts).map((key) => `"mobile: ${key}"`).join(', ')
         const what = name === undefined ? 'JavaScript' : `the script "mobile: ${name}"`
-        throw new Error(`The command "executeScript" with ${what} is not supported by ${PACKAGE_NAME}. Supported on ${platform === 'ios' ? 'iOS' : 'Android'}: ${supported}`)
+        throw new Error(`The command "executeScript" with ${what} is not supported by ${PACKAGE_NAME}. Supported on ${platform === IOS ? 'iOS' : 'Android'}: ${supported}`)
     }
 
     const [params] = args

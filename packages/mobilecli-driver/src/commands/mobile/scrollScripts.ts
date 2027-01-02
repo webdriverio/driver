@@ -1,12 +1,15 @@
-import { PACKAGE_NAME } from '../../constants.js'
+import { ACCESSIBILITY_ID, ANDROID, ANDROID_UIAUTOMATOR, CLASS_NAME, IOS, PACKAGE_NAME } from '../../constants.js'
 import { ElementError } from '../../elements.js'
 import { getFullTree } from '../../fullTree.js'
 import type { GestureAction } from '../../gestures.js'
-import { act, dumpUI, getLastUITree, getScreenSize, resolveUiAutomator, waitForStillScreen, waitForVisible } from '../../screen.js'
-import { findNodes, toTreeSelector, type TreeNode } from '../../tree.js'
+import { act, dumpUI, getLastUITree, getScreenSize, waitForStillScreen, waitForVisible } from '../../screen.js'
+import { findNodes } from '../../strategies/byAttribute.js'
+import { toTreeSelector } from '../../strategies/index.js'
+import type { TreeNode } from '../../tree.js'
 import type { Session } from '../../types.js'
-import type { UiSelector } from '../../uiautomator.js'
-import { isInFullTree } from '../../xpath.js'
+import type { UiSelector } from '../../strategies/uiautomator/index.js'
+import { resolveUiAutomator } from '../../strategies/uiautomator/device.js'
+import { isInFullTree } from '../../strategies/xpath.js'
 import { isElementDisplayed } from '../element/isElementDisplayed.js'
 import { getDeadline, isScrollLimitError, scrollIntoView, type ScrollElement, type ScrollIntoViewOptions, type ScrollProgress } from './scrollIntoView.js'
 import {
@@ -122,8 +125,8 @@ const scrolls = ({ type, scrollable }: TreeNode) => Boolean(scrollable) || IOS_S
  * the elements of that type
  */
 function registerNode (session: Session, tree: TreeNode[], node: TreeNode, full = false) {
-    const index = findNodes(tree, session.device.platform, 'class name', node.type).indexOf(node)
-    return session.elements.register({ using: 'class name', value: node.type, index, ...(full ? { full } : {}) })
+    const index = findNodes(tree, session.device.platform, CLASS_NAME, node.type).indexOf(node)
+    return session.elements.register({ using: CLASS_NAME, value: node.type, index, ...(full ? { full } : {}) })
 }
 
 /**
@@ -212,7 +215,7 @@ export async function findCutOff (session: Session, node: TreeNode): Promise<{ c
     const right = Math.min(screen.width, area.x + area.width)
     const bottom = Math.min(screen.height, area.y + area.height)
     const { x, y, width, height } = node.rect
-    const ios = session.device.platform === 'ios'
+    const ios = session.device.platform === IOS
     const cutOff = isCutOff(x, x + width, left, right, ios) || isCutOff(y, y + height, top, bottom, ios)
     const parent = scrollParent ?? parents[0]
     if (!cutOff || !tree || !parent) {
@@ -402,7 +405,7 @@ export async function mobileScroll (session: Session, params: ScriptParams = {})
         if (typeof childName !== 'string') {
             throw new Error(`The 'name' of "mobile: ${name}" must be an accessibility id, got ${JSON.stringify(childName)}`)
         }
-        const childId = session.elements.register({ using: 'accessibility id', value: childName, index: 0 })
+        const childId = session.elements.register({ using: ACCESSIBILITY_ID, value: childName, index: 0 })
         const result = await scrollTo(session, childId, MAX_SCROLLS_TO_ELEMENT, 'up', elementId)
         if (!result.found) {
             throw new Error(`"mobile: ${name}" did not bring the element "${childName}" onto the screen ${getSwipesMessage(session, result, MAX_SCROLLS_TO_ELEMENT)}`)
@@ -447,7 +450,7 @@ export async function mobileScroll (session: Session, params: ScriptParams = {})
 async function findFirstScrollable (session: Session, name: string): Promise<{ node: TreeNode, tree: TreeNode[] }> {
     const tree = (await dumpUI(session)).elements
     const node = flatten(tree).find(({ scrollable }) => scrollable) ??
-        findNodes(tree, 'android', 'class name', 'android.widget.ScrollView')[0]
+        findNodes(tree, ANDROID, CLASS_NAME, 'android.widget.ScrollView')[0]
     if (!node) {
         throw new Error(`"mobile: ${name}" found no scrollable element on the screen: give it an elementId`)
     }
@@ -582,9 +585,9 @@ async function getScrollable (session: Session, name: string, elementId?: string
         return { id: elementId, direction: type === 'android.widget.HorizontalScrollView' ? 'right' : 'down' }
     }
     const { node, tree } = await findFirstScrollable(session, name)
-    const index = findNodes(tree, 'android', 'class name', node.type).indexOf(node)
+    const index = findNodes(tree, ANDROID, CLASS_NAME, node.type).indexOf(node)
     return {
-        id: session.elements.register({ using: 'class name', value: node.type, index }),
+        id: session.elements.register({ using: CLASS_NAME, value: node.type, index }),
         direction: node.type === 'android.widget.HorizontalScrollView' ? 'right' : 'down'
     }
 }
@@ -614,7 +617,7 @@ export async function mobileScrollToSelector (session: Session, params: ScriptPa
     if (typeof strategy !== 'string' || typeof selector !== 'string') {
         throw new Error(`"mobile: ${name}" needs a strategy and a selector`)
     }
-    const query = toTreeSelector(strategy, selector, 'android')
+    const query = toTreeSelector(strategy, selector, ANDROID)
     if (!query) {
         throw new Error(`The strategy "${strategy}" of "mobile: ${name}" is not supported by ${PACKAGE_NAME}`)
     }
@@ -624,7 +627,7 @@ export async function mobileScrollToSelector (session: Session, params: ScriptPa
     if (fromStart) {
         throw new Error(`The 'fromStart' of "mobile: ${name}" is not supported by ${PACKAGE_NAME}`)
     }
-    const isUiAutomator = query.using === '-android uiautomator'
+    const isUiAutomator = query.using === ANDROID_UIAUTOMATOR
     let selectors: UiSelector[] | undefined
     if (isUiAutomator) {
         // read the string once, so that a string that can not be read fails here

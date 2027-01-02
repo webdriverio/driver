@@ -1,7 +1,7 @@
 import logger from '@wdio/logger'
 import { getBrowserObject } from '@wdio/utils'
 
-import { PACKAGE_NAME } from '../../constants.js'
+import { IOS, isFullTreeStrategy, PACKAGE_NAME } from '../../constants.js'
 import type { ElementQuery } from '../../elements.js'
 import { RpcError } from '../../rpc.js'
 import { act, getScreenSize } from '../../screen.js'
@@ -432,7 +432,7 @@ function getQuery (session: Session, { elementId, index }: ScrollElement): Eleme
      * Neither does mobilecli know XPath, or the elements that only the
      * full tree has: the swipe loop finds those in every look too.
      */
-    return query?.using === 'xpath' || query?.using === '-android uiautomator' || query?.full ? undefined : query
+    return isFullTreeStrategy(query?.using) || query?.full ? undefined : query
 }
 
 /**
@@ -472,7 +472,7 @@ async function isDisplayed (element: ScrollElement) {
  * @return `undefined` if the driver does not know where the element is
  */
 export async function getDirectionToReveal (session: Session, { elementId }: ScrollElement): Promise<Direction | undefined> {
-    if (session.device.platform !== 'ios' || !elementId) {
+    if (session.device.platform !== IOS || !elementId) {
         return undefined
     }
     /**

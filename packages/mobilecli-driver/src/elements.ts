@@ -1,9 +1,12 @@
 import { randomUUID } from 'node:crypto'
 
+import { ANDROID_UIAUTOMATOR, XPATH, isFullTreeStrategy } from './constants.js'
 import { getFullTree } from './fullTree.js'
-import { findNodes, type Strategy, type TreeNode } from './tree.js'
-import { findBySelectors, parseUiAutomator, type UiSelector } from './uiautomator.js'
-import { findByXPath, isInFullTree } from './xpath.js'
+import { findNodes } from './strategies/byAttribute.js'
+import type { Strategy } from './strategies/index.js'
+import type { TreeNode } from './tree.js'
+import { findBySelectors, parseUiAutomator, type UiSelector } from './strategies/uiautomator/index.js'
+import { findByXPath, isInFullTree } from './strategies/xpath.js'
 
 /**
  * How an element was found. mobilecli has no element ids, so the driver
@@ -271,7 +274,7 @@ export class ElementRegistry {
         let some = false
         let top = false
         while (query) {
-            top = query.using === 'xpath' || query.using === '-android uiautomator' || Boolean(query.full)
+            top = isFullTreeStrategy(query.using) || Boolean(query.full)
             some ||= top
             query = query.parent ? this.#queries.get(query.parent) : undefined
         }
@@ -294,7 +297,7 @@ export class ElementRegistry {
      *         `invalid selector` for XPath that can not be read.
      */
     find (search: ElementSearch, tree: TreeNode[], platform: string): TreeNode[] {
-        if (search.using === '-android uiautomator') {
+        if (search.using === ANDROID_UIAUTOMATOR) {
             // without a find before it, the string as it is: the selector of each statement
             const selectors = search.selectors ?? parseUiAutomator(search.value).map(({ selector }) => selector)
             const multiple = !search.first
@@ -311,7 +314,7 @@ export class ElementRegistry {
             }
             return findBySelectors(full, selectors, multiple, parent)
         }
-        if (search.using !== 'xpath') {
+        if (search.using !== XPATH) {
             if (!search.parent && !search.full && getFullTree(tree)?.full === tree) {
                 throw new ElementError(
                     'stale element reference',
