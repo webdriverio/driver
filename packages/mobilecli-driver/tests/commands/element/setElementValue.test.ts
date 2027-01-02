@@ -91,6 +91,37 @@ describe('setElementValue', () => {
         expect(Date.now() - start).toBeLessThan(1000)
     })
 
+    it('gives a call for the keyboard only the time of the clear key, not the timeout of the client', async () => {
+        const session = createSession()
+        mockInput({ value: '', keyboard: false })
+        const input = await find(session, { justNow: true })
+        const call = vi.spyOn(session.rpc, 'call')
+
+        await setElementValue(session, input, 'Hello')
+
+        const timeouts = call.mock.calls.filter(([method]) => method === 'device.io.keyboard.status').map(([, , timeout]) => timeout as number)
+        expect(timeouts.length).toBeGreaterThan(1)
+        expect(timeouts[0]).toBe(240)
+        expect(timeouts.every((timeout) => timeout > 0 && timeout <= 240)).toBe(true)
+        expect(timeouts.at(-1)).toBeLessThan(240)
+    })
+
+    it('fills an empty field when the server does not answer the call for the keyboard in time', async () => {
+        const session = createSession()
+        const fetchMock = mockInput({ value: '', keyboard: null })
+        const input = await find(session, { justNow: true })
+        const call = session.rpc.call.bind(session.rpc)
+        vi.spyOn(session.rpc, 'call').mockImplementation((method, params, timeout, options) => method === 'device.io.keyboard.status'
+            ? new Promise((_resolve, reject) => setTimeout(() => reject(new Error('did not answer')), timeout))
+            : call(method, params, timeout, options))
+        const start = Date.now()
+
+        await setElementValue(session, input, 'Hello')
+
+        expect(Date.now() - start).toBeLessThan(1000)
+        expect(getMethods(fetchMock).at(-1)).toBe('io.fill')
+    })
+
     it('fills an empty field with a mobilecli that can not tell whether the keyboard is up', async () => {
         const session = createSession()
         const fetchMock = mockInput({ value: '', keyboard: null })

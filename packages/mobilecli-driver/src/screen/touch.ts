@@ -128,25 +128,27 @@ const CLEAR_KEY_TIME = 240
  * without the clear key has to give it that time too: on the forms screen
  * of the demo app the keyboard was not up yet in 2 of 3 runs. The calls for
  * the state of the keyboard took 36 to 104 ms there.
+ *
+ * A call for the state gets what is left of that time and not the timeout
+ * of the client, which is two minutes: a server that is slow to answer
+ * would hold the typing up for far longer than the clear key.
  * @return `false` when the keyboard is not up in time, or mobilecli can
  *         not tell: a fill is then as fast as before
  */
 export async function waitForIOSKeyboard (session: Session) {
     const deadline = Date.now() + CLEAR_KEY_TIME
-    for (;;) {
+    for (let left = CLEAR_KEY_TIME; left > 0; left = deadline - Date.now()) {
         try {
-            const status = await session.rpc.call<{ visible?: boolean }>('device.io.keyboard.status', { deviceId: session.device.id })
+            const status = await session.rpc.call<{ visible?: boolean }>('device.io.keyboard.status', { deviceId: session.device.id }, left)
             if (status?.visible === true) {
                 return true
             }
         } catch {
             return false
         }
-        if (Date.now() >= deadline) {
-            return false
-        }
-        await sleep(KEYBOARD_POLL_INTERVAL)
+        await sleep(Math.min(KEYBOARD_POLL_INTERVAL, Math.max(deadline - Date.now(), 0)))
     }
+    return false
 }
 
 const KEYBOARD_POLL_INTERVAL = 20
