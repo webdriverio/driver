@@ -43,7 +43,7 @@ describe('Login', () => {
 | `screen.keyboard.hide()`, `isVisible()` | `browser.hideKeyboard()`, `isKeyboardShown()` | `device.io.keyboard.hide`, `device.io.keyboard.status` |
 | `screen.viewTree()` | `browser.getPageSource()` | `device.dump.ui` |
 
-Both return the same as in Mobilewright: `getText()` returns the text, else the label, else the value. `getValue()` returns only the value, or an empty string if the element has none.
+Both return the same as in Mobilewright, except that on Android `getText()` follows Appium: the position of a slider, else the text, else the hint. On iOS `getText()` returns the text, else the label, else the value. `getValue()` returns only the value, or an empty string if the element has none.
 
 ## Waits
 

@@ -40,8 +40,24 @@ describe('getElementText', () => {
         mockScreen(ANDROID_TREE)
 
         expect(await getElementText(session, await findElementId(session, 'id', 'title'))).toBe('Login')
-        // no text: the label, as in Mobilewright
-        expect(await getElementText(session, await findElementId(session, 'id', 'username'))).toBe('username')
+        // no text: the hint, as UiAutomator2 returns it
+        expect(await getElementText(session, await findElementId(session, 'id', 'username'))).toBe('Username')
+    })
+
+    it('reads on Android what UiAutomator2 reads', async () => {
+        const session = createSession(ANDROID_DEVICE)
+        const rect = { x: 0, y: 0, width: 100, height: 100 }
+        mockScreen([
+            { type: 'android.widget.Button', text: '', label: 'button-LOGIN', rect },
+            { type: 'android.widget.EditText', text: '', label: 'input-email', placeholder: 'Email', rect },
+            { type: 'android.widget.EditText', text: 'a@b.c', label: 'input-mail', placeholder: 'Email', rect },
+            { type: 'android.widget.SeekBar', text: '', label: 'input-volume', range: { current: 50 }, rect }
+        ])
+
+        expect(await getElementText(session, await findElementId(session, 'accessibility id', 'button-LOGIN'))).toBe('')
+        expect(await getElementText(session, await findElementId(session, 'accessibility id', 'input-email'))).toBe('Email')
+        expect(await getElementText(session, await findElementId(session, 'accessibility id', 'input-mail'))).toBe('a@b.c')
+        expect(await getElementText(session, await findElementId(session, 'accessibility id', 'input-volume'))).toBe('50.0')
     })
 
     it('reads the text that is on the screen now', async () => {

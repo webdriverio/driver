@@ -24,6 +24,10 @@ export interface TreeNode {
      */
     name?: string
     value?: string
+    /**
+     * Android: the position of a slider or progress bar
+     */
+    range?: { current: number }
     placeholder?: string
     /**
      * iOS: accessibility identifier. Android: `resource-id`.
@@ -94,8 +98,8 @@ export function isNodeEnabled (node: TreeNode) {
 }
 
 /**
- * The text of an element: its text, else its label, else its value. It is
- * `locator.getText()` of Mobilewright, the same on iOS and Android.
+ * The text of an iOS element: its text, else its label, else its value. It is
+ * `locator.getText()` of Mobilewright. Android has its own rule in `getElementText`.
  */
 export function getNodeText (node: TreeNode) {
     return [node.text, node.label, node.value].find((candidate) => typeof candidate === 'string' && candidate !== '') || ''

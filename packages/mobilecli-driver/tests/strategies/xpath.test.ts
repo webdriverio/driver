@@ -73,6 +73,13 @@ describe('findByXPath', () => {
             expect(names(android('//*[@content-desc!="" and @text!=""]'))).toEqual([USERNAME, PASSWORD])
         })
 
+        it('has the position of a slider as its text, as getAttribute("text")', () => {
+            const slider = toFullTree({ hierarchy: [{ class: 'android.widget.SeekBar', range: { min: 0, max: 1, current: 0.75 }, rect: { x: 0, y: 0, width: 10, height: 10 } }] }, 'android')
+
+            expect(findByXPath(slider, 'android', '//*[@text="0.75"]')).toEqual(slider)
+            expect(findByXPath(slider, 'android', '//*[@text="0"]')).toEqual([])
+        })
+
         it('only has a content-desc, a resource-id or a hint on an element that has one', () => {
             expect(names(android('//*[@content-desc]'))).toEqual([USERNAME, PASSWORD, LOGIN])
             expect(android('//*[not(@content-desc)]')).toHaveLength(5)

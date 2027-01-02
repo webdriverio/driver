@@ -184,7 +184,7 @@ export const SUPPORTED_COMMANDS: readonly SupportedCommand[] = [
     {
         scope: 'element',
         command: 'getText',
-        note: 'The text, else the label, else the value, see [Read an element](/docs/mobile-testing/mobilecli/writing-tests#read-an-element).'
+        note: 'On iOS the text, else the label, else the value. On Android as with Appium, see [Read an element](/docs/mobile-testing/mobilecli/writing-tests#read-an-element).'
     },
     {
         scope: 'element',

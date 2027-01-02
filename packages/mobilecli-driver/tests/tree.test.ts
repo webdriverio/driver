@@ -132,7 +132,7 @@ describe('findNodes on Android', () => {
 const rect = { x: 10, y: 20, width: 100, height: 40 }
 const node = (fields: Partial<TreeNode>): TreeNode => ({ type: 'Other', rect, ...fields })
 
-describe('getNodeText', () => {
+describe('getNodeText on iOS', () => {
     it('is the text, else the label, else the value, as in Mobilewright', () => {
         expect(getNodeText(node({ text: 'Log in', label: 'button-LOGIN', value: 'x' }))).toBe('Log in')
         expect(getNodeText(node({ type: 'StaticText', label: 'You are logged in!', name: 'You are logged in!' }))).toBe('You are logged in!')

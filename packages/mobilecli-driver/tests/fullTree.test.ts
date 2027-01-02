@@ -145,6 +145,7 @@ describe('toFullTree', () => {
             expect(toFullTree({ hierarchy: [{ class: 'a', text: 'typed', editable: true, rect }] }, 'android')[0].value).toBe('typed')
             expect(toFullTree({ hierarchy: [{ class: 'a', text: 'shown', rect }] }, 'android')[0]).not.toHaveProperty('value')
             expect(toFullTree({ hierarchy: [{ class: 'a', range: { min: 0, max: 100, current: 50 }, rect }] }, 'android')[0].value).toBe('50')
+            expect(toFullTree({ hierarchy: [{ class: 'a', range: { min: 0, max: 100, current: 50 }, rect }] }, 'android')[0].range).toEqual({ current: 50 })
             expect(toFullTree({ hierarchy: [{ class: 'a', range: { min: 0, max: 1, current: 0.75 }, rect }] }, 'android')[0].value).toBe('0.75')
         })
 

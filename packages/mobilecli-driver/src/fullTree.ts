@@ -142,6 +142,7 @@ function toAndroidNode (raw: AndroidRawNode): TreeNode {
         ...(hasText(raw['content-desc']) ? { label: raw['content-desc'] } : {}),
         ...(hasText(raw['resource-id']) ? { identifier: raw['resource-id'] } : {}),
         ...(hasText(value) ? { value } : {}),
+        ...(typeof raw.range?.current === 'number' ? { range: { current: raw.range.current } } : {}),
         rect: { x: number(raw.rect?.x), y: number(raw.rect?.y), width: number(raw.rect?.width), height: number(raw.rect?.height) },
         // a state is only there when it is not the default, as in the UI tree
         ...(raw.focused ? { focused: true } : {}),
